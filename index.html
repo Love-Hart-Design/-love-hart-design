@@ -61,11 +61,17 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-tou
   document.querySelectorAll('.t').forEach(function(t){
     var im=t.querySelector('img');if(!im||t.querySelector('.lhdv'))return;
     var b=document.createElement('span');b.className='lhdv';b.setAttribute('role','button');b.tabIndex=0;b.setAttribute('aria-label','View larger');b.textContent='\uD83D\uDD0D View';
-    function go(e){e.preventDefault();e.stopPropagation();openBox(im.currentSrc||im.src,im.alt);}
-    b.addEventListener('click',go);
-    b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')go(e);});
     t.appendChild(b);
   });
+  /* View only enlarges: the link around the tile is switched off while View is pressed, so it can never open the store */
+  function hit(e){return e.target&&e.target.closest&&e.target.closest('.lhdv');}
+  function relink(){document.querySelectorAll('a[data-lhd-h]').forEach(function(a){a.setAttribute('href',a.getAttribute('data-lhd-h'));a.removeAttribute('data-lhd-h');});}
+  function unlink(e){var v=hit(e);if(!v)return;var a=v.closest('a');if(a&&a.hasAttribute('href')){a.setAttribute('data-lhd-h',a.getAttribute('href'));a.removeAttribute('href');}}
+  function show(v){var im=v.parentNode.querySelector('img');if(im)openBox(im.currentSrc||im.src,im.alt);}
+  ['pointerdown','mousedown','touchstart'].forEach(function(n){document.addEventListener(n,unlink,true);});
+  ['pointerup','mouseup','touchend','touchcancel','dragend'].forEach(function(n){document.addEventListener(n,function(){setTimeout(relink,400);},true);});
+  document.addEventListener('click',function(e){var v=hit(e);if(!v)return;e.preventDefault();e.stopImmediatePropagation();show(v);setTimeout(relink,0);},true);
+  document.addEventListener('keydown',function(e){var v=hit(e);if(v&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopImmediatePropagation();show(v);}},true);
   /* deterrents: no right-click save, no picture dragging, no view-source / developer-tools shortcuts */
   addEventListener('contextmenu',function(e){if(!(e.target.closest&&e.target.closest('input,textarea')))e.preventDefault();});
   addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault();});
@@ -77,6 +83,7 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-tou
 </script>
 <!--lhd-fix-end-->
 </body></html>
+
 
 
 
