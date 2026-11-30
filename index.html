@@ -58,8 +58,10 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-tou
   function closeBox(){if(box.open){if(box.close)box.close();else box.removeAttribute('open');}}
   box.addEventListener('click',closeBox);
   function openBox(src,alt){bi.src=src;bi.alt=alt||'';if(box.showModal)box.showModal();else box.setAttribute('open','');}
+  /* the page shrinks tile pictures to 500px for the small tiles: remember each original address before that happens, so View can show the sharp full-size picture */
+  if(typeof window.trim==='function'&&!window.trim.__lhd){var ot=window.trim;window.trim=function(img,done){if(!img.getAttribute('data-full')){var s=img.getAttribute('src')||'';if(s.indexOf('data:')!==0)img.setAttribute('data-full',s);}return ot(img,done);};window.trim.__lhd=1;}
   document.querySelectorAll('.t').forEach(function(t){
-    var im=t.querySelector('img');if(!im||t.querySelector('.lhdv'))return;if(!im.getAttribute('data-full'))im.setAttribute('data-full',im.getAttribute('src')||im.src);
+    var im=t.querySelector('img');if(!im||t.querySelector('.lhdv'))return;var s0=im.getAttribute('src')||'';if(!im.getAttribute('data-full')&&s0.indexOf('data:')!==0)im.setAttribute('data-full',s0);
     var b=document.createElement('span');b.className='lhdv';b.setAttribute('role','button');b.tabIndex=0;b.setAttribute('aria-label','View larger');b.textContent='\uD83D\uDD0D View';
     t.appendChild(b);
   });
