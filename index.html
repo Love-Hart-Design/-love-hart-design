@@ -59,7 +59,7 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-tou
   box.addEventListener('click',closeBox);
   function openBox(src,alt){bi.src=src;bi.alt=alt||'';if(box.showModal)box.showModal();else box.setAttribute('open','');}
   document.querySelectorAll('.t').forEach(function(t){
-    var im=t.querySelector('img');if(!im||t.querySelector('.lhdv'))return;
+    var im=t.querySelector('img');if(!im||t.querySelector('.lhdv'))return;if(!im.getAttribute('data-full'))im.setAttribute('data-full',im.getAttribute('src')||im.src);
     var b=document.createElement('span');b.className='lhdv';b.setAttribute('role','button');b.tabIndex=0;b.setAttribute('aria-label','View larger');b.textContent='\uD83D\uDD0D View';
     t.appendChild(b);
   });
@@ -67,7 +67,7 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-tou
   function hit(e){return e.target&&e.target.closest&&e.target.closest('.lhdv');}
   function relink(){document.querySelectorAll('a[data-lhd-h]').forEach(function(a){a.setAttribute('href',a.getAttribute('data-lhd-h'));a.removeAttribute('data-lhd-h');});}
   function unlink(e){var v=hit(e);if(!v)return;var a=v.closest('a');if(a&&a.hasAttribute('href')){a.setAttribute('data-lhd-h',a.getAttribute('href'));a.removeAttribute('href');}}
-  function show(v){var im=v.parentNode.querySelector('img');if(im)openBox(im.currentSrc||im.src,im.alt);}
+  function show(v){var im=v.parentNode.querySelector('img');if(im)openBox(im.getAttribute('data-full')||im.currentSrc||im.src,im.alt);}
   ['pointerdown','mousedown','touchstart'].forEach(function(n){document.addEventListener(n,unlink,true);});
   ['pointerup','mouseup','touchend','touchcancel','dragend'].forEach(function(n){document.addEventListener(n,function(){setTimeout(relink,400);},true);});
   document.addEventListener('click',function(e){var v=hit(e);if(!v)return;e.preventDefault();e.stopImmediatePropagation();show(v);setTimeout(relink,0);},true);
@@ -83,6 +83,7 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-tou
 </script>
 <!--lhd-fix-end-->
 </body></html>
+
 
 
 
