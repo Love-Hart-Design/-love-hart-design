@@ -38,42 +38,11 @@
 <script>var reduce=false;function slider(id,secs){var h=document.getElementById(id),tr=h.querySelector(".track"),n=tr.children.length,i=0,t,dots=h.querySelector(".dots");if(n<2)return;for(var k=0;k<n;k++){(function(k){var b=document.createElement("button");b.setAttribute("aria-label","Slide "+(k+1));b.onclick=function(){go(k);rs();};dots.appendChild(b);})(k);}function go(k){i=(k+n)%n;tr.style.transform="translateX("+(-100*i)+"%)";[].forEach.call(dots.children,function(d,j){d.setAttribute("aria-current",j===i?"true":"false");});}function rs(){clearTimeout(t);if(reduce)return;t=setTimeout(function(){go(i+1);rs();},secs*1000);}var l=h.querySelector(".l"),r=h.querySelector(".r");if(l)l.onclick=function(){go(i-1);rs();};if(r)r.onclick=function(){go(i+1);rs();};h.onmouseenter=function(){clearTimeout(t);};h.onmouseleave=rs;go(0);rs();}slider("s1",12);slider("s2",8);/*lhd-navbar*/(function(){var nav=document.querySelector("nav.main");if(!nav)return;var links=nav.querySelectorAll("a");if(links.length<2)return;var s=document.createElement("div");s.className="slider";s.id="s0";s.setAttribute("aria-label","Categories");var tr=document.createElement("div");tr.className="track";[].forEach.call(links,function(a){var x=document.createElement("a");x.className="ts";x.href=a.getAttribute("href");x.innerHTML="<h2>"+a.innerHTML+"</h2>";tr.appendChild(x);});s.appendChild(tr);var d=document.createElement("div");d.className="dots";s.appendChild(d);nav.parentNode.insertBefore(s,nav.nextSibling);document.body.classList.add("has-s0");slider("s0",4);})();/*lhd-navbar-end*/function trim(img,done){var c=new Image();c.crossOrigin="anonymous";c.onload=function(){try{var s=Math.min(1,500/Math.max(c.naturalWidth,c.naturalHeight)),w=Math.round(c.naturalWidth*s),h=Math.round(c.naturalHeight*s),cv=document.createElement("canvas");cv.width=w;cv.height=h;var x=cv.getContext("2d");x.drawImage(c,0,0,w,h);var d=x.getImageData(0,0,w,h).data,t=h,b=-1,l=w,r=-1;for(var y=0;y<h;y++)for(var q=0;q<w;q++){var p=(y*w+q)*4;if(d[p+3]>25&&!(d[p]>245&&d[p+1]>245&&d[p+2]>245)){if(y<t)t=y;if(y>b)b=y;if(q<l)l=q;if(q>r)r=q;}}if(b>t&&r>l){var o=document.createElement("canvas");o.width=r-l+1;o.height=b-t+1;o.getContext("2d").drawImage(cv,l,t,o.width,o.height,0,0,o.width,o.height);img.src=o.toDataURL("image/png");}}catch(e){}done();};c.onerror=done;c.src=img.src;}var imgs=[].slice.call(document.querySelectorAll(".t img")),n2=0;function nx(){if(n2<imgs.length)trim(imgs[n2++],function(){setTimeout(nx,30);});}nx();var nf=document.getElementById("nl");if(nf){nf.onsubmit=function(e){e.preventDefault();var em=document.getElementById("nlem").value.trim(),m=document.getElementById("nlmsg"),bt=nf.querySelector("button");var at=em.indexOf("@"),dt=em.lastIndexOf(".");if(!(at>0&&em.indexOf("@",at+1)<0&&dt>at+1&&dt<em.length-1&&em.indexOf(" ")<0)){m.textContent="Please enter a valid email address.";return;}bt.disabled=true;m.textContent="Signing you up...";fetch("https://ekplyauihbtwiyecvwcu.supabase.co/rest/v1/newsletter_subscribers",{method:"POST",headers:{"Content-Type":"application/json","apikey":"sb_publishable_ejumddT9HCtukVN5GrmGHA_6EwJ3x0R","Prefer":"return=minimal"},body:JSON.stringify({email:em})}).then(function(r){if(r.ok||r.status===409){m.textContent="Thank you! You are on the list.";nf.reset();}else{m.textContent="Sorry, something went wrong. Please try again.";}bt.disabled=false;}).catch(function(){m.textContent="Sorry, something went wrong. Please try again.";bt.disabled=false;});};}</script>
 <!--lhd-fix-start-->
 <style>
-.t{position:relative}
-.lhdv{position:absolute;right:6px;bottom:6px;z-index:2;background:rgba(46,36,48,.88);color:#fff;font:700 12px/1 Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:7px 10px;border-radius:999px;cursor:zoom-in}
-.lhdv:hover{background:#c9698a}
 img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-#lhdbox{border:0;background:transparent;padding:0;margin:0;max-width:none;max-height:none;width:100vw;height:100vh;overflow:hidden}
-#lhdbox[open]{display:flex;align-items:center;justify-content:center}
-#lhdbox::backdrop{background:rgba(0,0,0,.88)}
-#lhdbox img{width:96vw;height:94vh;object-fit:contain;background:#fff;border-radius:6px;cursor:zoom-out;-webkit-user-drag:none;user-select:none}
-#lhdbox .lhdx{position:fixed;top:10px;right:16px;z-index:2;width:42px;height:42px;border:0;border-radius:50%;background:#fff;color:#222;font-size:28px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.4)}
 </style>
 <script>
 (function(){
   if(window.__lhdFix)return;window.__lhdFix=1;
-  var box=document.createElement('dialog');box.id='lhdbox';box.setAttribute('aria-label','Enlarged picture');
-  box.innerHTML='<button type="button" class="lhdx" aria-label="Close">&times;</button><img alt="">';
-  document.body.appendChild(box);
-  var bi=box.querySelector('img');
-  function closeBox(){if(box.open){if(box.close)box.close();else box.removeAttribute('open');}}
-  box.addEventListener('click',closeBox);
-  function openBox(src,alt){bi.src=src;bi.alt=alt||'';if(box.showModal)box.showModal();else box.setAttribute('open','');}
-  /* the page shrinks tile pictures to 500px for the small tiles: remember each original address before that happens, so View can show the sharp full-size picture */
-  if(typeof window.trim==='function'&&!window.trim.__lhd){var ot=window.trim;window.trim=function(img,done){if(!img.getAttribute('data-full')){var s=img.getAttribute('src')||'';if(s.indexOf('data:')!==0)img.setAttribute('data-full',s);}return ot(img,done);};window.trim.__lhd=1;}
-  document.querySelectorAll('.t').forEach(function(t){
-    var im=t.querySelector('img');if(!im||t.querySelector('.lhdv'))return;var s0=im.getAttribute('src')||'';if(!im.getAttribute('data-full')&&s0.indexOf('data:')!==0)im.setAttribute('data-full',s0);
-    var b=document.createElement('span');b.className='lhdv';b.setAttribute('role','button');b.tabIndex=0;b.setAttribute('aria-label','View larger');b.textContent='\uD83D\uDD0D View';
-    t.appendChild(b);
-  });
-  /* View only enlarges: the link around the tile is switched off while View is pressed, so it can never open the store */
-  function hit(e){return e.target&&e.target.closest&&e.target.closest('.lhdv');}
-  function relink(){document.querySelectorAll('a[data-lhd-h]').forEach(function(a){a.setAttribute('href',a.getAttribute('data-lhd-h'));a.removeAttribute('data-lhd-h');});}
-  function unlink(e){var v=hit(e);if(!v)return;var a=v.closest('a');if(a&&a.hasAttribute('href')){a.setAttribute('data-lhd-h',a.getAttribute('href'));a.removeAttribute('href');}}
-  function show(v){var im=v.parentNode.querySelector('img');if(im)openBox(im.getAttribute('data-full')||im.currentSrc||im.src,im.alt);}
-  ['pointerdown','mousedown','touchstart'].forEach(function(n){document.addEventListener(n,unlink,true);});
-  ['pointerup','mouseup','touchend','touchcancel','dragend'].forEach(function(n){document.addEventListener(n,function(){setTimeout(relink,400);},true);});
-  document.addEventListener('click',function(e){var v=hit(e);if(!v)return;e.preventDefault();e.stopImmediatePropagation();show(v);setTimeout(relink,0);},true);
-  document.addEventListener('keydown',function(e){var v=hit(e);if(v&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopImmediatePropagation();show(v);}},true);
   /* deterrents: no right-click save, no picture dragging, no view-source / developer-tools shortcuts */
   addEventListener('contextmenu',function(e){if(!(e.target.closest&&e.target.closest('input,textarea')))e.preventDefault();});
   addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault();});
@@ -85,9 +54,6 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-tou
 </script>
 <!--lhd-fix-end-->
 </body></html>
-
-
-
 
 
 
