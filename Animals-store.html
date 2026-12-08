@@ -1931,8 +1931,41 @@ document.addEventListener('click', function(e){
 })();
 </script>
 <!--lhd-fix-end-->
+<!--lhd-returns-start-->
+<style>
+#pd .lhd-ret{margin:2px 0 0;text-align:center;font-size:.82rem;line-height:1.45;color:#666;white-space:normal;max-height:none;overflow:visible}
+#pd .lhd-ret a{color:#2b2f8f;text-decoration:underline}
+</style>
+<script>
+(function(){
+  var URL='https://faq.spreadconnect.app/hc/en-us/articles/360020606639-Spreadconnect-s-policy-on-returns';
+  var NOTE='Misprinted, damaged or incorrect items can be refunded, credited or replaced when reported within 30 days with a photo and explanation. Items damaged, lost or delayed in delivery are not covered by us. Please contact the shipping carrier to resolve delivery issues. Change-of-mind returns are not covered. ';
+  function link(){var a=document.createElement('a');a.href=URL;a.target='_blank';a.rel='noopener';a.textContent='Return Policy';return a;}
+  function footer(){
+    var f=document.getElementById('fInfo');
+    if(!f||f.querySelector('a[data-lhd-ret]'))return;
+    var a=link();a.setAttribute('data-lhd-ret','1');
+    var p=f.querySelector('a[href="#/privacy"]');
+    if(p&&p.nextSibling)f.insertBefore(a,p.nextSibling);else f.appendChild(a);
+  }
+  function popup(){
+    var c=document.querySelector('#pd .info .cards');
+    if(!c||document.querySelector('#pd .lhd-ret'))return;
+    var d=document.createElement('p');d.className='lhd-ret';
+    d.appendChild(document.createTextNode(NOTE));d.appendChild(link());
+    c.parentNode.insertBefore(d,c.nextSibling);
+  }
+  function run(){footer();popup();}
+  function watch(id){var n=document.getElementById(id);if(n)new MutationObserver(run).observe(n,{childList:true,subtree:true});}
+  run();watch('fInfo');watch('pd');
+  document.addEventListener('DOMContentLoaded',run);
+  addEventListener('load',run);
+})();
+</script>
+<!--lhd-returns-end-->
 </body>
 </html>
+
 
 
 
