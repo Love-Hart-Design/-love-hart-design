@@ -405,6 +405,13 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-tou
 .mus-list a:hover .mus-go{background:var(--mc,var(--brand));border-color:var(--mc,var(--brand));color:#fff}
 @media(max-width:800px){.mus-grid{grid-template-columns:1fr}.mus-list a{padding:12px 18px}}
 </style>
+<style>/*lhd-cols2*/
+.dm.cols2{display:none;column-count:2;column-gap:0;min-width:480px}
+.ni.open .dm.cols2{display:block}
+@media(hover:hover){.ni:hover .dm.cols2,.ni:focus-within .dm.cols2{display:block}}
+.dm.cols2 a{break-inside:avoid}
+@media(max-width:700px){.dm.cols2{min-width:0}}
+</style>
 </head>
 <body>
 <div id="errbar" hidden></div>
@@ -1067,7 +1074,7 @@ function buildNav(){
   const themes = CATEGORIES.slice(); /*lhd-themes-all*/
   const menus = {
     apparel: el('div', {className:'dm'}, [lnk('All Apparel', href('apparel'))].concat(audBlocks, grpList.length ? [sub('By Type of Item', grpList.map(g => [g, href('apparel', {grp:g})]))] : [])),
-    collections: el('div', {className:'dm'}, COLLECTIONS.map(c => lnk(c, href('all', {col:c})))),
+    collections: el('div', {className:'dm cols2'}, COLLECTIONS.map(c => lnk(c, href('all', {col:c})))),
     themes: el('div', {className:'dm'}, [lnk('All Products', href('all'))].concat(themes.length ? [sub('Themes', themes.map(c => [c, href('all', {cat:c})]))] : []))
   };
   $('nav').replaceChildren(...items.map(([label, h, panel]) => {
@@ -1944,6 +1951,7 @@ load();
 <!--lhd-returns-end-->
 </body>
 </html>
+
 
 
 
