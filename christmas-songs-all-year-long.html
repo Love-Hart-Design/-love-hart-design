@@ -534,10 +534,10 @@ const INFO = {
   ]}
 };
 let APPAREL = []; // filled from Spreadconnect product types when products load
-const CATEGORIES = ["Baby's First",'Beer','Bruh','Cabins','Christmas Trees','Co-Worker','Cocoa','Cows','Cute Babies','Dinosaurs','Elves','First Christmas','Gingerbreads','Grinch','Grinch Baby','Guitars','Happy New Year','Holiday Spirit Cocktails','Kittens','Nativity','Naughty','Penguins','Polar Bears','Puppies','Reindeer','Santa','Snowmen','Ugly Christmas Sweater','Wine'];
+const CATEGORIES = ["Baby's First",'Beer','Bruh','Cabins','Christmas Trees','Co-Worker','Cocoa','Cows','Cute Babies','Dinosaurs','Elves','First Christmas','Gingerbreads','Grinch','Grinch Baby','Guitars','Happy New Year','Holiday Spirit Cocktails','Kittens','Nativity','Naughty','Penguins','Polar Bears','Puppies','Reindeer','Santa','Snowmen','Ugly Christmas Designs','Wine'];
 let COLORS = []; // filled from Spreadconnect colors when products load
 let COLOR_HEX = {}; // color name -> swatch color, from Spreadconnect
-const COLLECTIONS = ['First Christmas','Cute Animals','Santa Claus','Winter Wonderland','Funny Christmas','Nativity'];
+const COLLECTIONS = ['Animals','Beer','Co-Worker','Cute Animals','Family & Friends','First Christmas','Funny Christmas','Happy New Year','Holiday Spirit Cocktails','Hot Drinks','Instruments','Nativity','Naughty','Santa Claus','Ugly Christmas Designs','Ugly Christmas Sweater','Wine','Winter Wonderland'];
 // Social media pages. Put each full web address between the second pair of quotes; blank ones show as "Coming soon".
 const SOCIAL = [['Facebook','https://www.facebook.com/ChristmasSongsAllYearLong'],['Instagram','https://www.instagram.com/lovehartdesigns1/'],['TikTok','https://www.tiktok.com/@lovehartdesign'],['YouTube','https://www.youtube.com/@ChristmasSongsAllYearLong'],['Pinterest','https://www.pinterest.com/LoveHartDesign/'],['Threads','https://www.threads.com/@lovehartdesign1'],['Reddit','https://www.reddit.com/user/LoveHartDesign/']];
 const COLLECTION_MATCH = Object.fromEntries(COLLECTIONS.map(c => [c, new RegExp('^' + c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$', 'i')]));
@@ -1064,7 +1064,7 @@ function buildNav(){
   const sub = (title, links) => { const d = el('details', {className:'dsub'}, [el('summary', {textContent:title})]); links.forEach(([l, u]) => d.append(lnk(l, u))); return d; };
   const audBlocks = AUDIENCES.concat(['']).map(a => { const kinds = kindsOf(a); if(!kinds.length) return null; return sub(a || 'Other', (a ? [['All ' + a, href('apparel', {aud:a})]] : []).concat(kinds.map(k => [k, href('apparel', {app:k})]))); }).filter(Boolean);
   const grpList = GROUPS.filter(g => products.some(pp => pp.group === g));
-  const themes = CATEGORIES.filter(c => products.some(pp => pp.cats.includes(c)));
+  const themes = CATEGORIES.slice(); /*lhd-themes-all*/
   const menus = {
     apparel: el('div', {className:'dm'}, [lnk('All Apparel', href('apparel'))].concat(audBlocks, grpList.length ? [sub('By Type of Item', grpList.map(g => [g, href('apparel', {grp:g})]))] : [])),
     collections: el('div', {className:'dm'}, COLLECTIONS.map(c => lnk(c, href('all', {col:c})))),
@@ -1944,6 +1944,7 @@ load();
 <!--lhd-returns-end-->
 </body>
 </html>
+
 
 
 
