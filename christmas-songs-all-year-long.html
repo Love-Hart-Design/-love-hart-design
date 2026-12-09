@@ -412,6 +412,12 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-tou
 .dm.cols2 a{break-inside:avoid}
 @media(max-width:700px){.dm.cols2{min-width:0}}
 </style>
+<!--lhd-pager-start-->
+<style>
+#pager{flex-wrap:nowrap;gap:8px}
+@media(max-width:520px){#pager{gap:5px}#pager button{min-width:34px;height:38px;padding:0 8px;font-size:.9rem}}
+</style>
+<!--lhd-pager-end-->
 </head>
 <body>
 <div id="errbar" hidden></div>
@@ -1155,19 +1161,20 @@ function renderHome(){
   fill('newGrid', newest, 'Products are on the way. Check back soon.');
   fill('featGrid', newest.filter(p => p.featured), 'Featured products are coming soon.');
 }
-function renderPager(pages){
+function renderPager(pages){ /*lhd-pager*/
   const pg = $('pager'); pg.replaceChildren();
   if(pages < 2) return;
+  const SHOW = 5, first = Math.floor((curPage - 1) / SHOW) * SHOW + 1, last = Math.min(pages, first + SHOW - 1);
   const btn = (label, n, disabled, current) => {
     const b = el('button', {type:'button', textContent:label, disabled:!!disabled});
     if(current) b.setAttribute('aria-current', 'true');
-    b.setAttribute('aria-label', current ? 'Page ' + n + ', current page' : (/^\d+$/.test(label) ? 'Page ' + n : label + ' page'));
+    b.setAttribute('aria-label', current ? 'Page ' + n + ', current page' : (/^\d+$/.test(label) ? 'Page ' + n : label + ' ' + SHOW + ' pages'));
     b.onclick = () => { curPage = n; render(); $('pageTitle').scrollIntoView({behavior:'smooth', block:'start'}); };
     return b;
   };
-  pg.append(btn('Previous', curPage - 1, curPage === 1));
-  for(let n = 1; n <= pages; n++) pg.append(btn(String(n), n, false, n === curPage));
-  pg.append(btn('Next', curPage + 1, curPage === pages));
+  pg.append(btn('Previous', first - SHOW, first === 1));
+  for(let n = first; n <= last; n++) pg.append(btn(String(n), n, false, n === curPage));
+  pg.append(btn('Next', first + SHOW, last === pages));
 }
 function renderList(r){
   const parts = r.grps.concat(r.apps, r.cols, r.cats, r.colors.map(titleCase), r.auds);
@@ -1951,6 +1958,7 @@ load();
 <!--lhd-returns-end-->
 </body>
 </html>
+
 
 
 
