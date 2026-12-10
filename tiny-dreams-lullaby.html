@@ -999,7 +999,7 @@ function openReview(p, src){
 /* ---- routes: #/  #/all  #/specials  #/new   plus ?type=...&aud=... ---- */
 function href(mode, o = {}){
   const q = new URLSearchParams();
-  const put = (k, v) => { const a = [].concat(v || []).filter(Boolean); if(a.length) q.set(k, a.join(',')); };
+  const put = (k, v) => { const a = [].concat(v || []).filter(Boolean); if(a.length) q.set(k, a.join('|')) /*lhd-boxes*/; };
   put('grp', o.grp); put('app', o.app); put('cat', o.cat); put('color', o.color); put('aud', o.aud); put('col', o.col); put('size', o.size);
   if(o.stock) q.set('stock', '1');
   const s = q.toString();
@@ -1010,7 +1010,7 @@ function route(){
   const [path, qs] = h.split('?');
   const q = new URLSearchParams(qs || '');
   let mode = ['all','specials','new','apparel','men','women','social','music','privacy','about','sitemap','wishlist'].includes(path) ? path : 'home';
-  const list = (k, ok) => (q.get(k) || '').split(',').filter(v => ok ? ok.includes(v) : v);
+  const list = (k, ok) => { /*lhd-boxes*/ const out = []; (q.get(k) || '').split('|').forEach(v => { if(!v) return; if(!ok || ok.includes(v)) out.push(v); else v.split(',').forEach(w => { if(ok.includes(w)) out.push(w); }); }); return out; };
   let auds = list('aud', AUDIENCES);
   if(path === 'men' || path === 'women'){ if(!auds.length) auds = [path === 'men' ? 'Men' : 'Women']; mode = 'apparel'; }
   return {mode, cats:list('cat', CATEGORIES), colors:list('color', COLORS), apps:list('app', APPAREL), grps:list('grp', GROUPS), auds, cols:list('col', COLLECTIONS), sizes:list('size'), stock:q.get('stock') === '1'};
@@ -1193,7 +1193,7 @@ function renderList(r){
     if(on && key === 'app') cur.aud = []; // a product type already belongs to one audience, so drop the audience filter
     if(on && key === 'cat') cur.col = []; /*lhd-theme*/
     cur[key] = on ? cur[key].concat(val) : cur[key].filter(x => x !== val);
-    fromSidebar = true; location.hash = href(r.mode, cur);
+    const nh = href(r.mode, cur); /*lhd-boxes*/ if(nh === location.hash){ render(); return; } fromSidebar = true; location.hash = nh;
   };
   const row = (label, n, key, val, sel) => {
     const cb = el('input', {type:'checkbox', checked:sel.includes(val)});
@@ -1677,6 +1677,7 @@ const CACHE_KEY = 'tdl-products-cache-v2';
 try{ localStorage.removeItem('tdl-products-cache-v1'); }catch(e){}
 function applyFeed(arr){
   arr = arr.filter(p => !/test/i.test(p.title || p.name || ''));
+  arr = arr.filter(p => !(/color.?blast/i.test(String(p.productType || p.product_type || '')) && /crew|sweat/i.test(String(p.productType || p.product_type || '')) || String(p.productTypeId || p.product_type_id || '') === '4132')); /*lhd-no-4132*/
   products = arr.map(normalize).filter(p => p.title);
   APPAREL = Array.from(new Set(products.map(p => p.apparel).filter(Boolean))).sort((a, b) => a.localeCompare(b));
   COLORS = Array.from(new Set(products.reduce((a, p) => a.concat(p.gcolors), []))).sort((a, b) => a.localeCompare(b));
@@ -1943,6 +1944,7 @@ load();
 <!--lhd-returns-end-->
 </body>
 </html>
+
 
 
 
