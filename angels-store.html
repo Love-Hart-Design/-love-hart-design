@@ -419,7 +419,7 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-tou
 
 
 
-<!--lhd-bar--><div id="lhdbar"><div class="in"><a class="home" href="https://lovehartdesign.com/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9C.8 8.5 3 5 6.5 5c2 0 3.500 1 5.500 3 2-2 3.500-3 5.500-3 3.500 0 5.700 3.500 4 7-2.500 4.500-9.500 9-9.500 9z"/></svg>Love Hart Design</a><details><summary>Our brands</summary><div class="menu"><a href="angels-store.html" aria-current="page">Angels</a><a href="Animals-store.html">Animals</a><a href="christmas-songs-all-year-long.html">Christmas Songs All Year Long</a><a href="Fantasy-store.html">Fantasy</a><a href="https://heirloom-hart.lovable.app/">Heirloom Hart</a><a href="hunting-fishing.html">Hunting &amp; Fishing</a><a href="hush-drift.html">Hush Drift</a><a href="little-princess-lullabies.html">Little Princess Lullabies</a><a href="pure-dream-sounds.html">Pure Dream Sounds</a><a href="skulls-after-dark.html">Skulls After Dark</a><a href="tiny-dreams-lullaby.html">Tiny Dreams Lullaby</a><a href="https://lovehartdesign.com/">View all brands</a></div></details></div><script>document.addEventListener("click",function(e){var d=document.querySelector("#lhdbar details");if(d&&!d.contains(e.target))d.open=false;});</script></div><!--/lhd-bar-->
+<style id="lhd-v2-css">#drawer{z-index:60}dialog#dlg .pd>.zwrap{align-self:center}</style><!--lhd-bar--><div id="lhdbar"><div class="in"><a class="home" href="https://lovehartdesign.com/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9C.8 8.5 3 5 6.5 5c2 0 3.500 1 5.500 3 2-2 3.500-3 5.500-3 3.500 0 5.700 3.500 4 7-2.500 4.500-9.500 9-9.500 9z"/></svg>Love Hart Design</a><button type="button" id="lhdCartBtn" aria-label="Open cart" style="margin-left:auto;background:none;border:0;color:#eee;display:flex;align-items:center;gap:6px;cursor:pointer;font:inherit;font-size:.9rem;padding:0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9h18l-2 11H5zM8 9l4-6 4 6"/></svg>(<span id="lhdCartCount">0</span>)</button><details><summary>Our brands</summary><div class="menu"><a href="angels-store.html" aria-current="page">Angels</a><a href="Animals-store.html">Animals</a><a href="christmas-songs-all-year-long.html">Christmas Songs All Year Long</a><a href="Fantasy-store.html">Fantasy</a><a href="https://heirloom-hart.lovable.app/">Heirloom Hart</a><a href="hunting-fishing.html">Hunting &amp; Fishing</a><a href="hush-drift.html">Hush Drift</a><a href="little-princess-lullabies.html">Little Princess Lullabies</a><a href="pure-dream-sounds.html">Pure Dream Sounds</a><a href="skulls-after-dark.html">Skulls After Dark</a><a href="tiny-dreams-lullaby.html">Tiny Dreams Lullaby</a><a href="https://lovehartdesign.com/">View all brands</a></div></details></div><script>document.addEventListener("click",function(e){var d=document.querySelector("#lhdbar details");if(d&&!d.contains(e.target))d.open=false;});</script></div><!--/lhd-bar-->
 <div class="hd">
   <header class="top">
     <button class="hamb" id="hamb" aria-label="Open menu"><i></i><i></i><i></i></button>
@@ -1509,13 +1509,62 @@ const CARD_ICONS = [
   '<svg viewBox="0 0 38 24"><rect x=".5" y=".5" width="37" height="23" rx="3" fill="#fff" stroke="#d0d0d0"/><circle cx="19" cy="12" r="8" fill="#0079be"/><circle cx="19" cy="12" r="5.500" fill="#fff"/><rect x="18" y="5" width="2" height="14" fill="#0079be"/></svg>',
   '<svg viewBox="0 0 38 24"><rect x=".5" y=".5" width="37" height="23" rx="3" fill="#fff" stroke="#d0d0d0"/><rect x="6" y="5" width="8" height="14" rx="2" fill="#0e4c96"/><rect x="15" y="5" width="8" height="14" rx="2" fill="#c8102e"/><rect x="24" y="5" width="8" height="14" rx="2" fill="#00964e"/><g font-family="Arial,sans-serif" font-weight="700" font-size="7" fill="#fff" text-anchor="middle"><text x="10" y="15">J</text><text x="19" y="15">C</text><text x="28" y="15">B</text></g></svg>'
 ].join('');
-/*lhd-ship-v1*/
-/* Asks which country the order ships to, then sends it to checkout. Shipping prices and delivery estimates are shown on the Stripe page. */
-const LHD_COUNTRIES = [["AX", "Åland Islands"], ["AL", "Albania"], ["DZ", "Algeria"], ["AD", "Andorra"], ["AO", "Angola"], ["AI", "Anguilla"], ["AG", "Antigua and Barbuda"], ["AM", "Armenia"], ["AW", "Aruba"], ["AU", "Australia"], ["AT", "Austria"], ["AZ", "Azerbaijan"], ["BS", "Bahamas"], ["BH", "Bahrain"], ["BD", "Bangladesh"], ["BB", "Barbados"], ["BE", "Belgium"], ["BJ", "Benin"], ["BM", "Bermuda"], ["BO", "Bolivia"], ["BQ", "Bonaire, Sint Eustatius and Saba (Netherlands Antilles)"], ["BA", "Bosnia and Herzegovina"], ["BW", "Botswana"], ["BR", "Brazil"], ["VG", "British Virgin Islands"], ["BG", "Bulgaria"], ["BF", "Burkina Faso"], ["BI", "Burundi"], ["CM", "Cameroon"], ["CA", "Canada"], ["CV", "Cape Verde"], ["KY", "Cayman Islands"], ["CF", "Central African Republic"], ["CL", "Chile"], ["CO", "Colombia"], ["KM", "Comoros"], ["CG", "Congo"], ["CK", "Cook Islands"], ["CR", "Costa Rica"], ["HR", "Croatia"], ["CW", "Curaçao (Netherlands Antilles)"], ["CY", "Cyprus"], ["CZ", "Czech Republic"], ["CD", "Democratic Republic of the Congo"], ["DK", "Denmark"], ["DM", "Dominica"], ["EC", "Ecuador"], ["EG", "Egypt"], ["GQ", "Equatorial Guinea"], ["EE", "Estonia"], ["SZ", "Eswatini"], ["ET", "Ethiopia"], ["FK", "Falkland Islands"], ["FO", "Faroe Islands"], ["FJ", "Fiji"], ["FI", "Finland"], ["FR", "France"], ["GF", "French Guiana"], ["PF", "French Polynesia"], ["GA", "Gabon"], ["GM", "Gambia"], ["GE", "Georgia"], ["DE", "Germany"], ["GH", "Ghana"], ["GI", "Gibraltar"], ["GR", "Greece"], ["GL", "Greenland"], ["GD", "Grenada"], ["GP", "Guadeloupe"], ["GN", "Guinea"], ["GW", "Guinea-Bissau"], ["GY", "Guyana"], ["HT", "Haiti"], ["HN", "Honduras"], ["HK", "Hong Kong"], ["HU", "Hungary"], ["IS", "Iceland"], ["IN", "India"], ["ID", "Indonesia"], ["IE", "Ireland"], ["IL", "Israel"], ["IT", "Italy"], ["CI", "Ivory Coast"], ["JM", "Jamaica"], ["JP", "Japan"], ["KZ", "Kazakhstan"], ["KE", "Kenya"], ["KW", "Kuwait"], ["LV", "Latvia"], ["LI", "Liechtenstein"], ["LT", "Lithuania"], ["LU", "Luxembourg"], ["MO", "Macao"], ["MG", "Madagascar"], ["MW", "Malawi"], ["MY", "Malaysia"], ["MV", "Maldives"], ["ML", "Mali"], ["MT", "Malta"], ["MQ", "Martinique"], ["MR", "Mauritania"], ["MU", "Mauritius"], ["YT", "Mayotte"], ["MX", "Mexico"], ["MD", "Moldova"], ["MC", "Monaco"], ["ME", "Montenegro"], ["MS", "Montserrat"], ["MA", "Morocco"], ["MZ", "Mozambique"], ["MM", "Myanmar/Burma"], ["NA", "Namibia"], ["NR", "Nauru"], ["NP", "Nepal"], ["NL", "Netherlands"], ["NC", "New Caledonia"], ["NI", "Nicaragua"], ["NE", "Niger"], ["NG", "Nigeria"], ["MK", "North Macedonia"], ["NO", "Norway"], ["OM", "Oman"], ["PK", "Pakistan"], ["PA", "Panama"], ["PY", "Paraguay"], ["PE", "Peru"], ["PH", "Philippines"], ["PL", "Poland"], ["PT", "Portugal"], ["QA", "Qatar"], ["RE", "Reunion"], ["RO", "Romania"], ["RW", "Rwanda"], ["SH", "Saint Helena, Ascension and Tristan da Cunha"], ["KN", "Saint Kitts and Nevis"], ["LC", "Saint Lucia"], ["MF", "Saint Martin"], ["PM", "Saint Pierre and Miquelon"], ["VC", "Saint Vincent and the Grenadines"], ["SM", "San Marino"], ["ST", "São Tomé and Príncipe"], ["SA", "Saudi Arabia"], ["SN", "Senegal"], ["RS", "Serbia"], ["SC", "Seychelles"], ["SL", "Sierra Leone"], ["SG", "Singapore"], ["SX", "Sint Maarten (Netherlands Antilles)"], ["SK", "Slovakia"], ["SI", "Slovenia"], ["ZA", "South Africa"], ["ES", "Spain (including Canary Islands)"], ["LK", "Sri Lanka"], ["SR", "Suriname"], ["SE", "Sweden"], ["CH", "Switzerland"], ["TW", "Taiwan"], ["TJ", "Tajikistan"], ["TZ", "Tanzania"], ["TH", "Thailand"], ["TG", "Togo"], ["TT", "Trinidad and Tobago"], ["TN", "Tunisia"], ["TR", "Turkey"], ["TC", "Turks and Caicos Islands"], ["UG", "Uganda"], ["AE", "United Arab Emirates"], ["GB", "United Kingdom"], ["US", "United States"], ["UZ", "Uzbekistan"], ["VU", "Vanuatu"], ["VA", "Vatican City"], ["WF", "Wallis and Futuna"], ["ZM", "Zambia"], ["ZW", "Zimbabwe"]];
+/*lhd-ship-v2*/
+/* Country, shipping options and prices (same price tables as the create-checkout function), plus the cart icon in the top banner. */
+const LHD_COUNTRIES = [["US","United States"],["AX","Åland Islands"],["AL","Albania"],["DZ","Algeria"],["AD","Andorra"],["AO","Angola"],["AI","Anguilla"],["AG","Antigua and Barbuda"],["AM","Armenia"],["AW","Aruba"],["AU","Australia"],["AT","Austria"],["AZ","Azerbaijan"],["BS","Bahamas"],["BH","Bahrain"],["BD","Bangladesh"],["BB","Barbados"],["BE","Belgium"],["BJ","Benin"],["BM","Bermuda"],["BO","Bolivia"],["BQ","Bonaire, Sint Eustatius and Saba (Netherlands Antilles)"],["BA","Bosnia and Herzegovina"],["BW","Botswana"],["BR","Brazil"],["VG","British Virgin Islands"],["BG","Bulgaria"],["BF","Burkina Faso"],["BI","Burundi"],["CM","Cameroon"],["CA","Canada"],["CV","Cape Verde"],["KY","Cayman Islands"],["CF","Central African Republic"],["CL","Chile"],["CO","Colombia"],["KM","Comoros"],["CG","Congo"],["CK","Cook Islands"],["CR","Costa Rica"],["HR","Croatia"],["CW","Curaçao (Netherlands Antilles)"],["CY","Cyprus"],["CZ","Czech Republic"],["CD","Democratic Republic of the Congo"],["DK","Denmark"],["DM","Dominica"],["EC","Ecuador"],["EG","Egypt"],["GQ","Equatorial Guinea"],["EE","Estonia"],["SZ","Eswatini"],["ET","Ethiopia"],["FK","Falkland Islands"],["FO","Faroe Islands"],["FJ","Fiji"],["FI","Finland"],["FR","France"],["GF","French Guiana"],["PF","French Polynesia"],["GA","Gabon"],["GM","Gambia"],["GE","Georgia"],["DE","Germany"],["GH","Ghana"],["GI","Gibraltar"],["GR","Greece"],["GL","Greenland"],["GD","Grenada"],["GP","Guadeloupe"],["GN","Guinea"],["GW","Guinea-Bissau"],["GY","Guyana"],["HT","Haiti"],["HN","Honduras"],["HK","Hong Kong"],["HU","Hungary"],["IS","Iceland"],["IN","India"],["ID","Indonesia"],["IE","Ireland"],["IL","Israel"],["IT","Italy"],["CI","Ivory Coast"],["JM","Jamaica"],["JP","Japan"],["KZ","Kazakhstan"],["KE","Kenya"],["KW","Kuwait"],["LV","Latvia"],["LI","Liechtenstein"],["LT","Lithuania"],["LU","Luxembourg"],["MO","Macao"],["MG","Madagascar"],["MW","Malawi"],["MY","Malaysia"],["MV","Maldives"],["ML","Mali"],["MT","Malta"],["MQ","Martinique"],["MR","Mauritania"],["MU","Mauritius"],["YT","Mayotte"],["MX","Mexico"],["MD","Moldova"],["MC","Monaco"],["ME","Montenegro"],["MS","Montserrat"],["MA","Morocco"],["MZ","Mozambique"],["MM","Myanmar/Burma"],["NA","Namibia"],["NR","Nauru"],["NP","Nepal"],["NL","Netherlands"],["NC","New Caledonia"],["NI","Nicaragua"],["NE","Niger"],["NG","Nigeria"],["MK","North Macedonia"],["NO","Norway"],["OM","Oman"],["PK","Pakistan"],["PA","Panama"],["PY","Paraguay"],["PE","Peru"],["PH","Philippines"],["PL","Poland"],["PT","Portugal"],["QA","Qatar"],["RE","Reunion"],["RO","Romania"],["RW","Rwanda"],["SH","Saint Helena, Ascension and Tristan da Cunha"],["KN","Saint Kitts and Nevis"],["LC","Saint Lucia"],["MF","Saint Martin"],["PM","Saint Pierre and Miquelon"],["VC","Saint Vincent and the Grenadines"],["SM","San Marino"],["ST","São Tomé and Príncipe"],["SA","Saudi Arabia"],["SN","Senegal"],["RS","Serbia"],["SC","Seychelles"],["SL","Sierra Leone"],["SG","Singapore"],["SX","Sint Maarten (Netherlands Antilles)"],["SK","Slovakia"],["SI","Slovenia"],["ZA","South Africa"],["ES","Spain (including Canary Islands)"],["LK","Sri Lanka"],["SR","Suriname"],["SE","Sweden"],["CH","Switzerland"],["TW","Taiwan"],["TJ","Tajikistan"],["TZ","Tanzania"],["TH","Thailand"],["TG","Togo"],["TT","Trinidad and Tobago"],["TN","Tunisia"],["TR","Turkey"],["TC","Turks and Caicos Islands"],["UG","Uganda"],["AE","United Arab Emirates"],["GB","United Kingdom"],["UZ","Uzbekistan"],["VU","Vanuatu"],["VA","Vatican City"],["WF","Wallis and Futuna"],["ZM","Zambia"],["ZW","Zimbabwe"]];
+const LHD_T = {"A":[[1,699],[1551,989],[2801,1237],[4001,1723],[6001,2207],[8001,3047],[10001,4561],[17501,5427]],"B":[[1,489],[1351,675],[2451,1030],[5001,1937],[7501,3047],[10001,4978],[17500,6125]],"C":[[1,2200],[1351,2445],[2451,3400],[5001,4300],[7501,5850],[10001,7500],[17500,8500]],"CAP":[[1,1850],[2451,2100],[5001,3400],[7501,4600],[10001,6000],[17500,6500]],"USS":[[1,365],[501,477],[1651,599],[2801,987],[4001,1325],[6001,1545],[8501,2135],[10001,2910],[15001,3337],[20001,3885]],"USP":[[1,562],[1351,767],[2451,1087],[5001,1511],[7501,1943],[10001,3210],[17500,3845]],"USE":[[1,1633],[1351,2095],[2451,2380],[5001,3400],[7501,4350],[10001,6100],[17500,6800]]};
+const LHD_G = [{"c":"AL,DZ,AO,AI,AG,AM,AW,AU,AT,AZ,BS,BH,BD,BB,BE,BJ,BM,BO,BA,BW,BR,VG,BF,BI,CM,CV,KY,CL,CO,CG,CK,CR,HR,CY,CD,DK,DM,EC,EG,SZ,ET,FK,FJ,FR,GF,PF,GA,GM,GE,DE,GH,GI,GR,GL,GP,GN,GW,GY,HT,HN,HK,HU,IS,IN,ID,IE,IL,IT,CI,JM,JP,KZ,KE,KW,LV,LI,LT,LU,MO,MK,MG,MW,MY,MV,ML,MT,MQ,MR,MU,MX,MD,MC,ME,MA,MZ,NA,NP,NL,NC,NI,NE,NG,NO,OM,PK,PA,PY,PE,PH,PL,PT,QA,RE,RO,RW,KN,LC,MF,SM,SA,SN,RS,SC,SG,SK,SI,ZA,ES,LK,SR,SE,CH,TW,TJ,TZ,TH,TG,TT,TN,TR,TC,UG,AE,GB,UZ,VU,WF,ZM,ZW","m":[["International Standard (tracking included)","A",14,25]]},{"c":"AX,BG,CZ,EE,FI","m":[["International Standard (tracking included)","A",18,25]]},{"c":"CF,KM,GQ,YT,MM,NR,SH,PM,ST,SL","m":[["International Standard (tracking included)","B",14,25]]},{"c":"AD,FO,GD,MS,CW,SX,BQ,VA","m":[["International Express (tracking included, no PO Boxes)","C",5,7]]},{"c":"US","m":[["Standard","USS",7,18],["Premium","USP",6,18],["Express (not available for AK, HI, PO Box or APO)","USE",4,5]]},{"c":"CA","m":[["International Standard (tracking included)","A",12,25],["International Premium (tracking included, no PO Boxes)","CAP",7,11],["International Express (tracking included, no PO Boxes)","C",5,7]]},{"c":"VC","m":[["International Shipping (tracking included)","C",14,25]]}];
+const LHD_MAP = {};
+LHD_G.forEach(function(g){ g.c.split(',').forEach(function(cc){ LHD_MAP[cc] = g.m; }); });
+function lhdShipFor(cc, cents){
+  var m = LHD_MAP[cc]; if(!m) return null;
+  return m.map(function(x){
+    var t = LHD_T[x[1]], c = t[0][1];
+    t.forEach(function(r){ if(cents >= r[0]) c = r[1]; });
+    return {name:x[0], cents:c + 100, min:x[2], max:x[3]};
+  });
+}
+function lhdNum(s){ var m = String(s || '').match(/[0-9]+(?:\.[0-9]+)?/); return m ? parseFloat(m[0]) : 0; }
+function lhdSaved(){ try{ return localStorage.getItem('lhd-ship-country') || ''; }catch(e){ return ''; } }
+function lhdSave(c){ try{ localStorage.setItem('lhd-ship-country', c); }catch(e){} }
+/* The country picker that lives inside the product window. get() returns the chosen country code, or '' if none. */
+function lhdShipBox(getPrice){
+  var wrap = document.createElement('div'); wrap.className = 'lhd-shipbox';
+  var lab = document.createElement('b'); lab.textContent = 'Country';
+  var sel = document.createElement('select'); sel.setAttribute('aria-label', 'Country you are shipping to');
+  sel.setAttribute('style', 'width:100%;padding:9px;font:inherit;border:1px solid #bbb;border-radius:4px;background:#fff;color:#222;margin:6px 0 0');
+  var first = document.createElement('option'); first.value = ''; first.textContent = 'Choose your country'; sel.appendChild(first);
+  var saved = lhdSaved();
+  LHD_COUNTRIES.forEach(function(c){ var o = document.createElement('option'); o.value = c[0]; o.textContent = c[1]; if(c[0] === saved) o.selected = true; sel.appendChild(o); });
+  var out = document.createElement('div'); out.setAttribute('style', 'font-size:.85rem;margin-top:8px;line-height:1.4');
+  function money(c){ return '$' + (c / 100).toFixed(2); }
+  function show(){
+    out.replaceChildren();
+    if(!sel.value) return;
+    var opts = lhdShipFor(sel.value, Math.round(getPrice() * 100));
+    if(!opts){ out.textContent = 'Sorry, we cannot ship to that country yet.'; return; }
+    opts.forEach(function(o){
+      var d = document.createElement('div'); d.setAttribute('style', 'padding:4px 0;border-bottom:1px solid #eee');
+      var n = document.createElement('b'); n.textContent = o.name + ': ' + money(o.cents);
+      var e = document.createElement('div'); e.setAttribute('style', 'opacity:.75'); e.textContent = 'Estimated delivery ' + o.min + ' to ' + o.max + ' days';
+      d.append(n, e); out.appendChild(d);
+    });
+    var note = document.createElement('div'); note.setAttribute('style', 'opacity:.75;margin-top:6px');
+    note.textContent = 'Shipping shown is for this item alone. Your final shipping price is based on everything in your cart and is confirmed at checkout. A tracking number is provided.' + (sel.value !== 'US' ? ' Orders shipped outside the US may be subject to import taxes, customs and duties upon delivery.' : '');
+    out.appendChild(note);
+  }
+  sel.onchange = function(){ if(sel.value) lhdSave(sel.value); show(); };
+  show();
+  wrap.append(lab, sel, out);
+  return {el:wrap, get:function(){ return sel.value; }};
+}
+/* Used by the cart's Check out button, and by Buy now only if no country was chosen in the window. */
 function lhdCountry(){
+  var pre = window.lhdBuy; window.lhdBuy = null;
+  if(pre && pre.c && Date.now() - pre.t < 5000) return Promise.resolve(pre.c);
   return new Promise(function(resolve){
     var old = document.getElementById('lhdShip'); if(old) old.remove();
-    var saved = ''; try{ saved = localStorage.getItem('lhd-ship-country') || ''; }catch(e){}
+    var saved = lhdSaved();
     var wrap = document.createElement('div'); wrap.id = 'lhdShip';
     wrap.setAttribute('style', 'position:fixed;top:0;left:0;right:0;bottom:0;z-index:99999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px');
     var box = document.createElement('div');
@@ -1536,7 +1585,7 @@ function lhdCountry(){
     wrap.onclick = function(e){ if(e.target === wrap) done(null); };
     go.onclick = function(){
       if(!sel.value){ err.textContent = 'Please choose a country.'; return; }
-      try{ localStorage.setItem('lhd-ship-country', sel.value); }catch(e){}
+      lhdSave(sel.value);
       done(sel.value);
     };
     document.addEventListener('keydown', onKey);
@@ -1545,6 +1594,16 @@ function lhdCountry(){
     sel.focus();
   });
 }
+/* Top banner cart icon: shows the cart count, opens this store's cart. A link ending in ?cart=1 opens the cart on arrival. */
+(function(){
+  var b = document.getElementById('lhdCartBtn'), n = document.getElementById('lhdCartCount'), c = document.getElementById('cartCount'), o = document.getElementById('openCart');
+  if(b && o) b.onclick = function(){ o.click(); };
+  if(n && c){
+    n.textContent = c.textContent || '0';
+    try{ new MutationObserver(function(){ n.textContent = c.textContent || '0'; }).observe(c, {childList:true, characterData:true, subtree:true}); }catch(e){}
+  }
+  if(/[?&]cart=1/.test(location.search) && o) setTimeout(function(){ o.click(); }, 500);
+})();
 
 // Buy now: sends just this one item straight to Stripe, without touching what is already in the cart
 async function checkoutNow(items, out){
@@ -1629,6 +1688,8 @@ function openProduct(p, colors){
         info.append(lab, row);
       }
     }
+    const lhdBox = lhdShipBox(function(){ return lhdNum(v ? v.price : priceText(p)); });
+    info.append(lhdBox.el);
     const err = el('p', {className:'msg'});
     const add = el('button', {className:'add', type:'button', textContent:'Add to cart'});
     // checks that a style, size and color were chosen, and returns the cart line (or nothing, with a message)
@@ -1636,6 +1697,7 @@ function openProduct(p, colors){
       if(!v){ err.textContent = 'Choose a style first.'; return null; }
       if(v.sizes.length && !size){ err.textContent = 'Choose a size first.'; return null; }
       if(v.colors.length && !color){ err.textContent = 'Choose a color first.'; return null; }
+      if(!lhdBox.get()){ err.textContent = 'Choose your country first.'; return null; }
       const styleName = multi ? v.label : (v.apparel || '');
       return {key:[v.id, size, color].join('|'), id:v.id, title:p.title + (styleName ? ' (' + styleName + ')' : ''), price:v.price, img:v.img, size, color, qty:1};
     };
@@ -1651,7 +1713,7 @@ function openProduct(p, colors){
       const line = pickLine();
       if(!line) return;
       stripeBtn.disabled = true;
-      checkoutNow([line], err).then(() => { stripeBtn.disabled = false; });
+      (window.lhdBuy = {c:lhdBox.get(), t:Date.now()}, checkoutNow([line], err)).then(() => { stripeBtn.disabled = false; });
     };
     const cards = el('div', {className:'cards', role:'img'});
     cards.setAttribute('aria-label', 'Accepted cards: Visa, Mastercard, American Express, Discover, Diners Club, JCB');
@@ -1993,6 +2055,7 @@ load();
 <!--lhd-returns-end-->
 </body>
 </html>
+
 
 
 
