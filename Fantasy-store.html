@@ -488,6 +488,7 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-tou
   <div style="display:flex;justify-content:space-between;align-items:center"><h2>Your cart</h2><button class="x" style="position:static" id="closeCart" aria-label="Close cart">&times;</button></div>
   <div class="items" id="items"></div>
   <p><b>Total: <span id="total">$0.00</span></b></p>
+  <p class="lhd-shipnote" style="font-size:.82rem;opacity:.8;margin:.5rem 0">Shipping is added at checkout. A tracking number is provided. Orders shipped outside the US may be subject to import taxes, customs and duties upon delivery.</p>
   <button class="add" id="checkout">Check out</button>
   <p class="msg" id="msg"></p>
 </aside>
@@ -1508,13 +1509,52 @@ const CARD_ICONS = [
   '<svg viewBox="0 0 38 24"><rect x=".5" y=".5" width="37" height="23" rx="3" fill="#fff" stroke="#d0d0d0"/><circle cx="19" cy="12" r="8" fill="#0079be"/><circle cx="19" cy="12" r="5.500" fill="#fff"/><rect x="18" y="5" width="2" height="14" fill="#0079be"/></svg>',
   '<svg viewBox="0 0 38 24"><rect x=".5" y=".5" width="37" height="23" rx="3" fill="#fff" stroke="#d0d0d0"/><rect x="6" y="5" width="8" height="14" rx="2" fill="#0e4c96"/><rect x="15" y="5" width="8" height="14" rx="2" fill="#c8102e"/><rect x="24" y="5" width="8" height="14" rx="2" fill="#00964e"/><g font-family="Arial,sans-serif" font-weight="700" font-size="7" fill="#fff" text-anchor="middle"><text x="10" y="15">J</text><text x="19" y="15">C</text><text x="28" y="15">B</text></g></svg>'
 ].join('');
+/*lhd-ship-v1*/
+/* Asks which country the order ships to, then sends it to checkout. Shipping prices and delivery estimates are shown on the Stripe page. */
+const LHD_COUNTRIES = [["AX", "Åland Islands"], ["AL", "Albania"], ["DZ", "Algeria"], ["AD", "Andorra"], ["AO", "Angola"], ["AI", "Anguilla"], ["AG", "Antigua and Barbuda"], ["AM", "Armenia"], ["AW", "Aruba"], ["AU", "Australia"], ["AT", "Austria"], ["AZ", "Azerbaijan"], ["BS", "Bahamas"], ["BH", "Bahrain"], ["BD", "Bangladesh"], ["BB", "Barbados"], ["BE", "Belgium"], ["BJ", "Benin"], ["BM", "Bermuda"], ["BO", "Bolivia"], ["BQ", "Bonaire, Sint Eustatius and Saba (Netherlands Antilles)"], ["BA", "Bosnia and Herzegovina"], ["BW", "Botswana"], ["BR", "Brazil"], ["VG", "British Virgin Islands"], ["BG", "Bulgaria"], ["BF", "Burkina Faso"], ["BI", "Burundi"], ["CM", "Cameroon"], ["CA", "Canada"], ["CV", "Cape Verde"], ["KY", "Cayman Islands"], ["CF", "Central African Republic"], ["CL", "Chile"], ["CO", "Colombia"], ["KM", "Comoros"], ["CG", "Congo"], ["CK", "Cook Islands"], ["CR", "Costa Rica"], ["HR", "Croatia"], ["CW", "Curaçao (Netherlands Antilles)"], ["CY", "Cyprus"], ["CZ", "Czech Republic"], ["CD", "Democratic Republic of the Congo"], ["DK", "Denmark"], ["DM", "Dominica"], ["EC", "Ecuador"], ["EG", "Egypt"], ["GQ", "Equatorial Guinea"], ["EE", "Estonia"], ["SZ", "Eswatini"], ["ET", "Ethiopia"], ["FK", "Falkland Islands"], ["FO", "Faroe Islands"], ["FJ", "Fiji"], ["FI", "Finland"], ["FR", "France"], ["GF", "French Guiana"], ["PF", "French Polynesia"], ["GA", "Gabon"], ["GM", "Gambia"], ["GE", "Georgia"], ["DE", "Germany"], ["GH", "Ghana"], ["GI", "Gibraltar"], ["GR", "Greece"], ["GL", "Greenland"], ["GD", "Grenada"], ["GP", "Guadeloupe"], ["GN", "Guinea"], ["GW", "Guinea-Bissau"], ["GY", "Guyana"], ["HT", "Haiti"], ["HN", "Honduras"], ["HK", "Hong Kong"], ["HU", "Hungary"], ["IS", "Iceland"], ["IN", "India"], ["ID", "Indonesia"], ["IE", "Ireland"], ["IL", "Israel"], ["IT", "Italy"], ["CI", "Ivory Coast"], ["JM", "Jamaica"], ["JP", "Japan"], ["KZ", "Kazakhstan"], ["KE", "Kenya"], ["KW", "Kuwait"], ["LV", "Latvia"], ["LI", "Liechtenstein"], ["LT", "Lithuania"], ["LU", "Luxembourg"], ["MO", "Macao"], ["MG", "Madagascar"], ["MW", "Malawi"], ["MY", "Malaysia"], ["MV", "Maldives"], ["ML", "Mali"], ["MT", "Malta"], ["MQ", "Martinique"], ["MR", "Mauritania"], ["MU", "Mauritius"], ["YT", "Mayotte"], ["MX", "Mexico"], ["MD", "Moldova"], ["MC", "Monaco"], ["ME", "Montenegro"], ["MS", "Montserrat"], ["MA", "Morocco"], ["MZ", "Mozambique"], ["MM", "Myanmar/Burma"], ["NA", "Namibia"], ["NR", "Nauru"], ["NP", "Nepal"], ["NL", "Netherlands"], ["NC", "New Caledonia"], ["NI", "Nicaragua"], ["NE", "Niger"], ["NG", "Nigeria"], ["MK", "North Macedonia"], ["NO", "Norway"], ["OM", "Oman"], ["PK", "Pakistan"], ["PA", "Panama"], ["PY", "Paraguay"], ["PE", "Peru"], ["PH", "Philippines"], ["PL", "Poland"], ["PT", "Portugal"], ["QA", "Qatar"], ["RE", "Reunion"], ["RO", "Romania"], ["RW", "Rwanda"], ["SH", "Saint Helena, Ascension and Tristan da Cunha"], ["KN", "Saint Kitts and Nevis"], ["LC", "Saint Lucia"], ["MF", "Saint Martin"], ["PM", "Saint Pierre and Miquelon"], ["VC", "Saint Vincent and the Grenadines"], ["SM", "San Marino"], ["ST", "São Tomé and Príncipe"], ["SA", "Saudi Arabia"], ["SN", "Senegal"], ["RS", "Serbia"], ["SC", "Seychelles"], ["SL", "Sierra Leone"], ["SG", "Singapore"], ["SX", "Sint Maarten (Netherlands Antilles)"], ["SK", "Slovakia"], ["SI", "Slovenia"], ["ZA", "South Africa"], ["ES", "Spain (including Canary Islands)"], ["LK", "Sri Lanka"], ["SR", "Suriname"], ["SE", "Sweden"], ["CH", "Switzerland"], ["TW", "Taiwan"], ["TJ", "Tajikistan"], ["TZ", "Tanzania"], ["TH", "Thailand"], ["TG", "Togo"], ["TT", "Trinidad and Tobago"], ["TN", "Tunisia"], ["TR", "Turkey"], ["TC", "Turks and Caicos Islands"], ["UG", "Uganda"], ["AE", "United Arab Emirates"], ["GB", "United Kingdom"], ["US", "United States"], ["UZ", "Uzbekistan"], ["VU", "Vanuatu"], ["VA", "Vatican City"], ["WF", "Wallis and Futuna"], ["ZM", "Zambia"], ["ZW", "Zimbabwe"]];
+function lhdCountry(){
+  return new Promise(function(resolve){
+    var old = document.getElementById('lhdShip'); if(old) old.remove();
+    var saved = ''; try{ saved = localStorage.getItem('lhd-ship-country') || ''; }catch(e){}
+    var wrap = document.createElement('div'); wrap.id = 'lhdShip';
+    wrap.setAttribute('style', 'position:fixed;top:0;left:0;right:0;bottom:0;z-index:99999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px');
+    var box = document.createElement('div');
+    box.setAttribute('style', 'background:#fff;color:#222;border-radius:12px;max-width:420px;width:100%;padding:22px;box-shadow:0 10px 40px rgba(0,0,0,.35);font:15px/1.45 system-ui,Arial,sans-serif');
+    var h = document.createElement('h3'); h.textContent = 'Where are we shipping your order?'; h.setAttribute('style', 'margin:0 0 10px;font-size:1.15rem;color:#222');
+    var sel = document.createElement('select'); sel.setAttribute('style', 'width:100%;padding:10px;font-size:1rem;border:1px solid #bbb;border-radius:8px;color:#222;background:#fff');
+    var first = document.createElement('option'); first.value = ''; first.textContent = 'Choose your country'; sel.appendChild(first);
+    LHD_COUNTRIES.forEach(function(c){ var o = document.createElement('option'); o.value = c[0]; o.textContent = c[1]; if(c[0] === saved) o.selected = true; sel.appendChild(o); });
+    var note = document.createElement('p'); note.setAttribute('style', 'margin:12px 0;font-size:.85rem;color:#555');
+    note.textContent = 'Next you will see your shipping options, prices and estimated delivery times. A tracking number is provided. Orders shipped outside the US may be subject to import taxes, customs and duties upon delivery. These are set by your country and are not included in your total.';
+    var err = document.createElement('p'); err.setAttribute('style', 'margin:0 0 8px;color:#b00020;font-size:.9rem;min-height:1.2em');
+    var row = document.createElement('div'); row.setAttribute('style', 'display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap');
+    var cancel = document.createElement('button'); cancel.type = 'button'; cancel.textContent = 'Cancel'; cancel.setAttribute('style', 'padding:9px 16px;border:1px solid #bbb;border-radius:999px;background:#fff;color:#222;cursor:pointer;font:inherit');
+    var go = document.createElement('button'); go.type = 'button'; go.className = 'add'; go.textContent = 'Continue to checkout';
+    function done(v){ document.removeEventListener('keydown', onKey); wrap.remove(); resolve(v); }
+    function onKey(e){ if(e.key === 'Escape') done(null); }
+    cancel.onclick = function(){ done(null); };
+    wrap.onclick = function(e){ if(e.target === wrap) done(null); };
+    go.onclick = function(){
+      if(!sel.value){ err.textContent = 'Please choose a country.'; return; }
+      try{ localStorage.setItem('lhd-ship-country', sel.value); }catch(e){}
+      done(sel.value);
+    };
+    document.addEventListener('keydown', onKey);
+    row.append(cancel, go);
+    box.append(h, sel, note, err, row); wrap.appendChild(box); document.body.appendChild(wrap);
+    sel.focus();
+  });
+}
+
 // Buy now: sends just this one item straight to Stripe, without touching what is already in the cart
 async function checkoutNow(items, out){
   if(!CHECKOUT_URL){ out.textContent = 'Checkout opens once Stripe is connected.'; return; }
+  out.textContent = '';
+  const lhdC = await lhdCountry(); if(!lhdC) return; /*lhd-ship*/
   out.textContent = 'Taking you to checkout...';
   try{
     try{ sessionStorage.setItem('fantasy-buynow', '1'); }catch(e){}
-    const r = await fetch(CHECKOUT_URL, {method:'POST', headers:{'Content-Type':'application/json', ...(ANON_KEY && {Authorization:'Bearer ' + ANON_KEY})}, body:JSON.stringify({cart:items, returnUrl:location.href.split('#')[0].split('?')[0]})});
+    const r = await fetch(CHECKOUT_URL, {method:'POST', headers:{'Content-Type':'application/json', ...(ANON_KEY && {Authorization:'Bearer ' + ANON_KEY})}, body:JSON.stringify({country:lhdC, cart:items, returnUrl:location.href.split('#')[0].split('?')[0]})});
     const j = await r.json();
     if(j.url) location.href = j.url; else throw new Error(j.error || 'No checkout URL');
   }catch(e){
@@ -1671,9 +1711,11 @@ $('checkout').onclick = async () => {
   const msg = $('msg');
   if(!cart.length){ msg.textContent = 'Add something to your cart first.'; return; }
   if(!CHECKOUT_URL){ msg.textContent = 'Checkout opens once Stripe is connected.'; return; }
+  msg.textContent = '';
+  const lhdC = await lhdCountry(); if(!lhdC) return; /*lhd-ship*/
   msg.textContent = 'Taking you to checkout...';
   try{
-    const r = await fetch(CHECKOUT_URL, {method:'POST', headers:{'Content-Type':'application/json', ...(ANON_KEY && {Authorization:'Bearer ' + ANON_KEY})}, body:JSON.stringify({cart, returnUrl:location.href.split('#')[0].split('?')[0]})});
+    const r = await fetch(CHECKOUT_URL, {method:'POST', headers:{'Content-Type':'application/json', ...(ANON_KEY && {Authorization:'Bearer ' + ANON_KEY})}, body:JSON.stringify({country:lhdC, cart, returnUrl:location.href.split('#')[0].split('?')[0]})});
     const j = await r.json();
     if(j.url) location.href = j.url; else throw new Error(j.error || 'No checkout URL');
   }catch(e){ msg.textContent = (e && e.message && e.message !== 'No checkout URL' && e.message !== 'Failed to fetch') ? e.message : 'Checkout could not start. Please try again.'; }
@@ -1951,6 +1993,7 @@ load();
 <!--lhd-returns-end-->
 </body>
 </html>
+
 
 
 
