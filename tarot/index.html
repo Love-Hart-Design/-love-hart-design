@@ -16,7 +16,7 @@ label{margin:0 9px;white-space:nowrap}footer{font-size:16px;color:#bfc1d3;margin
 #m{visibility:hidden}
 #load{position:fixed;inset:0;background:#06020b;z-index:99;display:grid;place-items:center;color:#dfe3ee;font-size:22px;transition:opacity .6s}
 .box,.astro .box,footer,dialog,.box h3,.box p{text-align:center!important;margin-left:auto;margin-right:auto}.sky td{text-align:center!important}
-</style></head><body><div id="load">✦ Hart of the Stars ✦</div><p style="margin:0;padding:10px;text-align:left"><a href="https://lovehartdesign.com/" style="color:#dfe3ee">← Back to Love Hart Design</a></p><main id="m"></main><script>/*loadFailsafe*/setTimeout(()=>{const l=document.getElementById("load");if(l)l.remove();document.getElementById("m").style.visibility="visible"},2500)</script><script src="data.js?v=10"></script><script src="game.js?v=10"></script><script src="astronomy.browser.min.js"></script><script src="astro.js?v=10"></script><script src="babylon.js"></script><script src="gsap.min.js"></script><script src="stage1.js?v=10"></script><script>
+</style></head><body><div id="load">✦ Hart of the Stars ✦</div><p style="margin:0;padding:10px;text-align:left"><a href="https://lovehartdesign.com/" style="color:#dfe3ee">← Back to Love Hart Design</a></p><main id="m"></main><script>/*loadFailsafe*/setTimeout(()=>{const l=document.getElementById("load");if(l)l.remove();document.getElementById("m").style.visibility="visible"},2500)</script><script src="data.js?v=11"></script><script src="game.js?v=11"></script><script src="astronomy.browser.min.js"></script><script src="astro.js?v=11"></script><script src="babylon.js"></script><script src="gsap.min.js"></script><script src="stage1.js?v=11"></script><script>
 /* Stage 3: Crystal Ball, Angel Number, Angel Card, credits popup, hero card, loading fade */
 document.head.insertAdjacentHTML('beforeend',`<style>
 .hero{width:118px;margin:6px auto 0;filter:drop-shadow(0 10px 18px #000c);animation:floaty 4s ease-in-out infinite;cursor:pointer}
@@ -331,6 +331,56 @@ const hero=M.querySelector('.hero');
 document.onmousemove=e=>{const x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);
 if(hero&&document.body.contains(hero))hero.style.transform=`rotateY(${x*22}deg) rotateX(${-y*16}deg) translateY(-4px)`;
 menu.style.transform=`rotateY(${x*3.5}deg) rotateX(${-y*2.5}deg)`}};
+home();
+</script>
+<script>
+/* Question-first hero + Spread Library */
+document.head.insertAdjacentHTML('beforeend',`<style>
+.askhero{max-width:640px;margin:14px auto 4px;padding:18px;border-radius:20px;
+background:linear-gradient(165deg,#3f2168c2,#1a0a30d9);border:1.5px solid #cdd3e6;backdrop-filter:blur(9px);
+box-shadow:inset 0 1px 0 #ffffff55,0 8px 0 #170b2b,0 22px 36px #000c}
+.askhero input{font:inherit;width:100%;padding:13px 16px;border-radius:14px;text-align:center;
+background:#0d0518;color:#fff;border:1.5px solid #c4cad8;box-shadow:inset 0 3px 10px #000}
+.askhero input:focus{outline:none;border-color:#fff;box-shadow:inset 0 3px 10px #000,0 0 20px #b9b0ff88}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0 4px}
+.chips button{font-size:15px;padding:6px 16px;margin:0;border-radius:20px}
+.examples{font-size:14.5px;opacity:.92;margin-top:10px}
+.examples span{display:block;cursor:pointer;padding:3px}.examples span:hover{color:#fff;text-shadow:0 0 12px #b9b0ff}
+</style>`);
+const SPREADS={
+love:['Love Reading',['You','Them','The Connection','The Challenge','Where It Leads']],
+money:['Money & Work',['Where You Stand','The Opportunity','The Blockage','Advice','Outcome']],
+decision:['Decision / Horseshoe',['Past','Present','Hidden Influence','Obstacle','Outside Influence','Advice','Outcome']],
+week:['Week Ahead',['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday']],
+celtic:['Celtic Cross',['Present','Challenge','Past','Future','Above','Below','Advice','Outside Influence','Hopes & Fears','Outcome']]};
+Object.assign(lead,{'You':'Your heart in this.','Them':'Their energy toward you.','The Connection':'What binds you two.','The Challenge':'What tests this bond.','Where It Leads':'Where this is heading.','Where You Stand':'Your position right now.','The Opportunity':'What is opening for you.','Hidden Influence':'Working beneath the surface.','Obstacle':'What stands in the way.','Outside Influence':'People and forces around you.','Monday':'Monday.','Tuesday':'Tuesday.','Wednesday':'Wednesday.','Thursday':'Thursday.','Friday':'Friday.','Saturday':'Saturday.','Sunday':'Sunday.','Above':'What you are reaching for.','Below':'What grounds or undermines you.','Hopes & Fears':'What you hope and fear at once.'});
+function spread(key){const [title,pos]=SPREADS[key];const qEl=$('#q');Q=qEl?qEl.value.replace(/[<>&]/g,'').trim():'';
+stop();const deck=[...CARDS];for(let i=77;i>0;i--){const j=rand(i+1);[deck[i],deck[j]]=[deck[j],deck[i]]}
+R={mode:key,open:0,title:title+(Q?` — Question: ${Q}`:''),cards:pos.map((q,i)=>({q,c:deck[i],r:opt.rev&&rand(4)==0,on:false}))};
+R.cards.forEach(x=>new Image().src=x.c.img);
+show(`<h2>${R.title}</h2><p>Tap each card to turn it over.</p><div class="row shuf">${R.cards.map((x,i)=>`<div class="slot"><h3>${x.q}</h3><div class="card" id="c${i}" onclick="flip(${i})"><div class="in"><div class="b">✦</div><div class="f ${x.r?'rev':''}"><img src="${x.c.img}" alt="${x.c.name}"></div></div></div></div>`).join('')}</div><div id="text"></div>${btn('Stop voice','stop()')}${btn('Home','home()')}`);
+if(opt.sfx)[0,.15,.3,.45].forEach(whoosh)}
+function drawForMe(){const v=($('#q').value||'').toLowerCase();
+if(/love|relationship|partner|boyfriend|girlfriend|husband|wife|ex |crush|marry/.test(v))return spread('love');
+if(/job|money|work|career|business|pay|promotion|boss/.test(v))return spread('money');
+if(/should i|decide|decision|choose|choice|move|stay|leave/.test(v))return spread('decision');
+if(/week/.test(v))return spread('week');
+deal('three')}
+const EXAMPLES=['What does my heart need to hear today?','Should I take this opportunity?','Where is this relationship heading?','What is blocking my money?','What should I focus on this week?'];
+const h8=home;
+home=()=>{h8();const menu=M.querySelector('.menu');if(!menu)return;
+if(!M.querySelector('.askhero'))menu.insertAdjacentHTML('beforebegin',`<div class="askhero">
+<p style="margin:0 0 10px">Ask a question, or tap Draw and let the cards speak.</p>
+<input id="q" maxlength="150" placeholder="What is on your mind?">
+<div class="chips">
+<button onclick="spread('love')">💜 Love</button><button onclick="spread('money')">💰 Money & Work</button>
+<button onclick="spread('decision')">🧭 Decision</button><button onclick="spread('week')">🌙 Week Ahead</button>
+<button onclick="spread('celtic')">✦ Celtic Cross</button></div>
+<button class="big" style="font-size:22px;padding:13px 34px;margin-top:12px" onclick="drawForMe()">Draw My Cards</button>
+<div class="examples">${EXAMPLES.map(e=>`<span onclick="document.getElementById('q').value=this.textContent">“${e}”</span>`).join('')}</div></div>`);
+const grid=menu.querySelector('.grid');
+if(grid&&!menu.dataset.spreads){menu.dataset.spreads=1;
+grid.insertAdjacentHTML('beforeend',`<button onclick="spread('love')">Love Reading</button><button onclick="spread('money')">Money & Work</button><button onclick="spread('decision')">Decision / Horseshoe</button><button onclick="spread('week')">Week Ahead</button><button onclick="spread('celtic')">Celtic Cross</button>`)}};
 home();
 </script></body></html>
 
