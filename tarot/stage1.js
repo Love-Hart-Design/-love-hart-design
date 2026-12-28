@@ -1,10 +1,11 @@
-/* Stage 1 (visual fix): 3D silver scene, home menu, pile table. Existing features unchanged. */
+/* Version 2.0. Stage 1 (visual fix): 3D silver scene, home menu, pile table. Existing features unchanged. */
 document.head.insertAdjacentHTML('beforeend',`<style>
 #bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
 #vig{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 75% 85% at 50% 48%,transparent 55%,#000c 100%)}
 .dust{display:none}
 h1{position:relative;text-shadow:0 2px 4px #000,0 0 16px #000,0 0 30px #000}
-.menu{max-width:460px;margin:34px auto 0;display:flex;flex-direction:column;gap:9px}
+.mysign{margin:0;text-shadow:0 1px 4px #000}.mysign button{font-size:14px;padding:3px 12px;margin-left:6px}
+.menu{max-width:460px;margin:18px auto 0;display:flex;flex-direction:column;gap:9px}
 .menu button,.glass{background:linear-gradient(165deg,#3f2168c2,#1a0a30d9);color:#dfe3ee;border:1.5px solid #cdd3e6;backdrop-filter:blur(9px);box-shadow:inset 0 1px 0 #ffffff40,0 6px 18px #000a;margin:0;border-radius:16px}
 .menu button{padding:8px 22px}
 .menu .big{font-size:clamp(24px,3vw,30px);padding:18px;color:#fff;background:linear-gradient(165deg,#7a48b8e6,#371a62eb);border:2.5px solid #f1f3ff;box-shadow:inset 0 1px 0 #fff8,0 0 24px #b9b0ff66,0 8px 22px #000a}
@@ -27,7 +28,7 @@ main.table #text{grid-column:2;max-height:calc(100vh - 170px);overflow:auto}
 const MOON=()=>`<dialog id="how"><h3>How to play</h3><p>Breathe, hold your question in mind, choose a mode, then tap each card to turn it over.</p><button onclick="this.closest('dialog').close()">Close</button></dialog>`;
 const h0=home,s0=show,d0=deal,f0=flip;
 show=h=>{M.className='';s0(h)};
-home=()=>{h0();show(`<h1>Hart of the Stars</h1><p>Daily streak: ${streak()}</p><div class="menu">
+home=()=>{h0();show(`<h1>Hart of the Stars</h1><p>Daily streak: ${streak()}</p><p class="mysign">${get('mmfy_sign',null)===null?'':`Your sign: ${sym(get('mmfy_sign'))} ${S[get('mmfy_sign')]} `}<button class="glass" onclick="signs()">${get('mmfy_sign',null)===null?'Pick your sign':'Change sign'}</button></p><div class="menu">
 <button class="big" onclick="piles()">Pick a Crystal Pile</button><button onclick="ask()">Past / Present / Future</button><button onclick="deal('one')">Daily Message / Yes-No</button><button onclick="astro()">Daily Astrology</button><button onclick="compat()">Compatibility</button><button onclick="journal()">Journal</button></div>
 <div class="small"><button class="glass" onclick="document.getElementById('how').showModal()">How to Play</button><br>${[['rev','Reversed cards'],['sfx','Sounds'],['voice','Spoken voice'],['amb','Ambient pad']].map(([k,n])=>`<label><input type="checkbox" ${opt[k]?'checked':''} onchange="opt.${k}=this.checked;setAmb()"> ${n}</label>`).join('')}</div>${MOON()}
 <footer>${DISC}<br>Card data CC BY 4.0 TaroSchenker/tarot-card-data (Taro's Tarot, https://tarostarot.com/tarot-card-data). 1909 Rider-Waite-Smith images via arcanaland/reference-decks.<br>Astronomy Engine by Don Cross, MIT. Babylon.js, Apache 2.0. GSAP by Webflow.</footer>`)};
@@ -74,9 +75,11 @@ for(let i=0;i<14;i++)glow(g,rnd(90,420),rnd(90,420),rnd(35,90),[[0,'#2c2f4655'],
 for(let i=0;i<90;i++){const x=rnd(30,482),y=rnd(30,482),r=i<8?rnd(18,34):rnd(3,13);glow(g,x,y,r,[[0,'#3a3e5866'],[.8,'#3a3e5844'],[1,'#3a3e5800']]);
 g.lineWidth=Math.max(1,r*.13);g.strokeStyle='#dde2f266';g.beginPath();g.arc(x,y,r*.82,.1,2.5);g.stroke();g.strokeStyle='#1d1f3266';g.beginPath();g.arc(x,y,r*.82,3.3,5.6);g.stroke()}});
 moon.material=mm;
+let lit=.5;try{const noon=new Date();noon.setHours(12,0,0,0);const a=Astronomy.MoonPhase(noon);lit=Astronomy.Illumination('Moon',noon).phase_fraction;
+const t=mm.emissiveTexture,g=t.getContext();g.save();g.translate(256,256);if(a<180)g.scale(-1,1);const dark=1-lit,w=1-2*dark,R=270;g.filter='blur(7px)';g.fillStyle='#0b0718e0';g.beginPath();g.arc(0,0,R,-Math.PI/2,Math.PI/2);g.ellipse(0,0,R*Math.abs(w),R,0,Math.PI/2,-Math.PI/2,w>0);g.fill();g.restore();t.update()}catch(e){console.warn('moon phase off',e)}
 const sprites=(name,url,n,size,fog)=>{const m=new B.SpriteManager(name,url,n,size,sc);m.blendMode=B.Constants.ALPHA_ADD;m.disableDepthWrite=true;m.fogEnabled=fog;return m};
 const haloM=sprites('halo',canvasURL(256,g=>glow(g,128,128,128,[[0,'#dfe5ff99'],[.35,'#c3caf055'],[.65,'#a99fe022'],[1,'#a99fe000']])),4,256,false);
-const halo=new B.Sprite('halo',haloM);halo.color=new B.Color4(1,1,1,.7);
+const halo=new B.Sprite('halo',haloM);
 /* 4-point star particle: soft core, thin cross, clear edges */
 const star=canvasURL(128,g=>{g.globalCompositeOperation='lighter';glow(g,64,64,30,[[0,'#ffff'],[.2,'#eef1ffcc'],[.5,'#c9cfff33'],[1,'#c9cfff00']]);
 for(const [sx,sy] of [[1,.07],[.07,1]]){g.save();g.translate(64,64);g.scale(sx,sy);glow(g,0,0,62,[[0,'#ffff'],[.35,'#e6e9ffaa'],[1,'#e6e9ff00']]);g.restore()}});
@@ -114,7 +117,7 @@ candles.forEach(c=>{c.n.position.set(c.side*halfW(5)*.6,0,5);c.n.scaling.setAll(
 c.f.position.set(p.x,1.45*k,p.z);c.w.position.set(p.x,1.45*k,p.z+.05);c.l.position.set(p.x,1.6*k,p.z-.2)});
 crystals.forEach(c=>{c.n.position.set(c.u*halfW(c.z),0,c.z);c.n.scaling.setAll(k)});
 const h=M.querySelector('h1,h2'),r=h&&h.getBoundingClientRect(),v=r?(r.top+scrollY+r.height/2)/innerHeight:.12,size=Math.min(170,innerHeight*.18,innerWidth*.34),d=26;
-moon.position.copyFrom(at(0,v,d));moon.scaling.setAll(px(size,d));halo.position.copyFrom(at(0,v,d+.5));halo.size=px(size*2.7,d+.5)}
+moon.position.copyFrom(at(0,v,d));moon.scaling.setAll(px(size,d));halo.color=new B.Color4(1,1,1,.3+.45*lit);halo.position.copyFrom(at(0,v,d+.5));halo.size=px(size*2.7,d+.5)}
 let t=0,n=0;en.runRenderLoop(()=>{const dt=Math.min(.05,en.getDeltaTime()/1000);t+=dt;if(n++%20==0)layout();
 const tw=p=>p.a*(.25+.75*Math.pow(.5+.5*Math.sin(t*p.w+p.ph),2));
 stars.forEach(p=>{p.u+=p.dx*dt*.0015;p.v+=p.dy*dt*.0006;p.s.position.copyFrom(at(p.u,p.v,p.d));p.s.size=px(p.n,p.d);p.s.color.a=tw(p)});
