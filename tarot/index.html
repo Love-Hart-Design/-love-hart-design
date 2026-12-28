@@ -33,7 +33,7 @@ label{margin:0 9px;white-space:nowrap}footer{font-size:16px;color:#bfc1d3;margin
 <p><b>Can I ask my own question?</b> Yes. Type it in the box and the spread is chosen for your question, or pick a topic yourself.</p>
 <p><b>Do reversed cards appear?</b> Yes, if you leave reversed cards switched on.</p>
 <p><i>For entertainment and reflection. Take what resonates, leave the rest.</i></p>
-</section><script>/*loadFailsafe*/setTimeout(()=>{const l=document.getElementById("load");if(l)l.remove();document.getElementById("m").style.visibility="visible"},900)</script><script src="data.js?v=24"></script><script src="game.js?v=24"></script><script src="astronomy.browser.min.js"></script><script src="astro.js?v=24"></script><script src="stage1.js?v=24"></script><script async src="babylon.js"></script><script async src="gsap.min.js"></script><script>
+</section><script>/*loadFailsafe*/setTimeout(()=>{const l=document.getElementById("load");if(l)l.remove();document.getElementById("m").style.visibility="visible"},900)</script><script src="data.js?v=25"></script><script src="game.js?v=25"></script><script src="astronomy.browser.min.js"></script><script src="astro.js?v=25"></script><script src="stage1.js?v=25"></script><script async src="babylon.js"></script><script async src="gsap.min.js"></script><script>
 /* Stage 3: Crystal Ball, Angel Number, Angel Card, credits popup, hero card, loading fade */
 document.head.insertAdjacentHTML('beforeend',`<style>
 .hero{width:118px;margin:6px auto 0;filter:drop-shadow(0 10px 18px #000c);animation:floaty 4s ease-in-out infinite;cursor:pointer}
@@ -729,6 +729,28 @@ const homeMoon=home;
 home=()=>{homeMoon();const r=M.querySelector('.ritualBtn');
 if(r&&!M.querySelector('.moonBtn')){const b=document.createElement('button');
 b.className='moonBtn';b.textContent='☾ Moon Calendar';b.onclick=moonCalendar;r.after(b)}};
+if(!new URLSearchParams(location.search).get('r'))home();
+</script>
+<script>
+/* Reader Tone */
+function readerTone(){return get('mmfy_tone','Gentle')}
+function setTone(t,b){put('mmfy_tone',t);
+document.querySelectorAll('.toneBtn').forEach(x=>x.style.boxShadow=x.textContent.includes(t)?'0 0 20px #b9b0ff, inset 0 1px 0 #ffffff88':'' );
+const m=document.getElementById('toneMsg');if(m)m.textContent='Your reader speaks '+({Gentle:'gently',Direct:'directly',Mystic:'mystically'}[t])+' now.'}
+function toneLine(){const last=R.cards[R.cards.length-1],first=R.cards[0],k=last.c.keywords[0];
+const t=readerTone();
+if(t=='Direct')return ` Straight talk: ${last.c.name} is the point. ${last.r?'It is blocked or reversed, so deal with that first.':'It is upright, so act on it.'} Stop circling ${first.c.keywords[0]} and move on ${k}.`;
+if(t=='Mystic')return ` The veil thins at ${last.c.name}: ${k} is the silver thread through this reading, and the Moon is already pulling it toward you.`;
+return ` Be gentle with yourself in this. ${last.c.name} suggests ${k} is unfolding in its own time, and you do not have to force it.`}
+const summaryTone=summaryText;
+summaryText=function(){return summaryTone()+toneLine()};
+const homeTone=home;
+home=()=>{homeTone();const m=M.querySelector('.moonBtn');
+if(m&&!M.querySelector('.toneBtn')){const wrap=document.createElement('div');
+wrap.innerHTML=`<p style="margin:10px 0 2px">Reader tone:</p>`+
+['Gentle','Direct','Mystic'].map(t=>`<button class="toneBtn" onclick="setTone('${t}',this)" style="${readerTone()==t?'box-shadow:0 0 20px #b9b0ff, inset 0 1px 0 #ffffff88':''}">${t}</button>`).join('')+
+`<p id="toneMsg" style="font-size:14.5px;opacity:.92"></p>`;
+m.after(wrap)}};
 if(!new URLSearchParams(location.search).get('r'))home();
 </script></body></html>
 
