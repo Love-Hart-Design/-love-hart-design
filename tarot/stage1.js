@@ -1,4 +1,4 @@
-/* Version 2.0. Stage 1 (visual fix): 3D silver scene, home menu, pile table. Existing features unchanged. */
+/* Version 2.0.1. Stage 1 (visual fix): 3D silver scene, home menu, pile table. Existing features unchanged. */
 document.head.insertAdjacentHTML('beforeend',`<style>
 #bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
 #vig{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 75% 85% at 50% 48%,transparent 55%,#000c 100%)}
@@ -125,4 +125,4 @@ dust.forEach(p=>{p.y+=dt*(.03+p.ph%1*.04);if(p.y>4.5)p.y=.15;p.s.position.set(p.
 candles.forEach((c,i)=>{const k=1+Math.sin(t*11+i*3)*.07+Math.sin(t*23+i)*.05,s=c.n.scaling.x;c.f.width=.42*s*(2-k);c.f.height=.62*s*k;c.w.size=1.9*s*k;c.l.intensity=5*k*s});
 sc.render()});
 addEventListener('resize',()=>{en.resize();layout()})}catch(e){console.warn('3D scene off',e)}})();
-home();
+home();M.style.visibility='visible';
