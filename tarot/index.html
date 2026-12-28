@@ -33,7 +33,7 @@ label{margin:0 9px;white-space:nowrap}footer{font-size:16px;color:#bfc1d3;margin
 <p><b>Can I ask my own question?</b> Yes. Type it in the box and the spread is chosen for your question, or pick a topic yourself.</p>
 <p><b>Do reversed cards appear?</b> Yes, if you leave reversed cards switched on.</p>
 <p><i>For entertainment and reflection. Take what resonates, leave the rest.</i></p>
-</section><script>/*loadFailsafe*/setTimeout(()=>{const l=document.getElementById("load");if(l)l.remove();document.getElementById("m").style.visibility="visible"},900)</script><script src="data.js?v=32"></script><script src="game.js?v=32"></script><script src="astronomy.browser.min.js"></script><script src="astro.js?v=32"></script><script src="stage1.js?v=32"></script><script async src="babylon.js"></script><script async src="gsap.min.js"></script><script>
+</section><script>/*loadFailsafe*/setTimeout(()=>{const l=document.getElementById("load");if(l)l.remove();document.getElementById("m").style.visibility="visible"},900)</script><script src="data.js?v=33"></script><script src="game.js?v=33"></script><script src="astronomy.browser.min.js"></script><script src="astro.js?v=33"></script><script src="stage1.js?v=33"></script><script async src="babylon.js"></script><script async src="gsap.min.js"></script><script>
 /* Stage 3: Crystal Ball, Angel Number, Angel Card, credits popup, hero card, loading fade */
 document.head.insertAdjacentHTML('beforeend',`<style>
 .hero{width:118px;margin:6px auto 0;filter:drop-shadow(0 10px 18px #000c);animation:floaty 4s ease-in-out infinite;cursor:pointer}
@@ -940,5 +940,44 @@ wrap.innerHTML='<p style="margin:12px 0 2px">Card backs:</p>'+BACKS.map(([n,labe
 const mf=M.querySelector('.manifestBtn');if(mf)mf.after(wrap);else{const m=M.querySelector('.menu');if(m)m.prepend(wrap)}}};
 if(!new URLSearchParams(location.search).get('r'))home();
 </script>
-</body></html>
+
+<script>
+/* Mobile polish */
+document.head.insertAdjacentHTML('beforeend',`<style>
+@media (max-width:640px){
+body{font-size:17px}
+main{padding:14px 10px}
+h1{font-size:34px!important;line-height:1.15}
+h2{font-size:26px}
+button{min-height:52px;padding:12px 18px;font-size:17px;margin:6px 4px;border-radius:14px}
+.menu{max-width:100%!important}
+.menu .grid{gap:8px!important}
+.menu .grid button{width:100%;margin:0}
+.big,.ritualBtn{width:100%;font-size:19px}
+.askhero{padding:14px 12px;margin:10px 2px 4px}
+.askhero input,.followup input,input,select{font-size:16px!important;min-height:50px}
+.chips button{min-height:44px;font-size:15px;padding:8px 14px}
+.examples span{padding:8px 4px}
+.slot{width:min(44vw,170px)!important}
+.row{gap:10px!important}
+.box{padding:14px 12px!important}
+.ritualGrid{grid-template-columns:1fr!important;gap:10px}
+.backPick{width:72px;margin:8px 4px}
+.toneBtn,.sceneBtn{min-width:29%}
+label{display:inline-block;padding:8px 4px}
+label input{width:22px;height:22px;vertical-align:middle}
+.hero{width:104px!important}
+.resume{font-size:16px;padding:14px}
+#seo{padding:18px 14px!important;margin:26px auto!important}
+.bigNum{font-size:52px!important}
+.moonGrid div{padding:7px 1px;font-size:14px}
+footer{font-size:14px}
+}
+@media (max-width:380px){
+.slot{width:42vw!important}
+button{font-size:16px;padding:11px 12px}
+h1{font-size:30px!important}
+}
+</style>`);
+</script></body></html>
 
