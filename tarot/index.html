@@ -16,7 +16,7 @@ label{margin:0 9px;white-space:nowrap}footer{font-size:16px;color:#bfc1d3;margin
 #m{visibility:hidden}
 #load{position:fixed;inset:0;background:#06020b;z-index:99;display:grid;place-items:center;color:#dfe3ee;font-size:22px;transition:opacity .6s}
 .box,.astro .box,footer,dialog,.box h3,.box p{text-align:center!important;margin-left:auto;margin-right:auto}.sky td{text-align:center!important}
-</style></head><body><div id="load">✦ Hart of the Stars ✦</div><p style="margin:0;padding:10px;text-align:left"><a href="https://lovehartdesign.com/" style="color:#dfe3ee">← Back to Love Hart Design</a></p><main id="m"></main><script>/*loadFailsafe*/setTimeout(()=>{const l=document.getElementById("load");if(l)l.remove();document.getElementById("m").style.visibility="visible"},2500)</script><script src="data.js?v=8"></script><script src="game.js?v=8"></script><script src="astronomy.browser.min.js"></script><script src="astro.js?v=8"></script><script src="babylon.js"></script><script src="gsap.min.js"></script><script src="stage1.js?v=8"></script><script>
+</style></head><body><div id="load">✦ Hart of the Stars ✦</div><p style="margin:0;padding:10px;text-align:left"><a href="https://lovehartdesign.com/" style="color:#dfe3ee">← Back to Love Hart Design</a></p><main id="m"></main><script>/*loadFailsafe*/setTimeout(()=>{const l=document.getElementById("load");if(l)l.remove();document.getElementById("m").style.visibility="visible"},2500)</script><script src="data.js?v=9"></script><script src="game.js?v=9"></script><script src="astronomy.browser.min.js"></script><script src="astro.js?v=9"></script><script src="babylon.js"></script><script src="gsap.min.js"></script><script src="stage1.js?v=9"></script><script>
 /* Stage 3: Crystal Ball, Angel Number, Angel Card, credits popup, hero card, loading fade */
 document.head.insertAdjacentHTML('beforeend',`<style>
 .hero{width:118px;margin:6px auto 0;filter:drop-shadow(0 10px 18px #000c);animation:floaty 4s ease-in-out infinite;cursor:pointer}
@@ -215,6 +215,73 @@ store([{d:new Date().toLocaleString(),t:`Dream: ${v}\n${text}`},...load()])}
 const h5=home;
 home=()=>{h5();const menu=M.querySelector('.menu');
 const extra=`<button onclick="runes()">Runes</button><button onclick="spiritAnimal()">Spirit Animal</button><button onclick="aura()">Aura</button><button onclick="chakra()">Chakra</button><button onclick="dream()">Dream Meaning</button>`;
+if(menu)menu.insertAdjacentHTML('beforeend',extra);
+else{const how=[...M.querySelectorAll('.box')].find(b=>/How to play/i.test(b.textContent));
+if(how)how.insertAdjacentHTML('beforebegin',`<div>${extra}</div>`);else M.insertAdjacentHTML('beforeend',`<div>${extra}</div>`)}};
+home();
+</script>
+<script>
+/* Stage 6: Past Life, Wish Jar, Compatibility polish, final polish */
+document.head.insertAdjacentHTML('beforeend',`<style>
+main>*{animation:fadein .45s ease both}@keyframes fadein{from{opacity:0;transform:translateY(8px)}}
+button:active{transform:scale(.97)}
+.jar{width:min(240px,64vw);height:300px;margin:16px auto;border:3px solid #c4cad8;border-top-width:10px;border-radius:26px 26px 38px 38px;
+background:linear-gradient(165deg,#ffffff14,#6a4fb833 55%,#12081f88);display:flex;flex-wrap:wrap;align-content:flex-end;justify-content:center;gap:5px;padding:16px;box-shadow:inset 0 0 34px #ffffff22,0 0 28px #b9b0ff33}
+.jar .star{font-size:24px;color:#e8c85a;text-shadow:0 0 10px #e8c85a;animation:floaty 3.5s ease-in-out infinite}
+.meter{height:16px;max-width:420px;margin:10px auto;border:1.5px solid #c4cad8;border-radius:10px;overflow:hidden;background:#12081f}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#7a48b8,#e58fae);transition:width 1s ease}
+.pastlife{font-size:80px;line-height:1.2;filter:drop-shadow(0 0 20px #b9b0ff88)}
+select{font:inherit;padding:8px;border-radius:12px;background:#1d0f30;color:#f4f5fa;border:1.5px solid #c4cad8;margin:4px}
+</style>`);
+const LIVES=[['🏺','Ancient Egypt','A temple keeper who tended lamps and star charts by the Nile. You still love ritual, night skies, and things that last.'],
+['⚔️','Medieval Village','A blacksmith\'s apprentice who made tools, not weapons. Your hands remember honest work and loyalty.'],
+['⛵','Age of Sail','A navigator reading stars from a rolling deck. Restlessness and salt air still call to you.'],
+['🏯','Old Japan','A gardener in a quiet temple garden. Patience, seasons, and small beauty are old friends.'],
+['🎻','Vienna, 1800s','A street musician who played for dancers at dusk. Music moves you faster than words.'],
+['🌾','Prairie Homestead','A healer with herbs and a steady hand. People still come to you when things hurt.'],
+['🏛️','Ancient Greece','A storyteller in the agora. You were born to ask questions and gather people.'],
+['🕯️','Victorian London','A candle maker on a foggy street. Cozy light against the dark is your signature.'],
+['🐎','The Open Plains','A horse trainer who spoke softly and was listened to. Animals trust you for a reason.'],
+['📜','A Mountain Monastery','A scribe copying manuscripts by window light. Quiet focus is your superpower.'],
+['🌊','A Lighthouse Coast','A lighthouse keeper through long storms. You are the steady light for other people.'],
+['🎭','Traveling Players','An actor in a wandering troupe, a new town every week. You reinvent yourself easily.']];
+function pastLife(){stop();show(`<h2>Past Life</h2><p>Enter your birth date, and the life that echoes loudest will surface.</p>
+<p><input type="date" id="plbd" style="font:inherit;padding:8px;text-align:center"></p>
+<div id="plout"></div>${btn('Reveal My Past Life','revealLife()')}${btn('Home','home()')}`)}
+function revealLife(){const v=$('#plbd').value;const r=seeded('life'+(v||dayKey()));const L=LIVES[r(LIVES.length)];
+if(opt.sfx)whoosh();
+$('#plout').innerHTML=`<div class="pastlife">${L[0]}</div><div class="box"><h3>${L[1]}</h3><p>${L[2]}</p></div>`;
+if(opt.voice)speak(`${L[1]}. ${L[2]}`);
+store([{d:new Date().toLocaleString(),t:`Past Life: ${L[1]}\n${L[2]}`},...load()])}
+const getWishes=()=>get('mmfy_wishes',[]);
+function wishJar(){stop();const w=getWishes();
+show(`<h2>Wish Jar</h2><p>Write a wish and seal it in the jar. The stars keep count.</p>
+<div class="jar">${w.map(()=>'<span class="star">✦</span>').join('')||'<span style="opacity:.6">empty… for now</span>'}</div>
+<p>${w.length} wish${w.length===1?'':'es'} sealed</p>
+<p><input id="wish" maxlength="120" placeholder="I wish…" style="font:inherit;width:min(440px,88%);padding:8px;text-align:center"></p>
+<div id="wishout"></div>
+${btn('Seal My Wish','sealWish()')}${w.length?btn('Release One Wish','releaseWish()'):''}${btn('Home','home()')}`)}
+function sealWish(){const v=($('#wish').value||'').trim();if(!v)return;const w=getWishes();w.push({t:v,d:dayKey()});put('mmfy_wishes',w);
+if(opt.sfx)tone(1318,0,.05,1.2);wishJar();
+$('#wishout').innerHTML=`<div class="box"><p>✦ Sealed. Wish number ${w.length} is in the jar.</p></div>`;
+if(opt.voice)speak('Your wish is sealed in the jar.')}
+function releaseWish(){const w=getWishes();if(!w.length)return;const x=w.splice(rand(w.length),1)[0];put('mmfy_wishes',w);
+if(opt.sfx)whoosh();wishJar();
+$('#wishout').innerHTML=`<div class="box"><p>Released to the stars:</p><h3>${x.t.replace(/[<>&]/g,'')}</h3><p>Sealed on ${x.d}. Watch for it coming true.</p></div>`;
+if(opt.voice)speak(`Released to the stars. ${x.t}`)}
+const compat0=compat;
+compat=function(){stop();const sel=id=>`<select id="${id}">${S.map((n,i)=>`<option value="${i}">${sym(i)} ${n}</option>`).join('')}</select>`;
+show(`<h2>Compatibility</h2><p>Two signs, one sky. Pick both and compare.</p>
+<p>${sel('s1')} <span style="font-size:26px">💜</span> ${sel('s2')}</p>
+${btn('Compare','matchPolished()')}<div id="mr"></div>${btn('Home','home()')}`)};
+function matchPolished(){match();const box=$('#mr .box');if(!box)return;
+const m=box.textContent.match(/(\d+)%/);if(!m)return;const n=+m[1];
+box.insertAdjacentHTML('beforeend',`<div class="meter"><i style="width:0"></i></div>`);
+requestAnimationFrame(()=>{const bar=box.querySelector('.meter i');if(bar)bar.style.width=n+'%'});
+if(opt.sfx)tone(784,0,.05,1)}
+const h6=home;
+home=()=>{h6();const menu=M.querySelector('.menu');
+const extra=`<button onclick="pastLife()">Past Life</button><button onclick="wishJar()">Wish Jar</button>`;
 if(menu)menu.insertAdjacentHTML('beforeend',extra);
 else{const how=[...M.querySelectorAll('.box')].find(b=>/How to play/i.test(b.textContent));
 if(how)how.insertAdjacentHTML('beforebegin',`<div>${extra}</div>`);else M.insertAdjacentHTML('beforeend',`<div>${extra}</div>`)}};
