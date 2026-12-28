@@ -16,7 +16,7 @@ label{margin:0 9px;white-space:nowrap}footer{font-size:16px;color:#bfc1d3;margin
 
 #load{position:fixed;inset:0;background:#06020b;z-index:99;display:grid;place-items:center;color:#dfe3ee;font-size:22px;transition:opacity .3s}
 .box,.astro .box,footer,dialog,.box h3,.box p{text-align:center!important;margin-left:auto;margin-right:auto}.sky td{text-align:center!important}
-</style></head><body><div id="load">✦ Hart of the Stars ✦</div><p style="margin:0;padding:10px;text-align:left"><a href="https://lovehartdesign.com/" style="color:#dfe3ee">← Back to Love Hart Design</a></p><main id="m"></main><script>/*loadFailsafe*/setTimeout(()=>{const l=document.getElementById("load");if(l)l.remove();document.getElementById("m").style.visibility="visible"},900)</script><script src="data.js?v=13"></script><script src="game.js?v=13"></script><script src="astronomy.browser.min.js"></script><script src="astro.js?v=13"></script><script src="stage1.js?v=13"></script><script async src="babylon.js"></script><script async src="gsap.min.js"></script><script>
+</style></head><body><div id="load">✦ Hart of the Stars ✦</div><p style="margin:0;padding:10px;text-align:left"><a href="https://lovehartdesign.com/" style="color:#dfe3ee">← Back to Love Hart Design</a></p><main id="m"></main><script>/*loadFailsafe*/setTimeout(()=>{const l=document.getElementById("load");if(l)l.remove();document.getElementById("m").style.visibility="visible"},900)</script><script src="data.js?v=14"></script><script src="game.js?v=14"></script><script src="astronomy.browser.min.js"></script><script src="astro.js?v=14"></script><script src="stage1.js?v=14"></script><script async src="babylon.js"></script><script async src="gsap.min.js"></script><script>
 /* Stage 3: Crystal Ball, Angel Number, Angel Card, credits popup, hero card, loading fade */
 document.head.insertAdjacentHTML('beforeend',`<style>
 .hero{width:118px;margin:6px auto 0;filter:drop-shadow(0 10px 18px #000c);animation:floaty 4s ease-in-out infinite;cursor:pointer}
@@ -457,6 +457,39 @@ const h9=home;
 home=()=>{h9();const grid=M.querySelector('.menu .grid');
 if(grid&&!M.querySelector('.menu').dataset.lib){M.querySelector('.menu').dataset.lib=1;
 grid.insertAdjacentHTML('beforeend',`<button onclick="library()">Card Library</button><button onclick="birthCards()">Birth Cards</button>`)}};
+home();
+</script>
+<script>
+/* Resume last reading */
+document.head.insertAdjacentHTML('beforeend',`<style>
+.resume{max-width:640px;margin:12px auto 2px;padding:13px 18px;border-radius:18px;cursor:pointer;
+background:linear-gradient(165deg,#5a3596cc,#241040e6);border:1.5px solid #e9edf7;backdrop-filter:blur(9px);
+box-shadow:inset 0 1px 0 #ffffff66,0 6px 0 #170b2b,0 18px 30px #000c;transition:.22s}
+.resume:hover{transform:translateY(-3px);box-shadow:inset 0 1px 0 #ffffff88,0 9px 0 #170b2b,0 22px 34px #000c,0 0 28px #b9b0ff66}
+.resume small{opacity:.85}
+</style>`);
+function saveResume(){try{put('mmfy_resume',{title:R.title,mode:R.mode,p:R.p,when:Date.now(),
+cards:R.cards.map(x=>({q:x.q,name:x.c.name,r:x.r}))})}catch(e){}}
+const finalResume=final;
+final=function(){finalResume();saveResume()};
+const clarifier0=clarifier;
+clarifier=function(){clarifier0();saveResume()};
+function resumeReading(){const s=get('mmfy_resume',null);if(!s)return;stop();
+R={mode:s.mode,p:s.p,open:s.cards.length,title:s.title,
+cards:s.cards.map(x=>({q:x.q,r:x.r,on:true,c:CARDS.find(c=>c.name===x.name)}))};
+show(`<h2>Your Reading, Resumed</h2><p>${s.title}</p>
+<div class="row">${R.cards.map(x=>`<div class="slot" style="width:150px"><div class="card on"><div class="in"><div class="f ${x.r?'rev':''}"><img src="${x.c.img}" alt="${x.c.name}"></div></div></div><small>${x.q}</small></div>`).join('')}</div>
+<div class="box adv"><h3>✦ Your Reading Together</h3><p>${summaryText()}</p></div>
+${R.cards.map(panel).join('')}
+${btn('Copy My Reading','copy(this)')}${btn('Read aloud','speak(words())')}${btn('Stop voice','stop()')}${btn('Home','home()')}`)}
+function dismissResume(e){e.stopPropagation();put('mmfy_resume',null);home()}
+const h10=home;
+home=()=>{h10();const s=get('mmfy_resume',null);if(!s||!s.cards||!s.cards.length)return;
+const menu=M.querySelector('.menu');if(!menu||M.querySelector('.resume'))return;
+const when=new Date(s.when).toLocaleDateString(undefined,{month:'short',day:'numeric'});
+menu.insertAdjacentHTML('beforebegin',`<div class="resume" onclick="resumeReading()">
+✦ Welcome back — resume your last reading<br><small>${s.title} · ${when} · tap to reopen</small>
+<button style="float:right;font-size:12px;padding:2px 10px;margin:0" onclick="dismissResume(event)">✕</button></div>`)};
 home();
 </script></body></html>
 
