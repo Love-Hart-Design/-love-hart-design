@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TKP86GDL"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Free online tarot reading: love tarot, yes or no, daily card, Celtic Cross, past present future, plus daily astrology, crystal ball, ouija board, runes and angel numbers. No sign-up."><meta property="og:title" content="Hart of the Stars - Free Tarot & Astrology"><meta property="og:description" content="Ask a question, draw your cards in a candlelit 3D tarot room. Love, money, decision and daily readings, free with no sign-up."><meta property="og:type" content="website"><title>Hart of the Stars - Tarot &amp; Astrology | Love Hart Design</title><style>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script><meta charset="utf-8"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1a0a30"><link rel="apple-touch-icon" href="icon-192.png"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Free online tarot reading: love tarot, yes or no, daily card, Celtic Cross, past present future, plus daily astrology, crystal ball, ouija board, runes and angel numbers. No sign-up."><meta property="og:title" content="Hart of the Stars - Free Tarot & Astrology"><meta property="og:description" content="Ask a question, draw your cards in a candlelit 3D tarot room. Love, money, decision and daily readings, free with no sign-up."><meta property="og:type" content="website"><title>Hart of the Stars - Tarot &amp; Astrology | Love Hart Design</title><style>
 *{box-sizing:border-box}body{margin:0;overflow-x:hidden;min-height:100vh;background:radial-gradient(circle at 50% 30%,#3b1860,#150824 55%,#030106);color:#e9e7f2;font:19px/1.55 Georgia,serif;text-align:center}
 main{max-width:1100px;margin:auto;padding:20px 14px;position:relative}h1,h2,h3{font-weight:400;color:#dfe3ee;text-shadow:0 0 14px #b9c0d855}h1{font-size:clamp(30px,5vw,52px);margin:.3em 0}
 button{font:inherit;color:#f4f5fa;background:linear-gradient(#3a2457,#1d0f30);border:2px solid #c4cad8;border-radius:30px;padding:10px 22px;margin:6px;cursor:pointer}button:hover{box-shadow:0 0 18px #cfd6ea88}
@@ -33,7 +33,7 @@ label{margin:0 9px;white-space:nowrap}footer{font-size:16px;color:#bfc1d3;margin
 <p><b>Can I ask my own question?</b> Yes. Type it in the box and the spread is chosen for your question, or pick a topic yourself.</p>
 <p><b>Do reversed cards appear?</b> Yes, if you leave reversed cards switched on.</p>
 <p><i>For entertainment and reflection. Take what resonates, leave the rest.</i></p>
-</section><script>/*loadFailsafe*/setTimeout(()=>{const l=document.getElementById("load");if(l)l.remove();document.getElementById("m").style.visibility="visible"},900)</script><script src="data.js?v=33"></script><script src="game.js?v=33"></script><script src="astronomy.browser.min.js"></script><script src="astro.js?v=33"></script><script src="stage1.js?v=33"></script><script async src="babylon.js"></script><script async src="gsap.min.js"></script><script>
+</section><script>/*loadFailsafe*/setTimeout(()=>{const l=document.getElementById("load");if(l)l.remove();document.getElementById("m").style.visibility="visible"},900)</script><script src="data.js?v=34"></script><script src="game.js?v=34"></script><script src="astronomy.browser.min.js"></script><script src="astro.js?v=34"></script><script src="stage1.js?v=34"></script><script async src="babylon.js"></script><script async src="gsap.min.js"></script><script>
 /* Stage 3: Crystal Ball, Angel Number, Angel Card, credits popup, hero card, loading fade */
 document.head.insertAdjacentHTML('beforeend',`<style>
 .hero{width:118px;margin:6px auto 0;filter:drop-shadow(0 10px 18px #000c);animation:floaty 4s ease-in-out infinite;cursor:pointer}
@@ -979,5 +979,21 @@ button{font-size:16px;padding:11px 12px}
 h1{font-size:30px!important}
 }
 </style>`);
+</script>
+<script>
+/* Installable App */
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+let installPrompt=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;
+document.querySelectorAll('.installBtn').forEach(b=>b.style.display='')});
+async function installApp(){if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null}
+else alert('To install: open your browser menu and tap "Add to Home Screen" or "Install app".')}
+const homeInstall=home;
+home=()=>{homeInstall();if(!M.querySelector('.installBtn')&&!matchMedia('(display-mode: standalone)').matches){
+const b=document.createElement('button');b.className='installBtn';b.textContent='📲 Install App';
+b.style.display=installPrompt?'':'none';b.onclick=installApp;
+const bp=M.querySelector('.backPick');if(bp)bp.parentElement.after(b);
+else{const m=M.querySelector('.menu');if(m)m.append(b)}}};
+if(!new URLSearchParams(location.search).get('r'))home();
 </script></body></html>
 
