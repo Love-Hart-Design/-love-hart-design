@@ -16,7 +16,7 @@ label{margin:0 9px;white-space:nowrap}footer{font-size:16px;color:#bfc1d3;margin
 #m{visibility:hidden}
 #load{position:fixed;inset:0;background:#06020b;z-index:99;display:grid;place-items:center;color:#dfe3ee;font-size:22px;transition:opacity .6s}
 .box,.astro .box,footer,dialog,.box h3,.box p{text-align:center!important;margin-left:auto;margin-right:auto}.sky td{text-align:center!important}
-</style></head><body><div id="load">✦ Hart of the Stars ✦</div><p style="margin:0;padding:10px;text-align:left"><a href="https://lovehartdesign.com/" style="color:#dfe3ee">← Back to Love Hart Design</a></p><main id="m"></main><script>/*loadFailsafe*/setTimeout(()=>{const l=document.getElementById("load");if(l)l.remove();document.getElementById("m").style.visibility="visible"},2500)</script><script src="data.js?v=11"></script><script src="game.js?v=11"></script><script src="astronomy.browser.min.js"></script><script src="astro.js?v=11"></script><script src="babylon.js"></script><script src="gsap.min.js"></script><script src="stage1.js?v=11"></script><script>
+</style></head><body><div id="load">✦ Hart of the Stars ✦</div><p style="margin:0;padding:10px;text-align:left"><a href="https://lovehartdesign.com/" style="color:#dfe3ee">← Back to Love Hart Design</a></p><main id="m"></main><script>/*loadFailsafe*/setTimeout(()=>{const l=document.getElementById("load");if(l)l.remove();document.getElementById("m").style.visibility="visible"},2500)</script><script src="data.js?v=12"></script><script src="game.js?v=12"></script><script src="astronomy.browser.min.js"></script><script src="astro.js?v=12"></script><script src="babylon.js"></script><script src="gsap.min.js"></script><script src="stage1.js?v=12"></script><script>
 /* Stage 3: Crystal Ball, Angel Number, Angel Card, credits popup, hero card, loading fade */
 document.head.insertAdjacentHTML('beforeend',`<style>
 .hero{width:118px;margin:6px auto 0;filter:drop-shadow(0 10px 18px #000c);animation:floaty 4s ease-in-out infinite;cursor:pointer}
@@ -381,6 +381,82 @@ if(!M.querySelector('.askhero'))menu.insertAdjacentHTML('beforebegin',`<div clas
 const grid=menu.querySelector('.grid');
 if(grid&&!menu.dataset.spreads){menu.dataset.spreads=1;
 grid.insertAdjacentHTML('beforeend',`<button onclick="spread('love')">Love Reading</button><button onclick="spread('money')">Money & Work</button><button onclick="spread('decision')">Decision / Horseshoe</button><button onclick="spread('week')">Week Ahead</button><button onclick="spread('celtic')">Celtic Cross</button>`)}};
+home();
+</script>
+<script>
+/* Whole-reading summary, clarifier, Card Library, Birth Cards */
+document.head.insertAdjacentHTML('beforeend',`<style>
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px;max-width:980px;margin:16px auto}
+.lib figure{margin:0;cursor:pointer;transition:.25s}.lib figure:hover{transform:translateY(-6px) scale(1.04)}
+.lib img{width:100%;border:2px solid #c4cad8;border-radius:10px;display:block;box-shadow:0 12px 20px #000a}
+.lib figcaption{font-size:13.5px;margin-top:4px;text-shadow:0 1px 3px #000}
+.libdetail img{width:min(220px,60vw);border:2px solid #c4cad8;border-radius:12px;box-shadow:0 18px 30px #000c,0 0 30px #b9b0ff55}
+</style>`);
+function summaryText(){const cs=R.cards;const majors=cs.filter(x=>CARDS.indexOf(x.c)<22).length;
+const rev=cs.filter(x=>x.r).length;
+const suits=['Cups','Wands','Swords','Pentacles'].map(s=>[s,cs.filter(x=>x.c.name.includes(s)).length]).sort((a,b)=>b[1]-a[1]);
+const suitLine={Cups:'Cups lead this reading, so feelings and relationships are where the real story is.',
+Wands:'Wands lead this reading, so drive, desire, and action are pushing hardest.',
+Swords:'Swords lead this reading, so the mind is loud: truth, talk, and decisions.',
+Pentacles:'Pentacles lead this reading, so money, body, and practical life need the attention.'};
+const first=cs[0],last=cs[cs.length-1];
+let t=`This reading opens with ${first.c.name} in ${first.q} (${first.c.keywords[0]}) and lands on ${last.c.name} in ${last.q} (${last.c.keywords[0]}). `;
+t+=majors>=Math.ceil(cs.length/2)?`With ${majors} Major Arcana, this is a bigger life chapter, not a small daily ripple. `:
+majors===0?'No Major Arcana here, so this is everyday energy you can steer yourself. ':
+`${majors} Major Arcana card${majors>1?'s mark':' marks'} the turning point in an otherwise everyday situation. `;
+if(suits[0][1]>=2)t+=suitLine[suits[0][0]]+' ';
+t+=rev===0?'Every card upright: the energy is flowing in the open, nothing hidden.':
+rev>=Math.ceil(cs.length/2)?`${rev} cards reversed: much of this is blocked, delayed, or turned inward. Go gently and do not force timing.`:
+`${rev} reversed card${rev>1?'s show':' shows'} where the friction sits. The rest is moving.`;
+return t}
+const final0=final;
+final=function(){final0();const anchor=[...M.querySelectorAll('button')].find(b=>b.textContent==='Read Again');
+if(anchor&&SPREADS[R.mode])anchor.setAttribute('onclick',`spread('${R.mode}')`);
+const row=M.querySelector('.row');
+if(row)row.insertAdjacentHTML('afterend',`<div class="box adv"><h3>✦ Your Reading Together</h3><p>${summaryText()}</p></div><div id="clarifier"></div>${btn('Pull One Clarifier Card','clarifier()')}`)};
+function clarifier(){const used=new Set(R.cards.map(x=>x.c.name));
+const pool=CARDS.filter(c=>!used.has(c.name));const c=pool[rand(pool.length)];
+const x={q:'Clarifier',c,r:opt.rev&&rand(4)==0};lead['Clarifier']='One more card to sharpen the message.';
+R.cards.push(x);
+$('#clarifier').innerHTML=`<div class="slot" style="width:170px;margin:auto"><div class="card on"><div class="in"><div class="f ${x.r?'rev':''}"><img src="${c.img}" alt="${c.name}"></div></div></div><small>Clarifier</small></div>`+panel(x);
+if(opt.sfx)whoosh();if(opt.voice)speak(`Clarifier. ${c.name}, ${dir(x)}. ${mean(x)}`);
+store([{d:new Date().toLocaleString(),t:`Clarifier for ${R.title}\n${c.name} (${dir(x)}): ${mean(x)}`},...load()]);
+const b=[...M.querySelectorAll('button')].find(b=>b.textContent.includes('Clarifier'));if(b)b.remove()}
+function library(filter='All'){stop();const list=CARDS.filter(c=>filter==='All'?true:
+filter==='Major Arcana'?CARDS.indexOf(c)<22:c.name.includes(filter));
+show(`<h2>Card Library</h2><p>Meet all 78 cards. Tap any card for its meaning.</p>
+<div class="chips">${['All','Major Arcana','Cups','Wands','Swords','Pentacles'].map(f=>`<button onclick="library('${f}')" ${f===filter?'style="box-shadow:0 0 18px #b9b0ff"':''}>${f}</button>`).join('')}</div>
+<div class="lib">${list.map(c=>`<figure onclick="cardDetail(${CARDS.indexOf(c)})"><img loading="lazy" src="${c.img}" alt="${c.name}"><figcaption>${c.name}</figcaption></figure>`).join('')}</div>
+${btn('Home','home()')}`)}
+function cardDetail(i){const c=CARDS[i];const a=c.astrology||{};
+show(`<h2>${c.name}</h2><div class="libdetail"><img src="${c.img}" alt="${c.name}"></div>
+<div class="box"><p><b>${c.keywords.join(' · ')}</b></p>
+<p><b>Upright:</b> ${c.upright}</p><p><b>Reversed:</b> ${c.reversed}</p>
+<p><b>Yes or No:</b> ${c.yes_no.upright} upright, ${c.yes_no.reversed} reversed. ${c.yes_no.summary}.</p>
+<small>Element: ${c.element||'-'} · Astrology: ${[a.planet,a.sign].filter(Boolean).join(', ')||'-'}</small></div>
+${btn('Back to Library','library()')}${btn('Home','home()')}`);
+if(opt.voice)speak(`${c.name}. ${c.upright}`)}
+function birthCards(){stop();show(`<h2>Tarot Birth Cards</h2><p>Your birth date holds two Major Arcana cards that walk with you for life.</p>
+<p><input type="date" id="bcbd" style="font:inherit;padding:8px;text-align:center"></p>
+<div id="bcout"></div>${btn('Reveal My Birth Cards','revealBirth()')}${btn('Home','home()')}`)}
+function revealBirth(){const v=$('#bcbd').value;if(!v)return;
+let n=v.replace(/\D/g,'').split('').reduce((a,d)=>a+ +d,0);
+while(n>21)n=String(n).split('').reduce((a,d)=>a+ +d,0);
+const soul=String(n).split('').reduce((a,d)=>a+ +d,0);
+const p=CARDS[n===22?0:n],s=CARDS[soul];
+if(opt.sfx)whoosh();
+$('#bcout').innerHTML=`<div class="row">
+<div class="slot" style="width:190px"><div class="card on"><div class="in"><div class="f"><img src="${p.img}" alt="${p.name}"></div></div></div><small>Personality Card</small></div>
+<div class="slot" style="width:190px"><div class="card on"><div class="in"><div class="f"><img src="${s.img}" alt="${s.name}"></div></div></div><small>Soul Card</small></div></div>
+<div class="box"><h3>${p.name} + ${s.name}</h3>
+<p><b>Personality:</b> ${p.upright}</p><p><b>Soul:</b> ${s.upright}</p>
+<p>Together they describe how you meet the world, and what your spirit came here to learn.</p></div>`;
+if(opt.voice)speak(`Your birth cards are ${p.name} and ${s.name}.`);
+store([{d:new Date().toLocaleString(),t:`Birth Cards (${v}): ${p.name} + ${s.name}`},...load()])}
+const h9=home;
+home=()=>{h9();const grid=M.querySelector('.menu .grid');
+if(grid&&!M.querySelector('.menu').dataset.lib){M.querySelector('.menu').dataset.lib=1;
+grid.insertAdjacentHTML('beforeend',`<button onclick="library()">Card Library</button><button onclick="birthCards()">Birth Cards</button>`)}};
 home();
 </script></body></html>
 
