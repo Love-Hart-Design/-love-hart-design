@@ -33,7 +33,7 @@ label{margin:0 9px;white-space:nowrap}footer{font-size:16px;color:#bfc1d3;margin
 <p><b>Can I ask my own question?</b> Yes. Type it in the box and the spread is chosen for your question, or pick a topic yourself.</p>
 <p><b>Do reversed cards appear?</b> Yes, if you leave reversed cards switched on.</p>
 <p><i>For entertainment and reflection. Take what resonates, leave the rest.</i></p>
-</section><script>/*loadFailsafe*/setTimeout(()=>{const l=document.getElementById("load");if(l)l.remove();document.getElementById("m").style.visibility="visible"},900)</script><script src="data.js?v=26"></script><script src="game.js?v=26"></script><script src="astronomy.browser.min.js"></script><script src="astro.js?v=26"></script><script src="stage1.js?v=26"></script><script async src="babylon.js"></script><script async src="gsap.min.js"></script><script>
+</section><script>/*loadFailsafe*/setTimeout(()=>{const l=document.getElementById("load");if(l)l.remove();document.getElementById("m").style.visibility="visible"},900)</script><script src="data.js?v=27"></script><script src="game.js?v=27"></script><script src="astronomy.browser.min.js"></script><script src="astro.js?v=27"></script><script src="stage1.js?v=27"></script><script async src="babylon.js"></script><script async src="gsap.min.js"></script><script>
 /* Stage 3: Crystal Ball, Angel Number, Angel Card, credits popup, hero card, loading fade */
 document.head.insertAdjacentHTML('beforeend',`<style>
 .hero{width:118px;margin:6px auto 0;filter:drop-shadow(0 10px 18px #000c);animation:floaty 4s ease-in-out infinite;cursor:pointer}
@@ -799,6 +799,66 @@ const homeNum=home;
 home=()=>{homeNum();if(!M.querySelector('.numBtn')){const b=document.createElement('button');
 b.className='numBtn';b.textContent='✦ Numerology';b.onclick=numerology;
 const t=M.querySelector('.toneBtn');if(t)t.parentElement.after(b);else{const m=M.querySelector('.menu');if(m)m.prepend(b)}}};
+if(!new URLSearchParams(location.search).get('r'))home();
+</script>
+<script>
+/* Two-Person Compatibility */
+document.head.insertAdjacentHTML('beforeend',`<style>
+.loveMeter{height:26px;max-width:520px;margin:12px auto;border-radius:20px;background:#0d0518;border:1.5px solid #c4cad8;overflow:hidden;box-shadow:inset 0 3px 10px #000}
+.loveMeter div{height:100%;background:linear-gradient(90deg,#8b4fd8,#e58fae,#fff);border-radius:20px;transition:width 1.2s ease}
+.compatIn{font:inherit;width:min(300px,88%);padding:11px;border-radius:12px;text-align:center;background:#0d0518;color:#fff;border:1.5px solid #c4cad8;margin:4px}
+</style>`);
+function compat2(){stop();const opts=S.map((s,i)=>`<option value="${i}">${sym(i)} ${s}</option>`).join('');
+show(`<h2>💞 Compatibility</h2><p>Two hearts, one reading.</p>
+<div class="ritualGrid">
+<div class="box"><h3>Person One</h3><input id="cp1" class="compatIn" maxlength="30" placeholder="Name"><br><select id="cs1" class="compatIn">${opts}</select></div>
+<div class="box"><h3>Person Two</h3><input id="cp2" class="compatIn" maxlength="30" placeholder="Name"><br><select id="cs2" class="compatIn">${opts}</select></div>
+</div>${btn('Reveal Compatibility','revealCompat2()')}<div id="compatOut"></div>${btn('Home','home()')}`)}
+function revealCompat2(){const n1=($('#cp1').value||'Person One').replace(/[<>&]/g,''),n2=($('#cp2').value||'Person Two').replace(/[<>&]/g,'');
+const s1=+$('#cs1').value,s2=+$('#cs2').value,e1=EL(s1),e2=EL(s2);
+const pair=[e1,e2].sort().join('+');
+const base={'Fire+Fire':86,'Earth+Earth':84,'Air+Air':82,'Water+Water':88,'Air+Fire':90,'Earth+Water':91,'Fire+Water':64,'Air+Earth':66,'Earth+Fire':70,'Air+Water':72}[pair]||75;
+const r=seeded((n1+n2).toLowerCase()+s1+s2);const score=Math.max(42,Math.min(99,base+r(13)-6));
+const strength={'Air+Fire':'Fire brings the spark, Air brings the ideas. You excite each other and rarely get bored.',
+'Earth+Water':'Water softens, Earth steadies. This is the combination that builds a home.',
+'Fire+Fire':'Two flames. Passion, honesty, and momentum, as long as nobody tries to win.',
+'Water+Water':'You feel each other without explaining. Deep emotional understanding.',
+'Earth+Earth':'Shared values and follow-through. You build real things together.',
+'Air+Air':'Endless conversation and curiosity. Friends first, and it shows.',
+'Fire+Water':'Steam and spark. Intense attraction, and you teach each other balance.',
+'Air+Earth':'Air dreams it, Earth builds it. Different speeds, useful difference.',
+'Earth+Fire':'Fire inspires, Earth makes it real. Respect is the glue here.',
+'Air+Water':'Air names the feelings, Water feels them. Tender when you listen well.'}[pair];
+const friction={'Air+Fire':'Fire wants action now, Air wants to talk it through first.',
+'Earth+Water':'Earth can go quiet and practical when Water needs words and warmth.',
+'Fire+Fire':'Pride. Two leaders, one steering wheel.',
+'Water+Water':'Moods can flood both of you at once. Someone has to surface first.',
+'Earth+Earth':'Routine can turn into a rut. Schedule the spark.',
+'Air+Air':'All talk, slow feelings. Say the soft thing out loud.',
+'Fire+Water':'Fire feels criticized, Water feels rushed. Timing is everything.',
+'Air+Earth':'Air changes plans, Earth counts on them. Confirm, then confirm again.',
+'Earth+Fire':'Fire spends energy fast, Earth saves it. Agree on pace.',
+'Air+Water':'Air analyzes, Water absorbs. Do not logic a feeling away.'}[pair];
+const x={q:'Advice for You Two',c:CARDS[r(78)],r:r(4)==0,on:true};
+window.COMPAT2={n1,n2,s1,s2,score,x};
+$('#compatOut').innerHTML=`<div class="box adv"><h3>${n1} ${sym(s1)} ${S[s1]} &nbsp;💞&nbsp; ${n2} ${sym(s2)} ${S[s2]}</h3>
+<div class="bigNum">${score}%</div><div class="loveMeter"><div style="width:${score}%"></div></div>
+<p>${score>=85?'A strong natural match. The elements are working for you.':score>=70?'A real connection with workable differences. Effort turns this into something lasting.':'A growth pairing. Different elements, real lessons, and attraction that teaches.'}</p></div>
+<div class="ritualGrid">
+<div class="box"><h3>✦ Your Strength</h3><p>${strength}</p></div>
+<div class="box"><h3>☾ The Friction</h3><p>${friction}</p></div>
+</div>
+<div class="slot" style="width:170px;margin:10px auto"><div class="card on"><div class="in"><div class="f ${x.r?'rev':''}"><img src="${x.c.img}" alt="${x.c.name}"></div></div></div><small>Advice for You Two</small></div>
+<div class="box adv"><h3>${x.c.name} (${dir(x)})</h3><p>${mean(x)}</p></div>
+${btn('Save to Journal','saveCompat2(this)')}`;
+if(opt.sfx)whoosh()}
+function saveCompat2(b){const c=COMPAT2;
+store([{d:new Date().toLocaleString(),t:`Compatibility: ${c.n1} (${S[c.s1]}) + ${c.n2} (${S[c.s2]}) — ${c.score}%\nAdvice card: ${c.x.c.name} (${dir(c.x)}): ${mean(c.x)}`},...load()]);
+b.textContent='Saved to Journal ✓'}
+const homeCompat=home;
+home=()=>{homeCompat();if(!M.querySelector('.compatBtn')){const b=document.createElement('button');
+b.className='compatBtn';b.textContent='💞 Compatibility for Two';b.onclick=compat2;
+const n=M.querySelector('.numBtn');if(n)n.after(b);else{const m=M.querySelector('.menu');if(m)m.prepend(b)}}};
 if(!new URLSearchParams(location.search).get('r'))home();
 </script></body></html>
 
