@@ -33,7 +33,7 @@ label{margin:0 9px;white-space:nowrap}footer{font-size:16px;color:#bfc1d3;margin
 <p><b>Can I ask my own question?</b> Yes. Type it in the box and the spread is chosen for your question, or pick a topic yourself.</p>
 <p><b>Do reversed cards appear?</b> Yes, if you leave reversed cards switched on.</p>
 <p><i>For entertainment and reflection. Take what resonates, leave the rest.</i></p>
-</section><script>/*loadFailsafe*/setTimeout(()=>{const l=document.getElementById("load");if(l)l.remove();document.getElementById("m").style.visibility="visible"},900)</script><script src="data.js?v=25"></script><script src="game.js?v=25"></script><script src="astronomy.browser.min.js"></script><script src="astro.js?v=25"></script><script src="stage1.js?v=25"></script><script async src="babylon.js"></script><script async src="gsap.min.js"></script><script>
+</section><script>/*loadFailsafe*/setTimeout(()=>{const l=document.getElementById("load");if(l)l.remove();document.getElementById("m").style.visibility="visible"},900)</script><script src="data.js?v=26"></script><script src="game.js?v=26"></script><script src="astronomy.browser.min.js"></script><script src="astro.js?v=26"></script><script src="stage1.js?v=26"></script><script async src="babylon.js"></script><script async src="gsap.min.js"></script><script>
 /* Stage 3: Crystal Ball, Angel Number, Angel Card, credits popup, hero card, loading fade */
 document.head.insertAdjacentHTML('beforeend',`<style>
 .hero{width:118px;margin:6px auto 0;filter:drop-shadow(0 10px 18px #000c);animation:floaty 4s ease-in-out infinite;cursor:pointer}
@@ -751,6 +751,54 @@ wrap.innerHTML=`<p style="margin:10px 0 2px">Reader tone:</p>`+
 ['Gentle','Direct','Mystic'].map(t=>`<button class="toneBtn" onclick="setTone('${t}',this)" style="${readerTone()==t?'box-shadow:0 0 20px #b9b0ff, inset 0 1px 0 #ffffff88':''}">${t}</button>`).join('')+
 `<p id="toneMsg" style="font-size:14.5px;opacity:.92"></p>`;
 m.after(wrap)}};
+if(!new URLSearchParams(location.search).get('r'))home();
+</script>
+<script>
+/* Numerology */
+const NUM_MEAN={1:'The Leader. Independence, drive, and starting things your own way.',
+2:'The Peacemaker. Sensitivity, partnership, and quiet strength.',
+3:'The Creator. Expression, joy, and being heard.',
+4:'The Builder. Order, loyalty, and work that lasts.',
+5:'The Free Spirit. Change, movement, and learning by living.',
+6:'The Nurturer. Home, responsibility, and love made practical.',
+7:'The Seeker. Inner wisdom, study, and trusting the unseen.',
+8:'The Powerhouse. Money, authority, and building something big.',
+9:'The Old Soul. Compassion, completion, and letting go with grace.',
+11:'Master Intuitive. Heightened sensitivity and inspiration; a spiritual messenger path.',
+22:'Master Builder. Big visions made real in the practical world.',
+33:'Master Teacher. Healing and lifting others through love in action.'};
+function numReduce(n){while(n>9&&![11,22,33].includes(n))n=String(n).split('').reduce((a,b)=>a+ +b,0);return n}
+function letterNum(ch){return ('ABCDEFGHIJKLMNOPQRSTUVWXYZ'.indexOf(ch)%9)+1}
+function numerology(){stop();show(`<h2>✦ Numerology</h2>
+<p>Your numbers from your full birth name and birth date.</p>
+<p><input id="numName" maxlength="60" placeholder="Full birth name" style="font:inherit;width:min(440px,90%);padding:11px;border-radius:12px;text-align:center;background:#0d0518;color:#fff;border:1.5px solid #c4cad8"></p>
+<p><input id="numDate" type="date" style="font:inherit;padding:11px;border-radius:12px;text-align:center;background:#0d0518;color:#fff;border:1.5px solid #c4cad8;color-scheme:dark"></p>
+${btn('Reveal My Numbers','revealNumerology()')}<div id="numOut"></div>${btn('Home','home()')}`)}
+function revealNumerology(){const name=($('#numName').value||'').toUpperCase().replace(/[^A-Z]/g,'');
+const date=$('#numDate').value;
+if(!name||!date){$('#numOut').innerHTML='<div class="box">Enter your full birth name and birth date first.</div>';return}
+const life=numReduce(date.replace(/\D/g,'').split('').reduce((a,b)=>a+ +b,0));
+const destiny=numReduce([...name].reduce((a,c)=>a+letterNum(c),0));
+const vowels=[...name].filter(c=>'AEIOU'.includes(c));
+const soul=vowels.length?numReduce(vowels.reduce((a,c)=>a+letterNum(c),0)):null;
+const cons=[...name].filter(c=>!'AEIOU'.includes(c));
+const pers=cons.length?numReduce(cons.reduce((a,c)=>a+letterNum(c),0)):null;
+const card=(title,n,what)=>n?`<div class="box"><h3>${title}</h3><div class="bigNum">${n}</div><p><b>${NUM_MEAN[n].split('.')[0]}.</b></p><p>${NUM_MEAN[n]}</p><p><small>${what}</small></p></div>`:'';
+window.NUM={life,destiny,soul,pers};
+$('#numOut').innerHTML=`<div class="ritualGrid">
+${card('Life Path',life,'From your birth date. The road you are here to walk.')}
+${card('Destiny / Expression',destiny,'From every letter of your birth name. What you are here to do.')}
+${card('Soul Urge',soul,'From the vowels. What your heart quietly wants.')}
+${card('Personality',pers,'From the consonants. How the world first sees you.')}
+</div>${btn('Save to Journal','saveNumerology(this)')}`;
+if(opt.sfx)whoosh()}
+function saveNumerology(b){const n=NUM;
+store([{d:new Date().toLocaleString(),t:`Numerology\nLife Path ${n.life}: ${NUM_MEAN[n.life]}\nDestiny ${n.destiny}: ${NUM_MEAN[n.destiny]}${n.soul?`\nSoul Urge ${n.soul}: ${NUM_MEAN[n.soul]}`:''}${n.pers?`\nPersonality ${n.pers}: ${NUM_MEAN[n.pers]}`:''}`},...load()]);
+b.textContent='Saved to Journal ✓'}
+const homeNum=home;
+home=()=>{homeNum();if(!M.querySelector('.numBtn')){const b=document.createElement('button');
+b.className='numBtn';b.textContent='✦ Numerology';b.onclick=numerology;
+const t=M.querySelector('.toneBtn');if(t)t.parentElement.after(b);else{const m=M.querySelector('.menu');if(m)m.prepend(b)}}};
 if(!new URLSearchParams(location.search).get('r'))home();
 </script></body></html>
 
