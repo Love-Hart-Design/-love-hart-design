@@ -16,7 +16,7 @@ label{margin:0 9px;white-space:nowrap}footer{font-size:16px;color:#bfc1d3;margin
 
 #load{position:fixed;inset:0;background:#06020b;z-index:99;display:grid;place-items:center;color:#dfe3ee;font-size:22px;transition:opacity .3s}
 .box,.astro .box,footer,dialog,.box h3,.box p{text-align:center!important;margin-left:auto;margin-right:auto}.sky td{text-align:center!important}
-</style></head><body><div id="load">✦ Hart of the Stars ✦</div><p style="margin:0;padding:10px;text-align:left"><a href="https://lovehartdesign.com/" style="color:#dfe3ee">← Back to Love Hart Design</a></p><main id="m"></main><script>/*loadFailsafe*/setTimeout(()=>{const l=document.getElementById("load");if(l)l.remove();document.getElementById("m").style.visibility="visible"},900)</script><script src="data.js?v=16"></script><script src="game.js?v=16"></script><script src="astronomy.browser.min.js"></script><script src="astro.js?v=16"></script><script src="stage1.js?v=16"></script><script async src="babylon.js"></script><script async src="gsap.min.js"></script><script>
+</style></head><body><div id="load">✦ Hart of the Stars ✦</div><p style="margin:0;padding:10px;text-align:left"><a href="https://lovehartdesign.com/" style="color:#dfe3ee">← Back to Love Hart Design</a></p><main id="m"></main><script>/*loadFailsafe*/setTimeout(()=>{const l=document.getElementById("load");if(l)l.remove();document.getElementById("m").style.visibility="visible"},900)</script><script src="data.js?v=17"></script><script src="game.js?v=17"></script><script src="astronomy.browser.min.js"></script><script src="astro.js?v=17"></script><script src="stage1.js?v=17"></script><script async src="babylon.js"></script><script async src="gsap.min.js"></script><script>
 /* Stage 3: Crystal Ball, Angel Number, Angel Card, credits popup, hero card, loading fade */
 document.head.insertAdjacentHTML('beforeend',`<style>
 .hero{width:118px;margin:6px auto 0;filter:drop-shadow(0 10px 18px #000c);animation:floaty 4s ease-in-out infinite;cursor:pointer}
@@ -291,8 +291,7 @@ home();
 /* Aesthetics pass: 3D extruded arrival experience */
 document.head.insertAdjacentHTML('beforeend',`<style>
 h1{font-size:clamp(40px,6.5vw,68px);letter-spacing:1px;
-background:linear-gradient(180deg,#ffffff 15%,#cfd6ea 45%,#8b93ad 62%,#e9edf7 85%);
--webkit-background-clip:text;background-clip:text;color:transparent;
+color:#eef1f9;
 filter:drop-shadow(0 2px 0 #4a3a6e) drop-shadow(0 4px 0 #2c1c4a) drop-shadow(0 7px 14px #000) drop-shadow(0 0 26px #b9b0ff55)}
 .hero{width:138px;transform-style:preserve-3d;transition:transform .25s ease;
 filter:drop-shadow(0 22px 26px #000d) drop-shadow(0 0 30px #b9b0ff66)}
@@ -487,7 +486,7 @@ const h10=home;
 home=()=>{h10();const s=get('mmfy_resume',null);if(!s||!s.cards||!s.cards.length)return;
 const menu=M.querySelector('.menu');if(!menu||M.querySelector('.resume'))return;
 const when=new Date(s.when).toLocaleDateString(undefined,{month:'short',day:'numeric'});
-menu.insertAdjacentHTML('beforebegin',`<div class="resume" onclick="resumeReading()">
+(M.querySelector('.askhero')||menu).insertAdjacentHTML('beforebegin',`<div class="resume" onclick="resumeReading()">
 ✦ Welcome back — resume your last reading<br><small>${s.title} · ${when} · tap to reopen</small>
 <button style="float:right;font-size:12px;padding:2px 10px;margin:0" onclick="dismissResume(event)">✕</button></div>`)};
 home();
@@ -507,7 +506,7 @@ if(menu&&!document.querySelector('.resume')){
 const s=get('mmfy_resume',null);
 if(s&&s.cards&&s.cards.length){
 const when=new Date(s.when).toLocaleDateString(undefined,{month:'short',day:'numeric'});
-menu.insertAdjacentHTML('beforebegin',`<div class="resume" onclick="resumeReading()">
+(M.querySelector('.askhero')||menu).insertAdjacentHTML('beforebegin',`<div class="resume" onclick="resumeReading()">
 ✦ Welcome back — resume your last reading<br><small>${s.title} · ${when} · tap to reopen</small>
 <button style="float:right;font-size:12px;padding:2px 10px;margin:0" onclick="dismissResume(event)">✕</button></div>`)}}
 }catch(e){}},700);
