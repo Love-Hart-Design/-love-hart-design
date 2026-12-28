@@ -16,7 +16,7 @@ label{margin:0 9px;white-space:nowrap}footer{font-size:16px;color:#bfc1d3;margin
 
 #load{position:fixed;inset:0;background:#06020b;z-index:99;display:grid;place-items:center;color:#dfe3ee;font-size:22px;transition:opacity .3s}
 .box,.astro .box,footer,dialog,.box h3,.box p{text-align:center!important;margin-left:auto;margin-right:auto}.sky td{text-align:center!important}
-</style></head><body><div id="load">✦ Hart of the Stars ✦</div><p style="margin:0;padding:10px;text-align:left"><a href="https://lovehartdesign.com/" style="color:#dfe3ee">← Back to Love Hart Design</a></p><main id="m"></main><script>/*loadFailsafe*/setTimeout(()=>{const l=document.getElementById("load");if(l)l.remove();document.getElementById("m").style.visibility="visible"},900)</script><script src="data.js?v=17"></script><script src="game.js?v=17"></script><script src="astronomy.browser.min.js"></script><script src="astro.js?v=17"></script><script src="stage1.js?v=17"></script><script async src="babylon.js"></script><script async src="gsap.min.js"></script><script>
+</style></head><body><div id="load">✦ Hart of the Stars ✦</div><p style="margin:0;padding:10px;text-align:left"><a href="https://lovehartdesign.com/" style="color:#dfe3ee">← Back to Love Hart Design</a></p><main id="m"></main><script>/*loadFailsafe*/setTimeout(()=>{const l=document.getElementById("load");if(l)l.remove();document.getElementById("m").style.visibility="visible"},900)</script><script src="data.js?v=18"></script><script src="game.js?v=18"></script><script src="astronomy.browser.min.js"></script><script src="astro.js?v=18"></script><script src="stage1.js?v=18"></script><script async src="babylon.js"></script><script async src="gsap.min.js"></script><script>
 /* Stage 3: Crystal Ball, Angel Number, Angel Card, credits popup, hero card, loading fade */
 document.head.insertAdjacentHTML('beforeend',`<style>
 .hero{width:118px;margin:6px auto 0;filter:drop-shadow(0 10px 18px #000c);animation:floaty 4s ease-in-out infinite;cursor:pointer}
@@ -510,5 +510,42 @@ const when=new Date(s.when).toLocaleDateString(undefined,{month:'short',day:'num
 ✦ Welcome back — resume your last reading<br><small>${s.title} · ${when} · tap to reopen</small>
 <button style="float:right;font-size:12px;padding:2px 10px;margin:0" onclick="dismissResume(event)">✕</button></div>`)}}
 }catch(e){}},700);
+</script>
+<script>
+/* Follow-up question after a reading */
+document.head.insertAdjacentHTML('beforeend',`<style>
+.followup{max-width:640px;margin:16px auto;padding:16px;border-radius:18px;
+background:linear-gradient(165deg,#3f2168c2,#1a0a30d9);border:1.5px solid #cdd3e6;backdrop-filter:blur(9px);
+box-shadow:inset 0 1px 0 #ffffff55,0 6px 0 #170b2b,0 18px 30px #000c}
+.followup input{font:inherit;width:100%;padding:11px 14px;border-radius:12px;text-align:center;
+background:#0d0518;color:#fff;border:1.5px solid #c4cad8;box-shadow:inset 0 3px 10px #000}
+.followup input:focus{outline:none;border-color:#fff;box-shadow:inset 0 3px 10px #000,0 0 18px #b9b0ff88}
+.followup .examples span{display:inline-block;margin:2px 6px}
+</style>`);
+lead['Follow-Up']='Answering your follow-up.';
+function followUpBox(){return `<div class="followup" id="followup">
+<h3 style="margin:0 0 8px">Ask One Follow-Up</h3>
+<input id="fuq" maxlength="150" placeholder="Why does the middle card matter?">
+<div class="examples">
+<span onclick="document.getElementById('fuq').value=this.textContent">What should I do next?</span>
+<span onclick="document.getElementById('fuq').value=this.textContent">What am I not seeing?</span>
+<span onclick="document.getElementById('fuq').value=this.textContent">How will this turn out?</span></div>
+${btn('Ask the Cards','askFollowUp()')}<div id="fuout"></div></div>`}
+function askFollowUp(){const q=($('#fuq').value||'').replace(/[<>&]/g,'').trim()||'What should I do next?';
+const used=new Set(R.cards.map(x=>x.c.name));
+const pool=CARDS.filter(c=>!used.has(c.name));const c=pool[rand(pool.length)];
+const x={q:'Follow-Up',c,r:opt.rev&&rand(4)==0};
+const outcome=R.cards[R.cards.length-1];
+const tie=`Read beside ${outcome.c.name} in ${outcome.q}, this says: ${c.keywords[0]} is the thread to pull. ${x.r?'Reversed, so it may be blocked or turned inward right now.':'Upright, so the energy is available to you now.'}`;
+$('#fuout').innerHTML=`<div class="slot" style="width:170px;margin:12px auto"><div class="card on"><div class="in"><div class="f ${x.r?'rev':''}"><img src="${c.img}" alt="${c.name}"></div></div></div><small>Follow-Up</small></div>
+<div class="box adv"><h3>“${q}”</h3><h3>${c.name} (${dir(x)})</h3><p><b>${c.keywords.slice(0,3).join(' · ')}</b></p><p>${mean(x)}</p><p>${tie}</p></div>`;
+if(opt.sfx)whoosh();if(opt.voice)speak(`${c.name}, ${dir(x)}. ${mean(x)} ${tie}`);
+R.cards.push(x);saveResume();
+store([{d:new Date().toLocaleString(),t:`Follow-up to ${R.title}\nQuestion: ${q}\n${c.name} (${dir(x)}): ${mean(x)}\n${tie}`},...load()]);
+const b=[...document.querySelectorAll('#followup button')].find(b=>b.textContent.includes('Ask the Cards'));if(b)b.remove()}
+const finalFU=final;
+final=function(){finalFU();if(!document.getElementById('followup'))M.insertAdjacentHTML('beforeend',followUpBox())};
+const resumeFU=resumeReading;
+resumeReading=function(){resumeFU();if(!document.getElementById('followup'))M.insertAdjacentHTML('beforeend',followUpBox())};
 </script></body></html>
 
