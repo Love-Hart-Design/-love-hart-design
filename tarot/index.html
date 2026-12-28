@@ -16,7 +16,7 @@ label{margin:0 9px;white-space:nowrap}footer{font-size:16px;color:#bfc1d3;margin
 #m{visibility:hidden}
 #load{position:fixed;inset:0;background:#06020b;z-index:99;display:grid;place-items:center;color:#dfe3ee;font-size:22px;transition:opacity .6s}
 .box,.astro .box,footer,dialog,.box h3,.box p{text-align:center!important;margin-left:auto;margin-right:auto}.sky td{text-align:center!important}
-</style></head><body><div id="load">✦ Hart of the Stars ✦</div><p style="margin:0;padding:10px;text-align:left"><a href="https://lovehartdesign.com/" style="color:#dfe3ee">← Back to Love Hart Design</a></p><main id="m"></main><script>/*loadFailsafe*/setTimeout(()=>{const l=document.getElementById("load");if(l)l.remove();document.getElementById("m").style.visibility="visible"},2500)</script><script src="data.js?v=7"></script><script src="game.js?v=7"></script><script src="astronomy.browser.min.js"></script><script src="astro.js?v=7"></script><script src="babylon.js"></script><script src="gsap.min.js"></script><script src="stage1.js?v=7"></script><script>
+</style></head><body><div id="load">✦ Hart of the Stars ✦</div><p style="margin:0;padding:10px;text-align:left"><a href="https://lovehartdesign.com/" style="color:#dfe3ee">← Back to Love Hart Design</a></p><main id="m"></main><script>/*loadFailsafe*/setTimeout(()=>{const l=document.getElementById("load");if(l)l.remove();document.getElementById("m").style.visibility="visible"},2500)</script><script src="data.js?v=8"></script><script src="game.js?v=8"></script><script src="astronomy.browser.min.js"></script><script src="astro.js?v=8"></script><script src="babylon.js"></script><script src="gsap.min.js"></script><script src="stage1.js?v=8"></script><script>
 /* Stage 3: Crystal Ball, Angel Number, Angel Card, credits popup, hero card, loading fade */
 document.head.insertAdjacentHTML('beforeend',`<style>
 .hero{width:118px;margin:6px auto 0;filter:drop-shadow(0 10px 18px #000c);animation:floaty 4s ease-in-out infinite;cursor:pointer}
@@ -116,6 +116,105 @@ p.classList.add(a[0]);$('#oumsg').textContent=a[1];if(opt.voice)speak(a[1]);
 const q=($('#q')||{}).value||'';store([{d:new Date().toLocaleString(),t:`Pendulum${q?` — Question: ${q}`:''}\n${a[1]}`},...load()])},1600)}
 const h4=home;
 home=()=>{h4();const menu=M.querySelector('.menu');const extra=`<button onclick="ouija()">Ouija Board</button><button onclick="pendulum()">Pendulum</button>`;
+if(menu)menu.insertAdjacentHTML('beforeend',extra);
+else{const how=[...M.querySelectorAll('.box')].find(b=>/How to play/i.test(b.textContent));
+if(how)how.insertAdjacentHTML('beforebegin',`<div>${extra}</div>`);else M.insertAdjacentHTML('beforeend',`<div>${extra}</div>`)}};
+home();
+</script>
+<script>
+/* Stage 5: Runes, Spirit Animal, Aura, Chakra, Dream Meaning */
+document.head.insertAdjacentHTML('beforeend',`<style>
+.runes{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:16px auto;max-width:640px}
+.rune{width:74px;height:96px;border-radius:12px;display:grid;place-items:center;font-size:44px;cursor:pointer;color:#dfe3ee;
+background:linear-gradient(165deg,#3a2457,#14082a);border:2px solid #c4cad8;box-shadow:0 8px 18px #000a;transition:.3s}
+.rune:hover{transform:translateY(-5px);box-shadow:0 0 20px #cfd6ea88}
+.rune.picked{background:linear-gradient(165deg,#7a48b8,#371a62);color:#fff;box-shadow:0 0 26px #b9b0ff}
+.animal{font-size:96px;line-height:1.15;filter:drop-shadow(0 0 22px #b9b0ff88);animation:floaty 4s ease-in-out infinite}
+.auraorb{width:min(260px,66vw);aspect-ratio:1;margin:18px auto;border-radius:50%;display:grid;place-items:center;font-size:30px;color:#fff;text-shadow:0 1px 8px #000;transition:1.2s}
+.chakras{display:flex;flex-direction:column;align-items:center;gap:7px;margin:16px auto}
+.chakra{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:24px;color:#fff;text-shadow:0 1px 5px #000;cursor:pointer;border:2px solid #ffffff55;transition:.3s}
+.chakra:hover{transform:scale(1.14)}.chakra.dim{opacity:.32;filter:grayscale(.7)}
+.chakra.glow{box-shadow:0 0 26px currentColor;opacity:1;filter:none}
+</style>`);
+const RUNES=[['ᚠ','Fehu','Wealth and new resources. What you tend will grow.'],['ᚢ','Uruz','Strength and health. Your body knows the way.'],['ᚦ','Thurisaz','Protection. Pause before you push.'],['ᚨ','Ansuz','A message or wise words are coming. Listen.'],['ᚱ','Raidho','A journey or change of direction. Keep moving.'],['ᚲ','Kenaz','Insight and creativity. The light turns on.'],['ᚷ','Gebo','A gift or fair exchange. Give and receive.'],['ᚹ','Wunjo','Joy and harmony. Let yourself enjoy this.'],['ᚺ','Hagalaz','A shake-up clears what was stuck. Weather it.'],['ᚾ','Nauthiz','Patience through a tight spot. Need teaches.'],['ᛁ','Isa','Stillness. Wait, do not force it.'],['ᛃ','Jera','Harvest. Effort from before pays off.'],['ᛇ','Eihwaz','Endurance. You are stronger than this stretch.'],['ᛈ','Perthro','Chance and mystery. Something hidden surfaces.'],['ᛉ','Algiz','Guarded and guided. Trust your instincts.'],['ᛋ','Sowilo','Success and clear energy. A yes from the sun.'],['ᛏ','Tiwaz','Courage and fairness. Stand by what is right.'],['ᛒ','Berkano','Growth and new beginnings. Nurture it gently.'],['ᛖ','Ehwaz','Partnership and progress. Move together.'],['ᛗ','Mannaz','People and community. Help is closer than you think.'],['ᛚ','Laguz','Intuition and flow. Follow the quiet current.'],['ᛜ','Ingwaz','A seed ready to open. Potential is gathering.'],['ᛞ','Dagaz','Breakthrough and daylight after a long night.'],['ᛟ','Othala','Home, roots, and what you inherit. Honor it.']];
+function runes(){stop();show(`<h2>Runes</h2><p>Hold your question in mind, then tap the rune that calls you.</p>${qbox()}
+<div class="runes">${RUNES.map((r,i)=>`<div class="rune" id="rune${i}" onclick="pickRune(${i})">${r[0]}</div>`).join('')}</div>
+<div id="runeout"></div>${btn('Home','home()')}`)}
+function pickRune(i){const r=RUNES[i];document.querySelectorAll('.rune').forEach(e=>e.classList.remove('picked'));
+document.getElementById('rune'+i).classList.add('picked');if(opt.sfx)tone(523,.0,.06,1);
+$('#runeout').innerHTML=`<div class="box"><h3>${r[0]} ${r[1]}</h3><p>${r[2]}</p></div>`;
+if(opt.voice)speak(`${r[1]}. ${r[2]}`);
+const q=($('#q')||{}).value||'';store([{d:new Date().toLocaleString(),t:`Rune${q?` — Question: ${q}`:''}\n${r[1]}: ${r[2]}`},...load()])}
+const ANIMALS=[['🦉','Owl','You see what others miss. Trust the quiet knowing.'],['🦊','Fox','Clever and adaptable. There is a smarter path.'],['🐺','Wolf','Loyal and instinctive. Your pack matters now.'],['🦌','Deer','Gentle strength. Move softly, you are safe.'],['🐻','Bear','Rest and gather strength. Healing is work too.'],['🦅','Eagle','Rise above it. The bigger picture frees you.'],['🐢','Turtle','Slow and steady wins this one. No rushing.'],['🦋','Butterfly','You are mid-change. The wings are coming.'],['🐬','Dolphin','Play and connection refill you. Seek your people.'],['🦁','Lion','Courage and heart. Speak up, stand tall.'],['🐴','Horse','Freedom and drive. Run toward, not away.'],['🦢','Swan','Grace under pressure. Beauty is your strength.'],['🐝','Bee','Small steady work builds something sweet.'],['🦇','Bat','Trust your senses in the dark. Rebirth is near.'],['🐍','Snake','Shed the old skin. Renewal, not danger.'],['🦚','Peacock','Be seen. Your colors are meant to show.']];
+function spiritAnimal(){stop();const r=seeded('animal'+dayKey());const a=ANIMALS[r(ANIMALS.length)];
+show(`<h2>Spirit Animal</h2><p>Your guide for today</p><div class="animal">${a[0]}</div>
+<div class="box"><h3>${a[1]}</h3><p>${a[2]}</p></div>
+${btn('Draw Another','drawAnimal()')}${btn('Home','home()')}`)}
+function drawAnimal(){const a=ANIMALS[rand(ANIMALS.length)];if(opt.sfx)whoosh();
+show(`<h2>Spirit Animal</h2><div class="animal">${a[0]}</div><div class="box"><h3>${a[1]}</h3><p>${a[2]}</p></div>
+${btn('Draw Another','drawAnimal()')}${btn('Home','home()')}`);
+if(opt.voice)speak(`${a[1]}. ${a[2]}`);
+store([{d:new Date().toLocaleString(),t:`Spirit Animal: ${a[1]}\n${a[2]}`},...load()])}
+const AURAS=[['Violet','#8b4fd8','Intuition is loud today. Meditate, dream, create.'],['Silver','#c4cad8','Calm clarity. You reflect truth back to people.'],['Blue','#4f7fd8','Peaceful and honest. Your words heal today.'],['Green','#4fd88b','Healing and growth. Nature will refill you.'],['Gold','#e8c85a','Confidence and warmth. Others feel your light.'],['Rose','#e58fae','Love and softness lead. Be gentle with yourself.'],['Indigo','#4b3a9e','Deep knowing. A dream tonight matters.'],['White','#f4f5fa','A clean slate. Protection surrounds you.']];
+function aura(){stop();show(`<h2>Aura</h2><p>Breathe slowly. When you are ready, reveal today's aura.</p>
+<div class="auraorb" id="auraorb" style="background:radial-gradient(circle,#3a2457,#12081f)">✦</div>
+<div id="auraout"></div>${btn('Reveal My Aura','revealAura()')}${btn('Home','home()')}`)}
+function revealAura(){const r=seeded('aura'+dayKey());const a=AURAS[r(AURAS.length)];const o=$('#auraorb');
+o.style.background=`radial-gradient(circle at 40% 35%,#ffffffcc,${a[1]} 45%,#12081f 85%)`;
+o.style.boxShadow=`0 0 60px ${a[1]}`;o.textContent=a[0];if(opt.sfx)tone(880,0,.05,1.4);
+$('#auraout').innerHTML=`<div class="box"><h3>${a[0]} Aura</h3><p>${a[2]}</p></div>`;
+if(opt.voice)speak(`${a[0]} aura. ${a[2]}`)}
+const CHAKRAS=[['Crown','#b07fe8','Connection and peace. Quiet your mind.'],['Third Eye','#5a4fd8','Intuition. Trust the first image that comes.'],['Throat','#4f9fd8','Truth. Say the thing kindly and clearly.'],['Heart','#4fd88b','Love and forgiveness. Open, do not guard.'],['Solar Plexus','#e8c85a','Confidence. You are allowed to take up space.'],['Sacral','#e89a4f','Creativity and feeling. Let it move.'],['Root','#d84f4f','Safety and grounding. Feet on the earth.']];
+function chakra(){stop();const r=seeded('chakra'+dayKey());const focus=r(7);
+show(`<h2>Chakra</h2><p>Today's focus glows. Tap any chakra to read it.</p>
+<div class="chakras">${CHAKRAS.map((c,i)=>`<div class="chakra ${i===focus?'glow':'dim'}" style="background:${c[1]};color:${c[1]}" onclick="pickChakra(${i})"><span style="color:#fff">✦</span></div>`).join('')}</div>
+<div id="chakraout"><div class="box"><h3>${CHAKRAS[focus][0]} Chakra</h3><p>${CHAKRAS[focus][2]}</p></div></div>
+${btn('Home','home()')}`)}
+function pickChakra(i){const c=CHAKRAS[i];if(opt.sfx)tone(392+i*55,0,.05,1);
+$('#chakraout').innerHTML=`<div class="box"><h3>${c[0]} Chakra</h3><p>${c[2]}</p></div>`;
+if(opt.voice)speak(`${c[0]} chakra. ${c[2]}`)}
+const DREAMS={water:'Emotions are moving. Calm water means peace; rough water, feelings asking for attention.',
+falling:'Feeling out of control somewhere, or fear of letting go. You usually wake before landing: you are safe.',
+flying:'Freedom and rising above a problem. You have more power here than you think.',
+teeth:'Worry about how you appear, or words you wish you had not said. It passes.',
+chased:'Something you are avoiding wants facing. Turn around in the dream next time.',
+house:'Yourself. New rooms mean parts of you opening up. A locked door, something not ready yet.',
+dead:'Not literal. An ending, a goodbye, or a part of life closing so another opens.',
+baby:'A new idea or beginning that needs care. Something small and yours is growing.',
+wedding:'Commitment or two parts of your life joining. Not always about marriage.',
+snake:'Change and healing, shedding an old skin. Watch how it felt, not just the snake.',
+cat:'Independence and intuition. A calm cat means trust yourself.',
+dog:'Loyalty and friendship. Who the dog was matters.',
+money:'Self-worth, not just cash. Finding money means hidden value in you.',
+lost:'Feeling unsure of direction in waking life. The path appears when you slow down.',
+school:'Being tested or judged, often about work. Old lessons resurfacing.',
+car:'Your drive and direction. Who was driving tells you who is in control.',
+fire:'Passion or anger, and clearing away the old. Controlled fire is creative power.',
+rain:'Release and cleansing. Sadness washing through, then clear air.',
+ocean:'The deep unconscious. Vast feelings, and something bigger guiding you.',
+door:'Opportunity or a choice. Open means ready; locked means not yet.',
+mirror:'How you see yourself right now. A clear mirror is honest self-knowledge.',
+storm:'Emotional weather passing through. It will blow over; shelter, do not fight it.',
+moon:'Intuition, cycles, and the feminine. Something is ripening in the dark.',
+stars:'Hope and guidance. You are being pointed somewhere true.',
+bridge:'Crossing from one phase to another. You are mid-crossing, keep going.',
+key:'A solution is in your hand. You already have what unlocks this.',
+bird:'Messages and freedom. A caged bird wants out; a flying one already is.',
+blood:'Life force and family ties. Usually about energy, not harm.',
+ghost:'Something unfinished asking for closure. Name it and it quiets.',
+stairs:'Progress step by step. Going up is growth; down is going inward.'};
+function dream(){stop();show(`<h2>Dream Meaning</h2><p>What stood out in your dream? Type one word, like water, flying, teeth, house.</p>
+<p><input id="dreamq" maxlength="30" placeholder="water" style="font:inherit;width:min(320px,85%);padding:8px;text-align:center"></p>
+<div id="dreamout"></div>${btn('Reveal Meaning','showDream()')}${btn('Home','home()')}`)}
+function showDream(){const v=($('#dreamq').value||'').toLowerCase().trim();if(!v)return;
+const key=Object.keys(DREAMS).find(k=>v.includes(k)||k.includes(v));
+const text=key?DREAMS[key]:'No exact match for that symbol yet. Try one simple word from the dream: water, flying, falling, house, teeth, snake, moon, door. The feeling in the dream matters most: fear points to what to face, peace means you already know.';
+$('#dreamout').innerHTML=`<div class="box"><h3>${key?key[0].toUpperCase()+key.slice(1):'Your Dream'}</h3><p>${text}</p></div>`;
+if(opt.voice)speak(text);
+store([{d:new Date().toLocaleString(),t:`Dream: ${v}\n${text}`},...load()])}
+const h5=home;
+home=()=>{h5();const menu=M.querySelector('.menu');
+const extra=`<button onclick="runes()">Runes</button><button onclick="spiritAnimal()">Spirit Animal</button><button onclick="aura()">Aura</button><button onclick="chakra()">Chakra</button><button onclick="dream()">Dream Meaning</button>`;
 if(menu)menu.insertAdjacentHTML('beforeend',extra);
 else{const how=[...M.querySelectorAll('.box')].find(b=>/How to play/i.test(b.textContent));
 if(how)how.insertAdjacentHTML('beforebegin',`<div>${extra}</div>`);else M.insertAdjacentHTML('beforeend',`<div>${extra}</div>`)}};
