@@ -33,7 +33,7 @@ label{margin:0 9px;white-space:nowrap}footer{font-size:16px;color:#bfc1d3;margin
 <p><b>Can I ask my own question?</b> Yes. Type it in the box and the spread is chosen for your question, or pick a topic yourself.</p>
 <p><b>Do reversed cards appear?</b> Yes, if you leave reversed cards switched on.</p>
 <p><i>For entertainment and reflection. Take what resonates, leave the rest.</i></p>
-</section><script>/*loadFailsafe*/setTimeout(()=>{const l=document.getElementById("load");if(l)l.remove();document.getElementById("m").style.visibility="visible"},900)</script><script src="data.js?v=27"></script><script src="game.js?v=27"></script><script src="astronomy.browser.min.js"></script><script src="astro.js?v=27"></script><script src="stage1.js?v=27"></script><script async src="babylon.js"></script><script async src="gsap.min.js"></script><script>
+</section><script>/*loadFailsafe*/setTimeout(()=>{const l=document.getElementById("load");if(l)l.remove();document.getElementById("m").style.visibility="visible"},900)</script><script src="data.js?v=28"></script><script src="game.js?v=28"></script><script src="astronomy.browser.min.js"></script><script src="astro.js?v=28"></script><script src="stage1.js?v=28"></script><script async src="babylon.js"></script><script async src="gsap.min.js"></script><script>
 /* Stage 3: Crystal Ball, Angel Number, Angel Card, credits popup, hero card, loading fade */
 document.head.insertAdjacentHTML('beforeend',`<style>
 .hero{width:118px;margin:6px auto 0;filter:drop-shadow(0 10px 18px #000c);animation:floaty 4s ease-in-out infinite;cursor:pointer}
@@ -859,6 +859,57 @@ const homeCompat=home;
 home=()=>{homeCompat();if(!M.querySelector('.compatBtn')){const b=document.createElement('button');
 b.className='compatBtn';b.textContent='💞 Compatibility for Two';b.onclick=compat2;
 const n=M.querySelector('.numBtn');if(n)n.after(b);else{const m=M.querySelector('.menu');if(m)m.prepend(b)}}};
+if(!new URLSearchParams(location.search).get('r'))home();
+</script>
+<script>
+/* Manifestation */
+const MANIFEST_AFF=['I am already becoming the person who has this.',
+'Every small step today moves it closer.',
+'I release how it happens and trust that it is happening.',
+'I act like it is on its way, because it is.',
+'What I focus on grows. I choose this focus.',
+'I am worthy of receiving this fully.',
+'The right people and timing are lining up.',
+'I let go of doubt and keep my hands open.'];
+function manifestation(){stop();const m=get('mmfy_manifest',null);
+if(!m){show(`<h2>🌱 Manifestation</h2><p>One intention. Watered daily. Watched as it grows.</p>
+<p><input id="manIn" maxlength="120" placeholder="I am manifesting..." style="font:inherit;width:min(520px,92%);padding:12px;border-radius:12px;text-align:center;background:#0d0518;color:#fff;border:1.5px solid #c4cad8"></p>
+<div class="examples"><span onclick="document.getElementById('manIn').value=this.textContent">More income from my work</span>
+<span onclick="document.getElementById('manIn').value=this.textContent">A calm, healthy body</span>
+<span onclick="document.getElementById('manIn').value=this.textContent">Love that feels safe</span></div>
+${btn('🌱 Plant My Intention','plantManifest()')}${btn('Home','home()')}`);return}
+const days=Math.floor((new Date(new Date().toDateString())-new Date(m.start))/864e5)+1;
+const r=seeded(m.text+dayKey());const aff=MANIFEST_AFF[r(MANIFEST_AFF.length)];
+const stage=m.checks>=21?['🌸','Blooming','Twenty-one waterings. This is part of who you are now.']:
+m.checks>=14?['🌿','Growing strong','Two weeks of showing up. Roots are deep.']:
+m.checks>=7?['🌱','Sprouting','A week of belief. It is above ground now.']:
+m.checks>=3?['🌱','First leaves','It heard you. Keep watering.']:
+['🌰','Seed planted','Under the surface, everything is starting.'];
+const watered=m.last==dayKey();
+window.MANIFEST={m,days,aff};
+show(`<h2>🌱 Manifestation</h2>
+<div style="font-size:76px;animation:floaty 3s ease-in-out infinite">${stage[0]}</div>
+<p><b>${stage[1]}</b> · Day ${days} · Watered ${m.checks} time${m.checks==1?'':'s'}</p>
+<div class="box adv"><h3>Your Intention</h3><p style="font-size:22px">“${m.text}”</p></div>
+<div class="box"><h3>Today's Affirmation</h3><p><i>“${aff}”</i></p>
+<p><small>Say it out loud once. Then take one small step toward it today.</small></p></div>
+${watered?'<p>💧 Watered today. Come back tomorrow.</p>':btn('💧 Water It Today','waterManifest()')}
+${btn('Read Aloud',"speak(MANIFEST.m.text+'. '+MANIFEST.aff)")}
+${btn('Save to Journal','saveManifest(this)')}
+<br>${btn('Release / Start New Intention','releaseManifest()')}${btn('Home','home()')}`)}
+function plantManifest(){const t=($('#manIn').value||'').replace(/[<>&]/g,'').trim();
+if(!t)return;put('mmfy_manifest',{text:t,start:new Date().toDateString(),checks:0,last:''});
+if(opt.sfx)whoosh();manifestation()}
+function waterManifest(){const m=get('mmfy_manifest',null);if(!m||m.last==dayKey())return;
+m.checks++;m.last=dayKey();put('mmfy_manifest',m);if(opt.sfx)[0,.15,.3].forEach(whoosh);manifestation()}
+function releaseManifest(){if(confirm('Release this intention and plant a new one?')){put('mmfy_manifest',null);manifestation()}}
+function saveManifest(b){const Mf=MANIFEST;
+store([{d:new Date().toLocaleString(),t:`Manifestation (Day ${Mf.days})\nIntention: ${Mf.m.text}\nAffirmation: ${Mf.aff}`},...load()]);
+b.textContent='Saved to Journal ✓'}
+const homeManifest=home;
+home=()=>{homeManifest();if(!M.querySelector('.manifestBtn')){const b=document.createElement('button');
+b.className='manifestBtn';b.textContent='🌱 Manifestation';b.onclick=manifestation;
+const c=M.querySelector('.compatBtn');if(c)c.after(b);else{const m=M.querySelector('.menu');if(m)m.prepend(b)}}};
 if(!new URLSearchParams(location.search).get('r'))home();
 </script></body></html>
 
