@@ -18,19 +18,22 @@ label{margin:0 9px;white-space:nowrap}footer{font-size:16px;color:#bfc1d3;margin
 .box,.astro .box,footer,dialog,.box h3,.box p{text-align:center!important;margin-left:auto;margin-right:auto}.sky td{text-align:center!important}
 </style></head><body><div id="load">✦ Hart of the Stars ✦</div><p style="margin:0;padding:10px;text-align:left"><a href="https://lovehartdesign.com/" style="color:#dfe3ee">← Back to Love Hart Design</a></p><main id="m"></main><section id="seo" style="position:relative;z-index:1;max-width:820px;margin:40px auto;padding:24px 20px;text-align:center">
 <h2>Free Tarot Reading Online</h2>
-<p>Hart of the Stars is a free tarot and astrology experience. Ask a question, draw your cards, and read what they mean together. No sign-up, no paywall.</p>
+<p><b>Hart of the Stars</b> is a free tarot and astrology experience from <a href="https://lovehartdesign.com/" style="color:#e9edf7">Love Hart Design</a> at <b>lovehartdesign.com/tarot</b>. Ask a question, draw your cards, and read what they mean together. No sign-up, no paywall.</p>
 <h3>Love Tarot Reading</h3><p>Five cards for you, them, the connection, the challenge, and where it leads.</p>
 <h3>Yes or No Tarot</h3><p>One card, a clear yes or no, and the message behind it. Daily Message and the Crystal Ball, Ouija Board, and Pendulum answer too.</p>
 <h3>Daily Tarot Card</h3><p>A new Card of the Day every morning, with daily astrology calculated from the real sky: Sun, Moon, planets, and moon phase for your sign.</p>
 <h3>Celtic Cross and Classic Spreads</h3><p>Past Present Future, Money and Work, Decision Horseshoe, Week Ahead, and the full ten-card Celtic Cross.</p>
 <h3>Tarot Card Meanings</h3><p>Browse all 78 cards in the Card Library, upright and reversed meanings, keywords, elements, and astrology. Find your Tarot Birth Cards from your birth date.</p>
 <h3>More Than Tarot</h3><p>Angel numbers, angel cards, runes, spirit animal, aura, chakra, dream meanings, past life, wish jar, and compatibility readings.</p>
-<h3>Questions</h3>
+<h3>Share Your Reading</h3>
+<p>Finish any reading and tap <b>Share Reading Poster</b> at the bottom. It downloads a poster image of your cards to your device, ready to post or send to a friend. The poster carries <b>lovehartdesign.com/tarot</b> on it, so they can find their own reading.</p>
+<p><button onclick="shareSite()">Share This Site</button><button onclick="copySite(this)">Copy Site Link</button></p>
+<p id="sharemsg"></p><h3>Questions</h3>
 <p><b>Is it really free?</b> Yes. Every reading is free with no account.</p>
 <p><b>Can I ask my own question?</b> Yes. Type it in the box and the spread is chosen for your question, or pick a topic yourself.</p>
 <p><b>Do reversed cards appear?</b> Yes, if you leave reversed cards switched on.</p>
 <p><i>For entertainment and reflection. Take what resonates, leave the rest.</i></p>
-</section><script>/*loadFailsafe*/setTimeout(()=>{const l=document.getElementById("load");if(l)l.remove();document.getElementById("m").style.visibility="visible"},900)</script><script src="data.js?v=19"></script><script src="game.js?v=19"></script><script src="astronomy.browser.min.js"></script><script src="astro.js?v=19"></script><script src="stage1.js?v=19"></script><script async src="babylon.js"></script><script async src="gsap.min.js"></script><script>
+</section><script>/*loadFailsafe*/setTimeout(()=>{const l=document.getElementById("load");if(l)l.remove();document.getElementById("m").style.visibility="visible"},900)</script><script src="data.js?v=20"></script><script src="game.js?v=20"></script><script src="astronomy.browser.min.js"></script><script src="astro.js?v=20"></script><script src="stage1.js?v=20"></script><script async src="babylon.js"></script><script async src="gsap.min.js"></script><script>
 /* Stage 3: Crystal Ball, Angel Number, Angel Card, credits popup, hero card, loading fade */
 document.head.insertAdjacentHTML('beforeend',`<style>
 .hero{width:118px;margin:6px auto 0;filter:drop-shadow(0 10px 18px #000c);animation:floaty 4s ease-in-out infinite;cursor:pointer}
@@ -602,5 +605,17 @@ img.src=card.c.img})}
 const finalShare=final;
 final=function(){finalShare();
 M.insertAdjacentHTML('beforeend',btn('Share Reading Poster','sharePoster()'))};
+</script>
+<script>
+/* Share site */
+async function shareSite(){const data={title:'Hart of the Stars - Free Tarot & Astrology',
+text:'Ask a question and draw your cards in a candlelit 3D tarot room. Free love, daily, yes-or-no and Celtic Cross readings.',
+url:'https://lovehartdesign.com/tarot/'};
+try{if(navigator.share){await navigator.share(data);return}}catch(e){}
+try{await navigator.clipboard.writeText(data.url);
+document.getElementById('sharemsg').textContent='Link copied: lovehartdesign.com/tarot'}
+catch(e){document.getElementById('sharemsg').textContent='Copy this link: lovehartdesign.com/tarot'}}
+async function copySite(b){try{await navigator.clipboard.writeText('https://lovehartdesign.com/tarot/');
+b.textContent='Copied!'}catch(e){b.textContent='lovehartdesign.com/tarot'}}
 </script></body></html>
 
