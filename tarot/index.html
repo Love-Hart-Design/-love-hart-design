@@ -33,7 +33,7 @@ label{margin:0 9px;white-space:nowrap}footer{font-size:16px;color:#bfc1d3;margin
 <p><b>Can I ask my own question?</b> Yes. Type it in the box and the spread is chosen for your question, or pick a topic yourself.</p>
 <p><b>Do reversed cards appear?</b> Yes, if you leave reversed cards switched on.</p>
 <p><i>For entertainment and reflection. Take what resonates, leave the rest.</i></p>
-</section><script>/*loadFailsafe*/setTimeout(()=>{const l=document.getElementById("load");if(l)l.remove();document.getElementById("m").style.visibility="visible"},900)</script><script src="data.js?v=28"></script><script src="game.js?v=28"></script><script src="astronomy.browser.min.js"></script><script src="astro.js?v=28"></script><script src="stage1.js?v=28"></script><script async src="babylon.js"></script><script async src="gsap.min.js"></script><script>
+</section><script>/*loadFailsafe*/setTimeout(()=>{const l=document.getElementById("load");if(l)l.remove();document.getElementById("m").style.visibility="visible"},900)</script><script src="data.js?v=29"></script><script src="game.js?v=29"></script><script src="astronomy.browser.min.js"></script><script src="astro.js?v=29"></script><script src="stage1.js?v=29"></script><script async src="babylon.js"></script><script async src="gsap.min.js"></script><script>
 /* Stage 3: Crystal Ball, Angel Number, Angel Card, credits popup, hero card, loading fade */
 document.head.insertAdjacentHTML('beforeend',`<style>
 .hero{width:118px;margin:6px auto 0;filter:drop-shadow(0 10px 18px #000c);animation:floaty 4s ease-in-out infinite;cursor:pointer}
@@ -910,6 +910,34 @@ const homeManifest=home;
 home=()=>{homeManifest();if(!M.querySelector('.manifestBtn')){const b=document.createElement('button');
 b.className='manifestBtn';b.textContent='🌱 Manifestation';b.onclick=manifestation;
 const c=M.querySelector('.compatBtn');if(c)c.after(b);else{const m=M.querySelector('.menu');if(m)m.prepend(b)}}};
+if(!new URLSearchParams(location.search).get('r'))home();
+</script>
+<script>
+/* Card Back Themes */
+document.head.insertAdjacentHTML('beforeend',`<style>
+body[data-back="silver"] .b{background:radial-gradient(circle at 50% 38%,#f4f6fc,#aab2c8 34%,#4a5170 62%,#171b2e 100%);color:#fff;text-shadow:0 0 18px #fff,0 2px 6px #000;border-color:#eef1f9}
+body[data-back="amethyst"] .b{background:conic-gradient(from 45deg at 50% 50%,#2a0f4d,#7b3fd4,#3b1860,#9d6bff,#2a0f4d,#5b2a9e,#2a0f4d);color:#efe6ff;text-shadow:0 0 18px #c9a6ff,0 2px 6px #000;border-color:#c9a6ff}
+body[data-back="obsidian"] .b{background:radial-gradient(circle at 32% 24%,#4a4658,#14121e 45%,#000 100%);color:#cfd4e2;text-shadow:0 0 14px #cfd4e2;border-color:#8b93ad}
+body[data-back="rose"] .b{background:radial-gradient(circle at 50% 36%,#fff0f4,#e58fae 42%,#8e3a5c 78%,#3d1226 100%);color:#fff;text-shadow:0 0 18px #ffc4d6,0 2px 6px #000;border-color:#ffc4d6}
+.backPick{display:inline-block;width:64px;aspect-ratio:.58;margin:6px;border-radius:9px;cursor:pointer;vertical-align:top}
+.backPick .b{position:relative;width:100%;height:100%;font-size:30px}
+.backPick small{display:block;margin-top:4px;font-size:13px}
+.backPick.sel{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 22px #b9b0ff}
+</style>`);
+const BACKS=[['silver','Silver Moon'],['amethyst','Amethyst'],['obsidian','Obsidian'],['rose','Rose Quartz']];
+function applyBack(){document.body.dataset.back=get('mmfy_back','silver')}
+function setBack(name,el){put('mmfy_back',name);applyBack();
+document.querySelectorAll('.backPick').forEach(x=>x.classList.toggle('sel',x.dataset.back==name));
+const m=document.getElementById('backMsg');if(m)m.textContent=BACKS.find(b=>b[0]==name)[1]+' card backs. Deal a reading to see them.';
+if(opt.sfx)whoosh()}
+applyBack();
+const homeBack=home;
+home=()=>{homeBack();applyBack();if(!M.querySelector('.backPick')){const wrap=document.createElement('div');
+const cur=get('mmfy_back','silver');
+wrap.innerHTML='<p style="margin:12px 0 2px">Card backs:</p>'+BACKS.map(([n,label])=>
+`<span class="backPick ${cur==n?'sel':''}" data-back="${n}" onclick="setBack('${n}',this)"><span class="b" style="display:grid;place-items:center">✦</span><small>${label}</small></span>`).join('')+
+'<p id="backMsg" style="font-size:14.5px;opacity:.92"></p>';
+const mf=M.querySelector('.manifestBtn');if(mf)mf.after(wrap);else{const m=M.querySelector('.menu');if(m)m.prepend(wrap)}}};
 if(!new URLSearchParams(location.search).get('r'))home();
 </script></body></html>
 
