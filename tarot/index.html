@@ -33,7 +33,7 @@ label{margin:0 9px;white-space:nowrap}footer{font-size:16px;color:#bfc1d3;margin
 <p><b>Can I ask my own question?</b> Yes. Type it in the box and the spread is chosen for your question, or pick a topic yourself.</p>
 <p><b>Do reversed cards appear?</b> Yes, if you leave reversed cards switched on.</p>
 <p><i>For entertainment and reflection. Take what resonates, leave the rest.</i></p>
-</section><script>/*loadFailsafe*/setTimeout(()=>{const l=document.getElementById("load");if(l)l.remove();document.getElementById("m").style.visibility="visible"},900)</script><script src="data.js?v=29"></script><script src="game.js?v=29"></script><script src="astronomy.browser.min.js"></script><script src="astro.js?v=29"></script><script src="stage1.js?v=29"></script><script async src="babylon.js"></script><script async src="gsap.min.js"></script><script>
+</section><script>/*loadFailsafe*/setTimeout(()=>{const l=document.getElementById("load");if(l)l.remove();document.getElementById("m").style.visibility="visible"},900)</script><script src="data.js?v=30"></script><script src="game.js?v=30"></script><script src="astronomy.browser.min.js"></script><script src="astro.js?v=30"></script><script src="stage1.js?v=30"></script><script async src="babylon.js"></script><script async src="gsap.min.js"></script><script>
 /* Stage 3: Crystal Ball, Angel Number, Angel Card, credits popup, hero card, loading fade */
 document.head.insertAdjacentHTML('beforeend',`<style>
 .hero{width:118px;margin:6px auto 0;filter:drop-shadow(0 10px 18px #000c);animation:floaty 4s ease-in-out infinite;cursor:pointer}
@@ -938,6 +938,57 @@ wrap.innerHTML='<p style="margin:12px 0 2px">Card backs:</p>'+BACKS.map(([n,labe
 `<span class="backPick ${cur==n?'sel':''}" data-back="${n}" onclick="setBack('${n}',this)"><span class="b" style="display:grid;place-items:center">✦</span><small>${label}</small></span>`).join('')+
 '<p id="backMsg" style="font-size:14.5px;opacity:.92"></p>';
 const mf=M.querySelector('.manifestBtn');if(mf)mf.after(wrap);else{const m=M.querySelector('.menu');if(m)m.prepend(wrap)}}};
+if(!new URLSearchParams(location.search).get('r'))home();
+</script>
+<script>
+/* Ambience Scenes */
+document.head.insertAdjacentHTML('beforeend',`<style>
+body[data-scene="candle"]{background:radial-gradient(circle at 50% 34%,#6b3410,#2a1206 52%,#0a0402)}
+body[data-scene="garden"]{background:radial-gradient(circle at 50% 26%,#1d4a3a,#0c2a33 52%,#020a0c)}
+body[data-scene="rain"]{background:radial-gradient(circle at 50% 30%,#33415e,#141c30 55%,#04060e)}
+</style>`);
+const SCENES=[['candle','🕯 Candle Room'],['garden','🌙 Moonlit Garden'],['rain','🌧 Rain Window']];
+let sceneTimer=null;
+function applyScene(){document.body.dataset.scene=get('mmfy_scene','candle')}
+function setScene(name){put('mmfy_scene',name);applyScene();
+document.querySelectorAll('.sceneBtn').forEach(x=>x.style.boxShadow=x.dataset.scene==name?'0 0 20px #b9b0ff, inset 0 1px 0 #ffffff88':'');
+opt.amb=true;document.querySelectorAll('input[type=checkbox]').forEach(c=>{if(c.parentElement.textContent.includes('Ambient'))c.checked=true});
+setAmb();
+const m=document.getElementById('sceneMsg');if(m)m.textContent=SCENES.find(s=>s[0]==name)[1]+' — sound on. Toggle Ambient pad off anytime.'}
+const setAmbScene=setAmb;
+setAmb=function(){if(sceneTimer){clearInterval(sceneTimer);sceneTimer=null}
+if(amb){amb.forEach(o=>{try{o.stop()}catch(e){}});amb=null}
+if(!opt.amb)return;const a=audio(),scene=get('mmfy_scene','candle');
+const master=a.createGain();master.gain.value=1;master.connect(a.destination);amb=[];
+const pad=(freqs,vol)=>{const g=a.createGain();g.gain.value=vol;g.connect(master);
+freqs.forEach(f=>{const o=a.createOscillator();o.frequency.value=f;o.connect(g);o.start();amb.push(o)})};
+const noise=(vol,freq,type)=>{const len=a.sampleRate*2,buf=a.createBuffer(1,len,a.sampleRate),d=buf.getChannelData(0);
+for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
+const src=a.createBufferSource();src.buffer=buf;src.loop=true;
+const f=a.createBiquadFilter();f.type=type;f.frequency.value=freq;
+const g=a.createGain();g.gain.value=vol;src.connect(f).connect(g).connect(master);src.start();amb.push(src)};
+if(scene=='rain'){noise(.05,900,'lowpass');pad([98,146.8],.008)}
+else if(scene=='garden'){pad([130.8,196,261.6],.012);
+sceneTimer=setInterval(()=>{if(!opt.amb)return;const t=a.currentTime;
+[4200,4600].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;
+g.gain.setValueAtTime(.0001,t+i*.09);g.gain.exponentialRampToValueAtTime(.012,t+i*.09+.02);
+g.gain.exponentialRampToValueAtTime(.0001,t+i*.09+.07);o.connect(g).connect(master);o.start(t+i*.09);o.stop(t+i*.09+.09)})},1400)}
+else{pad([110,164.8,220.5],.015);
+sceneTimer=setInterval(()=>{if(!opt.amb||Math.random()<.35)return;const t=a.currentTime;
+const len=a.sampleRate*.03,buf=a.createBuffer(1,len,a.sampleRate),d=buf.getChannelData(0);
+for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+const src=a.createBufferSource();src.buffer=buf;const f=a.createBiquadFilter();f.type='highpass';f.frequency.value=1800;
+const g=a.createGain();g.gain.value=.05+Math.random()*.05;
+src.connect(f).connect(g).connect(master);src.start(t)},420)}};
+applyScene();
+const homeScene=home;
+home=()=>{homeScene();applyScene();if(!M.querySelector('.sceneBtn')){const wrap=document.createElement('div');
+const cur=get('mmfy_scene','candle');
+wrap.innerHTML='<p style="margin:12px 0 2px">Ambience scene:</p>'+SCENES.map(([n,label])=>
+`<button class="sceneBtn" data-scene="${n}" onclick="setScene('${n}')" style="${cur==n?'box-shadow:0 0 20px #b9b0ff, inset 0 1px 0 #ffffff88':''}">${label}</button>`).join('')+
+'<p id="sceneMsg" style="font-size:14.5px;opacity:.92"></p>';
+const bp=M.querySelector('.backPick');if(bp)bp.parentElement.after(wrap);
+else{const m=M.querySelector('.menu');if(m)m.prepend(wrap)}}};
 if(!new URLSearchParams(location.search).get('r'))home();
 </script></body></html>
 
