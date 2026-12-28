@@ -33,7 +33,7 @@ label{margin:0 9px;white-space:nowrap}footer{font-size:16px;color:#bfc1d3;margin
 <p><b>Can I ask my own question?</b> Yes. Type it in the box and the spread is chosen for your question, or pick a topic yourself.</p>
 <p><b>Do reversed cards appear?</b> Yes, if you leave reversed cards switched on.</p>
 <p><i>For entertainment and reflection. Take what resonates, leave the rest.</i></p>
-</section><script>/*loadFailsafe*/setTimeout(()=>{const l=document.getElementById("load");if(l)l.remove();document.getElementById("m").style.visibility="visible"},900)</script><script src="data.js?v=20"></script><script src="game.js?v=20"></script><script src="astronomy.browser.min.js"></script><script src="astro.js?v=20"></script><script src="stage1.js?v=20"></script><script async src="babylon.js"></script><script async src="gsap.min.js"></script><script>
+</section><script>/*loadFailsafe*/setTimeout(()=>{const l=document.getElementById("load");if(l)l.remove();document.getElementById("m").style.visibility="visible"},900)</script><script src="data.js?v=21"></script><script src="game.js?v=21"></script><script src="astronomy.browser.min.js"></script><script src="astro.js?v=21"></script><script src="stage1.js?v=21"></script><script async src="babylon.js"></script><script async src="gsap.min.js"></script><script>
 /* Stage 3: Crystal Ball, Angel Number, Angel Card, credits popup, hero card, loading fade */
 document.head.insertAdjacentHTML('beforeend',`<style>
 .hero{width:118px;margin:6px auto 0;filter:drop-shadow(0 10px 18px #000c);animation:floaty 4s ease-in-out infinite;cursor:pointer}
@@ -617,5 +617,32 @@ document.getElementById('sharemsg').textContent='Link copied: lovehartdesign.com
 catch(e){document.getElementById('sharemsg').textContent='Copy this link: lovehartdesign.com/tarot'}}
 async function copySite(b){try{await navigator.clipboard.writeText('https://lovehartdesign.com/tarot/');
 b.textContent='Copied!'}catch(e){b.textContent='lovehartdesign.com/tarot'}}
+</script>
+<script>
+/* Shareable Reading Link */
+function readingLink(){const data={t:R.title,c:R.cards.map(x=>[CARDS.indexOf(x.c),x.r?1:0,x.q])};
+const enc=btoa(unescape(encodeURIComponent(JSON.stringify(data)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+return 'https://lovehartdesign.com/tarot/?r='+enc}
+async function shareReadingLink(b){const url=readingLink();
+try{if(navigator.share){await navigator.share({title:'My Hart of the Stars Reading',text:'This message was meant to find you. Open my reading:',url});return}}catch(e){}
+try{await navigator.clipboard.writeText(url);b.textContent='Reading Link Copied!'}
+catch(e){prompt('Copy your reading link:',url)}}
+function openSharedReading(){const enc=new URLSearchParams(location.search).get('r');if(!enc)return false;
+try{const data=JSON.parse(decodeURIComponent(escape(atob(enc.replace(/-/g,'+').replace(/_/g,'/')))));
+R={mode:'shared',open:data.c.length,title:data.t||'Shared Reading',
+cards:data.c.map(([i,r,q])=>({q:q||'Card',r:!!r,on:true,c:CARDS[i]}))};
+if(R.cards.some(x=>!x.c))return false;
+show(`<h2>✦ A Reading Shared With You</h2><p>${R.title}</p><p><i>This message was meant to find you</i></p>
+<div class="row">${R.cards.map(x=>`<div class="slot" style="width:150px"><div class="card on"><div class="in"><div class="f ${x.r?'rev':''}"><img src="${x.c.img}" alt="${x.c.name}"></div></div></div><small>${x.q}</small></div>`).join('')}</div>
+<div class="box adv"><h3>✦ Your Reading Together</h3><p>${summaryText()}</p></div>
+${R.cards.map(panel).join('')}
+${btn('✦ Draw Your Own Reading',"history.replaceState(null,'',location.pathname);home()")}
+${btn('Share Reading Poster','sharePoster()')}${btn('Read aloud','speak(words())')}${btn('Stop voice','stop()')}`);
+return true}catch(e){return false}}
+const finalLink=final;
+final=function(){finalLink();M.insertAdjacentHTML('beforeend',btn('🔗 Share Reading Link','shareReadingLink(this)'))};
+const resumeLink=resumeReading;
+resumeReading=function(){resumeLink();M.insertAdjacentHTML('beforeend',btn('🔗 Share Reading Link','shareReadingLink(this)'))};
+openSharedReading();
 </script></body></html>
 
