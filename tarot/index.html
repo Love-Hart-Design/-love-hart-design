@@ -33,7 +33,7 @@ label{margin:0 9px;white-space:nowrap}footer{font-size:16px;color:#bfc1d3;margin
 <p><b>Can I ask my own question?</b> Yes. Type it in the box and the spread is chosen for your question, or pick a topic yourself.</p>
 <p><b>Do reversed cards appear?</b> Yes, if you leave reversed cards switched on.</p>
 <p><i>For entertainment and reflection. Take what resonates, leave the rest.</i></p>
-</section><script>/*loadFailsafe*/setTimeout(()=>{const l=document.getElementById("load");if(l)l.remove();document.getElementById("m").style.visibility="visible"},900)</script><script src="data.js?v=52"></script><script src="game.js?v=52"></script><script src="astronomy.browser.min.js"></script><script src="astro.js?v=52"></script><script src="stage1.js?v=52"></script><script async src="babylon.js"></script><script async src="gsap.min.js"></script><script>
+</section><script>/*loadFailsafe*/setTimeout(()=>{const l=document.getElementById("load");if(l)l.remove();document.getElementById("m").style.visibility="visible"},900)</script><script src="data.js?v=53"></script><script src="game.js?v=53"></script><script src="astronomy.browser.min.js"></script><script src="astro.js?v=53"></script><script src="stage1.js?v=53"></script><script async src="babylon.js"></script><script async src="gsap.min.js"></script><script>
 /* Stage 3: Crystal Ball, Angel Number, Angel Card, credits popup, hero card, loading fade */
 document.head.insertAdjacentHTML('beforeend',`<style>
 .hero{width:118px;margin:6px auto 0;filter:drop-shadow(0 10px 18px #000c);animation:floaty 4s ease-in-out infinite;cursor:pointer}
@@ -1182,6 +1182,32 @@ else if(slots.length===7&&/Week/.test(title))set('layout-week');
 else if(slots.length===5&&/Love/.test(title))set('layout-heart',['1/2','1/4','2/3','2/1','3/3']);
 else if(slots.length===5)set('layout-five',['1/1','1/3','2/2','3/1','3/3'])}
 new MutationObserver(applyLayout).observe(M,{childList:true});
+</script>
+
+<script>
+/* Reveal glow + particles */
+document.head.insertAdjacentHTML('beforeend',`<style>
+.card{position:relative}
+.card.revealGlow{animation:revealGlow 1.1s ease-out}
+@keyframes revealGlow{0%{filter:brightness(1)}35%{filter:brightness(1.55) drop-shadow(0 0 26px #e9edf7)}100%{filter:brightness(1) drop-shadow(0 0 0 transparent)}}
+.spark{position:absolute;left:50%;top:50%;color:#e9edf7;pointer-events:none;z-index:5;
+text-shadow:0 0 10px #cfd6ea;animation:sparkFly .95s ease-out forwards}
+@keyframes sparkFly{0%{transform:translate(-50%,-50%) scale(.6);opacity:1}
+100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.25) rotate(120deg);opacity:0}}
+</style>`);
+const flipGlow=flip;
+flip=function(i){const was=R&&R.cards[i]&&R.cards[i].on;
+flipGlow(i);if(was)return;
+const card=document.getElementById('c'+i);if(!card)return;
+card.classList.remove('revealGlow');void card.offsetWidth;
+card.classList.add('revealGlow');
+for(let k=0;k<14;k++){const s=document.createElement('span');
+s.className='spark';s.textContent=k%3?'✦':'✧';
+s.style.fontSize=(11+Math.random()*13)+'px';
+const a=Math.random()*Math.PI*2,dist=55+Math.random()*85;
+s.style.setProperty('--dx',Math.cos(a)*dist+'px');
+s.style.setProperty('--dy',Math.sin(a)*dist-24+'px');
+card.append(s);setTimeout(()=>s.remove(),1000)}};
 </script>
 </body></html>
 
