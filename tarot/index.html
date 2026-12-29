@@ -1111,20 +1111,12 @@ if(!new URLSearchParams(location.search).get('r'))home();
 
 <script>
 /* Shop pill + panel */
-const SHOP_LINKS={'👕 T-Shirts & Sweatshirts':'','☕ Cups':'','🖼 Posters':''};
-function toggleShop(){const p=document.getElementById('shopPanel');
-if(p)p.style.display=p.style.display==='none'?'block':'none'}
 const homeShop=home;
 home=()=>{homeShop();
 if(M.querySelector('#shopPill'))return;
 const wrap=document.createElement('div');
 wrap.style.cssText='text-align:center;margin:2px 0 6px';
-wrap.innerHTML=`<button id="shopPill" onclick="toggleShop()" style="padding:7px 18px;font-size:15px;border-radius:999px;letter-spacing:.12em">✦ Shop ✦</button>
-<div id="shopPanel" style="display:none;max-width:420px;margin:8px auto;padding:12px;border:1px solid #cfd6ea55;border-radius:18px;background:#120826cc;box-shadow:0 0 26px #7d6fd355">
-${Object.entries(SHOP_LINKS).map(([label,url])=>url?
-`<p style="margin:8px 0"><a href="${url}" style="color:#e9edf7;font-size:17px">${label}</a></p>`:
-`<p style="margin:8px 0;opacity:.75;font-size:17px">${label} <small>· coming soon</small></p>`).join('')}
-</div>`;
+wrap.innerHTML=`<button id="shopPill" onclick="location.href='../hart-of-the-stars.html'" style="padding:7px 18px;font-size:15px;border-radius:999px;letter-spacing:.12em">✦ Shop ✦</button>`;
 const h1=M.querySelector('h1');
 if(h1)h1.after(wrap);else M.prepend(wrap)};
 if(!new URLSearchParams(location.search).get('r'))home();
