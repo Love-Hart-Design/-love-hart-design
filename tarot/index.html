@@ -45,5 +45,45 @@ setTone=function(t,b){track('reader_tone',{tone:t});return setToneTrack(t,b)};
 const setBackTrack=setBack;
 setBack=function(n,el){track('card_back',{back:n});return setBackTrack(n,el)};
 if(new URLSearchParams(location.search).get('r'))track('shared_reading_opened');
+</script>
+<script>
+/* Better voice */
+function voiceScore(v){let s=0;const n=v.name.toLowerCase();
+if(/natural|neural|premium|enhanced/.test(n))s+=50;
+if(/aria|jenny|sonia|libby|emma|ava|allison|samantha|zira|google us english|microsoft.*online/.test(n))s+=30;
+if(/^en[-_]US/i.test(v.lang))s+=10;else if(/^en/i.test(v.lang))s+=5;
+if(/david|mark|george|male|robot|espeak|festival/.test(n))s-=40;
+if(v.localService===false)s+=8;
+return s}
+function bestVoice(){const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+const saved=get('mmfy_voice','');
+return vs.find(v=>v.name===saved)||vs.sort((a,b)=>voiceScore(b)-voiceScore(a))[0]}
+speak=function(t){if(!window.speechSynthesis)return;speechSynthesis.cancel();
+const clean=String(t).replace(/[✦☾☀🔮💞🌱🌸🌿🌰💧📲🔗🕯🌙🌧]/g,'')
+.replace(/\s+/g,' ').replace(/—/g,', ').trim();
+const v=bestVoice();
+clean.match(/[^.!?]+[.!?]?/g).filter(x=>x.trim().length>1).forEach(part=>{
+const u=new SpeechSynthesisUtterance(part.trim());
+u.rate=.92;u.pitch=1;u.volume=1;if(v){u.voice=v;u.lang=v.lang}
+speechSynthesis.speak(u)})};
+function fillVoices(){const sel=document.getElementById('voicePick');if(!sel)return;
+const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang))
+.sort((a,b)=>voiceScore(b)-voiceScore(a));
+const cur=bestVoice();
+sel.innerHTML=vs.map(v=>`<option ${cur&&v.name===cur.name?'selected':''}>${v.name}</option>`).join('')||'<option>No English voices found</option>'}
+if(window.speechSynthesis)speechSynthesis.onvoiceschanged=fillVoices;
+function testVoice(){const sel=document.getElementById('voicePick');
+if(sel)put('mmfy_voice',sel.value);
+speak('This message was meant to find you. The Star brings hope, healing, and a quiet light after a hard season.')}
+const homeVoice=home;
+home=()=>{homeVoice();if(!M.querySelector('#voicePick')){const wrap=document.createElement('div');
+wrap.innerHTML=`<p style="margin:12px 0 2px">Reading voice:</p>
+<select id="voicePick" class="compatIn" onchange="put('mmfy_voice',this.value)"></select>
+<button onclick="testVoice()">▶ Test Voice</button>
+<p style="font-size:14px;opacity:.9">Best voices are marked Natural. Turn on Spoken voice above to hear readings.</p>`;
+const bp=M.querySelector('.backPick');if(bp)bp.parentElement.after(wrap);
+else{const m=M.querySelector('.menu');if(m)m.append(wrap)}
+fillVoices();setTimeout(fillVoices,600)}};
+if(!new URLSearchParams(location.search).get('r'))home();
 </script></body></html>
 
