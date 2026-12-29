@@ -33,7 +33,7 @@ label{margin:0 9px;white-space:nowrap}footer{font-size:16px;color:#bfc1d3;margin
 <p><b>Can I ask my own question?</b> Yes. Type it in the box and the spread is chosen for your question, or pick a topic yourself.</p>
 <p><b>Do reversed cards appear?</b> Yes, if you leave reversed cards switched on.</p>
 <p><i>For entertainment and reflection. Take what resonates, leave the rest.</i></p>
-</section><script>/*loadFailsafe*/setTimeout(()=>{const l=document.getElementById("load");if(l)l.remove();document.getElementById("m").style.visibility="visible"},900)</script><script src="data.js?v=50"></script><script src="game.js?v=50"></script><script src="astronomy.browser.min.js"></script><script src="astro.js?v=50"></script><script src="stage1.js?v=50"></script><script async src="babylon.js"></script><script async src="gsap.min.js"></script><script>
+</section><script>/*loadFailsafe*/setTimeout(()=>{const l=document.getElementById("load");if(l)l.remove();document.getElementById("m").style.visibility="visible"},900)</script><script src="data.js?v=51"></script><script src="game.js?v=51"></script><script src="astronomy.browser.min.js"></script><script src="astro.js?v=51"></script><script src="stage1.js?v=51"></script><script async src="babylon.js"></script><script async src="gsap.min.js"></script><script>
 /* Stage 3: Crystal Ball, Angel Number, Angel Card, credits popup, hero card, loading fade */
 document.head.insertAdjacentHTML('beforeend',`<style>
 .hero{width:118px;margin:6px auto 0;filter:drop-shadow(0 10px 18px #000c);animation:floaty 4s ease-in-out infinite;cursor:pointer}
@@ -1090,17 +1090,22 @@ const homeDeclutter=home;
 home=()=>{homeDeclutter();
 if(M.querySelector('#settingsPanel'))return;
 const panel=document.createElement('div');panel.id='settingsPanel';
-panel.style.cssText='display:none;max-width:680px;margin:10px auto;padding:14px;border:1px solid #cfd6ea55;border-radius:18px;background:#120826cc;box-shadow:0 0 26px #7d6fd355';
+panel.style.cssText='display:block;max-width:680px;margin:10px auto;padding:14px;border:1px solid #cfd6ea55;border-radius:18px;background:#120826cc;box-shadow:0 0 26px #7d6fd355';
 panel.innerHTML='<h2 style="margin:4px 0">⚙ Settings</h2>';
 const move=el=>{if(el)panel.append(el)};
 const tone=M.querySelector('.toneBtn');move(tone&&tone.parentElement);
 const back=M.querySelector('.backPick');move(back&&back.parentElement);
-[...M.querySelectorAll('label')].forEach(l=>{if(/Spoken voice|Ambient pad/.test(l.textContent))move(l)});
-const voice=document.getElementById('voicePick');move(voice&&voice.parentElement);
+[...M.querySelectorAll('label')].forEach(l=>{if(/Ambient pad/.test(l.textContent))move(l)});
 move(M.querySelector('.installBtn'));
 const btn=document.createElement('button');btn.textContent='⚙ Settings';btn.onclick=toggleSettings;
 const footer=M.querySelector('footer');
-if(footer){footer.before(btn);btn.after(panel)}else{M.append(btn);M.append(panel)}};
+if(footer){footer.before(btn);btn.after(panel)}else{M.append(btn);M.append(panel)}
+const voice=document.getElementById('voicePick');
+if(voice&&voice.parentElement)btn.before(voice.parentElement);
+const labels=[...M.querySelectorAll('label')];
+const sounds=labels.find(l=>l.textContent.trim()==='Sounds');
+const spoken=labels.find(l=>l.textContent.includes('Spoken voice'));
+if(sounds&&spoken)sounds.after(spoken)};
 if(!new URLSearchParams(location.search).get('r'))home();
 </script>
 
@@ -1133,18 +1138,69 @@ const m=document.getElementById('m');if(m)m.style.visibility='visible'},3500);
 </script>
 
 <script>
-/* Layout alignment fix */
+/* Fan draw + layouts v51 */
 document.head.insertAdjacentHTML('beforeend',`<style>
-.row.layout-celtic{grid-template-columns:repeat(4,minmax(0,118px));gap:8px}
-.row.layout-five{grid-template-columns:repeat(3,minmax(0,158px));gap:10px}
-.row.layout-horseshoe{grid-template-columns:repeat(7,minmax(0,124px))}
-.row.layout-week{grid-template-columns:repeat(7,minmax(0,124px))}
+.fan{position:relative;height:380px;max-width:680px;margin:10px auto;cursor:pointer}
+.fanCard{position:absolute;left:50%;bottom:10px;width:112px;height:188px;margin-left:-56px;
+border-radius:10px;border:1px solid #cfd6ea;background:linear-gradient(160deg,#2a1450,#120826 60%,#1d0f3d);
+box-shadow:0 6px 18px #000a, inset 0 0 0 4px #120826, inset 0 0 0 5px #cfd6ea66;
+display:grid;place-items:center;color:#e9edf7;font-size:26px;transform-origin:50% 135%;
+transition:transform .7s cubic-bezier(.2,.8,.25,1)}
+.fanCard:hover{filter:brightness(1.35)}
+.fan + button{margin-top:26px}
+@media(max-width:640px){.fan{height:300px}.fanCard{width:80px;height:134px;margin-left:-40px}}
+.row:has(> .slot:nth-child(7)) .slot{width:min(158px,29vw)}
+.row.layout-celtic{display:grid;grid-template-columns:repeat(4,minmax(0,118px));justify-content:center;gap:8px}
+.row.layout-celtic .slot{width:100%}
+.row.layout-horseshoe{display:grid;grid-template-columns:repeat(7,minmax(0,124px));justify-content:center;gap:8px;padding:64px 0}
+.row.layout-horseshoe .slot{width:100%}
+.row.layout-horseshoe .slot:nth-child(1),.row.layout-horseshoe .slot:nth-child(7){transform:translateY(52px)}
+.row.layout-horseshoe .slot:nth-child(2),.row.layout-horseshoe .slot:nth-child(6){transform:translateY(24px)}
+.row.layout-horseshoe .slot:nth-child(3),.row.layout-horseshoe .slot:nth-child(5){transform:translateY(6px)}
+.row.layout-week{display:grid;grid-template-columns:repeat(7,minmax(0,124px));justify-content:center;gap:8px}
+.row.layout-week .slot{width:100%}
+.row.layout-five{display:grid;grid-template-columns:repeat(3,minmax(0,158px));justify-content:center;gap:10px}
+.row.layout-five .slot{width:100%}
 .row[class*="layout-"] h3{min-height:2.5em;display:flex;align-items:flex-end;justify-content:center;margin:4px 0 6px;line-height:1.15}
-.row.layout-horseshoe{padding-top:64px;padding-bottom:64px}
 @media(max-width:640px){
-.row.layout-celtic{grid-template-columns:repeat(4,minmax(0,1fr))}
-.row.layout-five{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.row.layout-celtic{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.row.layout-celtic h3{font-size:12px}
+.row.layout-horseshoe,.row.layout-week{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.row.layout-horseshoe h3,.row.layout-week h3{font-size:11px}
+.row.layout-five{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.row.layout-five h3{font-size:13px}}
 </style>`);
+let fanNext=null;
+function fanDraw(next){fanNext=next;const n=15;
+show(`<h2>Shuffling your deck…</h2>
+<p id="fanMsg">Breathe, and hold your question in mind.</p>
+<div class="fan" onclick="fanPick()">${Array.from({length:n},()=>
+`<div class="fanCard">✦</div>`).join('')}</div>
+${btn('Home','home()')}`);
+const cards=[...M.querySelectorAll('.fanCard')];
+requestAnimationFrame(()=>cards.forEach((c,i)=>{
+c.style.transform=`rotate(${(i-(n-1)/2)*10}deg)`}));
+setTimeout(()=>{const m=document.getElementById('fanMsg');
+if(m)m.textContent='When you are ready, tap the fan to draw your cards.'},800)}
+function fanPick(){[...M.querySelectorAll('.fanCard')].forEach((c,i)=>{
+c.style.transform=`rotate(${(i-7)*2}deg) translateY(-26px) scale(1.06)`;
+c.style.boxShadow='0 0 26px #cfd6ea, 0 6px 18px #000a'});
+setTimeout(()=>{if(fanNext){const f=fanNext;fanNext=null;f()}},450)}
+const dealFan=deal;
+deal=function(mode,p){fanDraw(()=>dealFan(mode,p))};
+if(typeof spread=='function'){const spreadFan=spread;
+spread=function(name){fanDraw(()=>spreadFan(name))}}
+function applyLayout(){const row=M.querySelector('.row');if(!row||row.dataset.layout)return;
+const slots=[...row.querySelectorAll('.slot')];const title=(M.querySelector('h2')||{}).textContent||'';
+if(slots.length===10&&/Celtic/.test(title)){row.classList.add('layout-celtic');
+['2/2','3/2','2/1','2/3','1/2','4/2','4/4','3/4','2/4','1/4']
+.forEach((a,i)=>slots[i].style.gridArea=a);row.dataset.layout='celtic'}
+else if(slots.length===7&&/Horseshoe|Decision/.test(title)){row.classList.add('layout-horseshoe');row.dataset.layout='horseshoe'}
+else if(slots.length===7&&/Week/.test(title)){row.classList.add('layout-week');row.dataset.layout='week'}
+else if(slots.length===5){row.classList.add('layout-five');
+['1/1','1/3','2/2','3/1','3/3'].forEach((a,i)=>slots[i].style.gridArea=a);
+row.dataset.layout='five'}}
+new MutationObserver(applyLayout).observe(M,{childList:true});
 </script>
 </body></html>
 
