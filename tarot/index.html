@@ -33,7 +33,7 @@ label{margin:0 9px;white-space:nowrap}footer{font-size:16px;color:#bfc1d3;margin
 <p><b>Can I ask my own question?</b> Yes. Type it in the box and the spread is chosen for your question, or pick a topic yourself.</p>
 <p><b>Do reversed cards appear?</b> Yes, if you leave reversed cards switched on.</p>
 <p><i>For entertainment and reflection. Take what resonates, leave the rest.</i></p>
-</section><script>/*loadFailsafe*/setTimeout(()=>{const l=document.getElementById("load");if(l)l.remove();document.getElementById("m").style.visibility="visible"},900)</script><script src="data.js?v=48"></script><script src="game.js?v=48"></script><script src="astronomy.browser.min.js"></script><script src="astro.js?v=48"></script><script src="stage1.js?v=48"></script><script async src="babylon.js"></script><script async src="gsap.min.js"></script><script>
+</section><script>/*loadFailsafe*/setTimeout(()=>{const l=document.getElementById("load");if(l)l.remove();document.getElementById("m").style.visibility="visible"},900)</script><script src="data.js?v=49"></script><script src="game.js?v=49"></script><script src="astronomy.browser.min.js"></script><script src="astro.js?v=49"></script><script src="stage1.js?v=49"></script><script async src="babylon.js"></script><script async src="gsap.min.js"></script><script>
 /* Stage 3: Crystal Ball, Angel Number, Angel Card, credits popup, hero card, loading fade */
 document.head.insertAdjacentHTML('beforeend',`<style>
 .hero{width:118px;margin:6px auto 0;filter:drop-shadow(0 10px 18px #000c);animation:floaty 4s ease-in-out infinite;cursor:pointer}
@@ -1133,12 +1133,38 @@ const m=document.getElementById('m');if(m)m.style.visibility='visible'},3500);
 </script>
 
 <script>
-/* Spread sizing: big spreads get smaller cards */
+/* Real spread layouts */
 document.head.insertAdjacentHTML('beforeend',`<style>
-.row:has(> .slot:nth-child(7)) .slot{width:min(158px,29vw)}
-.row:has(> .slot:nth-child(7)) h3{font-size:16px;margin:6px 0}
-.fan + button{margin-top:26px}
+.row.layout-celtic{display:grid;grid-template-columns:repeat(4,minmax(0,150px));justify-content:center;gap:12px}
+.row.layout-celtic .slot{width:100%}
+.row.layout-horseshoe{display:grid;grid-template-columns:repeat(7,minmax(0,132px));justify-content:center;gap:8px;padding-top:56px}
+.row.layout-horseshoe .slot{width:100%}
+.row.layout-horseshoe .slot:nth-child(1),.row.layout-horseshoe .slot:nth-child(7){transform:translateY(52px)}
+.row.layout-horseshoe .slot:nth-child(2),.row.layout-horseshoe .slot:nth-child(6){transform:translateY(24px)}
+.row.layout-horseshoe .slot:nth-child(3),.row.layout-horseshoe .slot:nth-child(5){transform:translateY(6px)}
+.row.layout-week{display:grid;grid-template-columns:repeat(7,minmax(0,132px));justify-content:center;gap:8px}
+.row.layout-week .slot{width:100%}
+.row.layout-five{display:grid;grid-template-columns:repeat(3,minmax(0,190px));justify-content:center;gap:14px}
+.row.layout-five .slot{width:100%}
+@media(max-width:640px){
+.row.layout-celtic{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.row.layout-celtic h3{font-size:12px}
+.row.layout-horseshoe,.row.layout-week{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.row.layout-horseshoe h3,.row.layout-week h3{font-size:11px}
+.row.layout-five{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.row.layout-five h3{font-size:13px}}
 </style>`);
+function applyLayout(){const row=M.querySelector('.row');if(!row||row.dataset.layout)return;
+const slots=[...row.querySelectorAll('.slot')];const title=(M.querySelector('h2')||{}).textContent||'';
+if(slots.length===10&&/Celtic/.test(title)){row.classList.add('layout-celtic');
+const areas=['2/2','3/2','2/1','2/3','1/2','4/2','4/4','3/4','2/4','1/4'];
+slots.forEach((s,i)=>s.style.gridArea=areas[i]);row.dataset.layout='celtic'}
+else if(slots.length===7&&/Horseshoe|Decision/.test(title)){row.classList.add('layout-horseshoe');row.dataset.layout='horseshoe'}
+else if(slots.length===7&&/Week/.test(title)){row.classList.add('layout-week');row.dataset.layout='week'}
+else if(slots.length===5){row.classList.add('layout-five');
+const areas=['1/1','1/3','2/2','3/1','3/3'];
+slots.forEach((s,i)=>s.style.gridArea=areas[i]);row.dataset.layout='five'}}
+new MutationObserver(applyLayout).observe(M,{childList:true});
 </script>
 </body></html>
 
