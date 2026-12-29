@@ -33,7 +33,7 @@ label{margin:0 9px;white-space:nowrap}footer{font-size:16px;color:#bfc1d3;margin
 <p><b>Can I ask my own question?</b> Yes. Type it in the box and the spread is chosen for your question, or pick a topic yourself.</p>
 <p><b>Do reversed cards appear?</b> Yes, if you leave reversed cards switched on.</p>
 <p><i>For entertainment and reflection. Take what resonates, leave the rest.</i></p>
-</section><script>/*loadFailsafe*/setTimeout(()=>{const l=document.getElementById("load");if(l)l.remove();document.getElementById("m").style.visibility="visible"},900)</script><script src="data.js?v=58"></script><script src="game.js?v=58"></script><script src="astronomy.browser.min.js"></script><script src="astro.js?v=58"></script><script src="stage1.js?v=58"></script><script async src="babylon.js"></script><script async src="gsap.min.js"></script><script>
+</section><script>/*loadFailsafe*/setTimeout(()=>{const l=document.getElementById("load");if(l)l.remove();document.getElementById("m").style.visibility="visible"},900)</script><script src="data.js?v=59"></script><script src="game.js?v=59"></script><script src="astronomy.browser.min.js"></script><script src="astro.js?v=59"></script><script src="stage1.js?v=59"></script><script async src="babylon.js"></script><script async src="gsap.min.js"></script><script>
 /* Stage 3: Crystal Ball, Angel Number, Angel Card, credits popup, hero card, loading fade */
 document.head.insertAdjacentHTML('beforeend',`<style>
 .hero{width:118px;margin:6px auto 0;filter:drop-shadow(0 10px 18px #000c);animation:floaty 4s ease-in-out infinite;cursor:pointer}
@@ -1272,6 +1272,20 @@ if(!new URLSearchParams(location.search).get('r'))home();
 <script>
 /* Sticky bar timer */
 setInterval(()=>{try{stickyBar()}catch(e){}},700);
+</script>
+
+<script>
+/* Silver icon set */
+const ICONS={'🔮':'✦','💞':'♡','💕':'♡','❤️':'♡','🌙':'☾','☀️':'☀','🕯️':'✧','🕯':'✧',
+'🔗':'⎘','🖼️':'▣','🖼':'▣','🔊':'♪','📲':'⬇','💻':'⬇','👕':'✦','☕':'✧','🌱':'❧',
+'🌸':'❀','🌿':'❧','🌰':'✦','💧':'◆','🌧️':'☂','🌧':'☂','📖':'✎','📓':'✎','🔢':'✦',
+'🪙':'◎','🎲':'✦','🐾':'✦','🌈':'✧','🧿':'◎','🪬':'✋','⭐':'★','🌟':'★','✨':'✦',
+'🃏':'▣','🎴':'▣','♾️':'∞','🕊️':'✧','🦋':'❀','🔥':'♨','💎':'◆','👼':'✧','🪽':'✧'};
+function silverIcons(){M.querySelectorAll('button,h2,h3').forEach(el=>{
+[...el.childNodes].forEach(n=>{if(n.nodeType!==3)return;
+let t=n.textContent;for(const[e,s]of Object.entries(ICONS))t=t.split(e).join(s);
+if(t!==n.textContent)n.textContent=t})})}
+setInterval(()=>{try{silverIcons()}catch(e){}},900);
 </script>
 </body></html>
 
