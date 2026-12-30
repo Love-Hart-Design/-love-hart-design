@@ -1347,7 +1347,33 @@ transform:translateX(-130%);transition:transform .8s ease}
 .slot:hover .f::after{transform:translateX(130%)}
 </style>`);
 </script>
+<!--hs-update-start-->
+<style>#hsShop{position:fixed;top:10px;right:12px;z-index:50;margin:0;padding:6px 16px;font:14px Georgia,serif;letter-spacing:.12em;color:#fff;background:linear-gradient(165deg,#3f2168,#1a0a30);border:1.5px solid #cdd3e6;border-radius:999px;text-decoration:none}#shopPill{display:none!important}</style>
+<script>if(window.top===window&&!document.getElementById('hsShop')){const a=document.createElement('a');a.id='hsShop';a.href='/hart-of-the-stars.html';a.textContent='✦ Shop ✦';document.body.append(a)}</script>
+<style>@media(max-width:700px){.menu .group{cursor:pointer;padding:12px 4px}.menu .group::after{content:' ▸'}.menu .group.open::after{content:' ▾'}.menu .grid:not(.open){display:none!important}}</style>
+<script>(function(){
+const openSet=new Set();
+document.addEventListener('click',e=>{const g=e.target.closest('.menu .group');if(!g)return;const o=!g.classList.contains('open');
+  g.classList.toggle('open',o);g.nextElementSibling.classList.toggle('open',o);g.setAttribute('aria-expanded',o);o?openSet.add(g.firstChild.textContent):openSet.delete(g.firstChild.textContent)});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.menu .group')){e.preventDefault();e.target.click()}});
+const before=home;
+home=()=>{before();
+  const menu=M.querySelector('.menu'),loose=[...M.querySelectorAll('.ritualBtn,.moonBtn,.numBtn,.compatBtn,.manifestBtn')].filter(b=>b.parentElement===M);
+  if(menu&&loose.length&&matchMedia('(max-width:700px)').matches){const g=document.createElement('div');g.className='group';g.textContent='☀ Daily & More';
+    const grid=document.createElement('div');grid.className='grid';loose.forEach(b=>grid.append(b));menu.append(g,grid);}
+  M.querySelectorAll('.menu .group').forEach(g=>{g.tabIndex=0;g.setAttribute('role','button');const o=openSet.has(g.textContent);
+    g.classList.toggle('open',o);g.nextElementSibling.classList.toggle('open',o);g.setAttribute('aria-expanded',o)});
+  const p=M.querySelector('#settingsPanel');if(!p||p.querySelector('.hsRow'))return;
+  const row=document.createElement('div');row.className='hsRow';
+  const add=(text,fn)=>{const b=document.createElement('button');b.textContent=text;b.onclick=()=>fn(b);row.append(b)};
+  add('Share This Site',()=>shareSite());add('Copy Site Link',b=>copySite(b));
+  if(!p.querySelector('.installBtn')&&!matchMedia('(display-mode: standalone)').matches)add('💻📲 Download App (Desktop & Phone)',()=>installApp());
+  p.append(row)};
+if(!new URLSearchParams(location.search).get('r'))home();
+})();</script>
+<!--hs-update-end-->
 </body></html>
+
 
 
 
