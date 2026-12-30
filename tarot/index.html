@@ -1348,8 +1348,14 @@ transform:translateX(-130%);transition:transform .8s ease}
 </style>`);
 </script>
 <!--hs-update-start-->
-<style>#hsShop{position:fixed;top:10px;right:12px;z-index:50;margin:0;padding:6px 16px;font:14px Georgia,serif;letter-spacing:.12em;color:#fff;background:linear-gradient(165deg,#3f2168,#1a0a30);border:1.5px solid #cdd3e6;border-radius:999px;text-decoration:none}#shopPill{display:none!important}</style>
-<script>if(window.top===window&&!document.getElementById('hsShop')){const a=document.createElement('a');a.id='hsShop';a.href='/hart-of-the-stars.html';a.textContent='✦ Shop ✦';document.body.append(a)}</script>
+<script>(function(){
+// Shop sits beside every Home button; the main page keeps its own Shop button
+const addShop=()=>document.querySelectorAll('button').forEach(h=>{
+  if(!/(^|\s)Home$/.test(h.textContent.trim())||(h.nextElementSibling&&h.nextElementSibling.classList.contains('hsShopBtn')))return;
+  const b=document.createElement('button');b.className='hsShopBtn';b.textContent='✦ Shop ✦';
+  b.onclick=()=>{location.href='/hart-of-the-stars.html'};h.after(b)});
+new MutationObserver(addShop).observe(document.body,{childList:true,subtree:true});addShop();
+})();</script>
 <style>@media(max-width:700px){.menu .group{cursor:pointer;padding:12px 4px}.menu .group::after{content:' ▸'}.menu .group.open::after{content:' ▾'}.menu .grid:not(.open){display:none!important}}</style>
 <script>(function(){
 const openSet=new Set();
@@ -1373,6 +1379,7 @@ if(!new URLSearchParams(location.search).get('r'))home();
 })();</script>
 <!--hs-update-end-->
 </body></html>
+
 
 
 
