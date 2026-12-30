@@ -111,11 +111,28 @@ dialog#credits::backdrop{background:transparent}
 @keyframes pmaybe{0%{transform:rotate(10deg)}25%{transform:rotate(0) translateX(14px)}50%{transform:rotate(-10deg)}75%{transform:rotate(0) translateX(-14px)}100%{transform:rotate(10deg)}}
 </style>`);
 const OU=['YES','NO','SOON','WAIT','TRUST','SOONER THAN YOU THINK','NOT YET','ASK AGAIN','IT IS COMING','LET GO','BE PATIENT','THE ANSWER IS YES','GOODBYE FOR NOW','WATCH FOR A SIGN','FOLLOW YOUR HEART'];
-function hartSeer(){stop();show(`<h2>The Hart Seer</h2><p>Hold your question in mind, then insert a coin.</p>${qbox()}
-<iframe title="The Hart Seer" src="HartSeerRig.html?embed=1&voice=${opt.voice?1:0}&sfx=${opt.sfx?1:0}" style="display:block;width:min(760px,100%);height:max(520px,calc(100vh - 300px));margin:8px auto;border:1.5px solid #cdd3e6;border-radius:16px;background:#050508"></iframe>${btn('Home','home()')}`)}
-addEventListener('message',e=>{const f=$('iframe[title="The Hart Seer"]');
-if(!f||e.source!==f.contentWindow||e.origin!==location.origin||!e.data||!e.data.seerFortune)return;
-const q=($('#q')||{}).value||'';store([{d:new Date().toLocaleString(),t:`The Hart Seer${q?` — Question: ${q}`:''}\n${e.data.seerFortune}`},...load()])});
+document.head.insertAdjacentHTML('beforeend',`<style>
+main.seer{max-width:none!important;width:100%;margin:0;padding:8px 8px 0;box-sizing:border-box}
+.seerwrap{display:grid;grid-template-columns:minmax(230px,1fr) minmax(0,760px) minmax(0,1fr);gap:16px;align-items:start}
+.seerside{align-self:center;text-align:center}.seerside input{width:100%!important;box-sizing:border-box}
+.seerwrap iframe{display:block;width:100%;border:1.5px solid #cdd3e6;border-radius:16px;background:#050508;box-sizing:border-box}
+@media(max-width:900px){.seerwrap{display:block}main.seer{padding-top:40px}}
+</style>`);
+const seerFrame=()=>$('iframe[title="The Hart Seer"]');
+let seerExtra=0;
+function seerSize(){const f=seerFrame();if(!f)return;
+const top=innerWidth>900?f.getBoundingClientRect().top+scrollY:8;
+f.style.height=(Math.max(520,innerHeight-top-8)+seerExtra)+'px'}
+function hartSeer(){stop();seerExtra=0;show(`<div class="seerwrap"><div class="seerside"><h2>The Hart Seer</h2><p>Hold your question in mind, then insert a coin.</p>${qbox()}${btn('Home','home()')}</div>
+<iframe title="The Hart Seer" src="HartSeerRig.html?embed=1&voice=${opt.voice?1:0}&sfx=${opt.sfx?1:0}"></iframe></div>`);
+M.className='seer';seerSize()}
+addEventListener('resize',seerSize);
+addEventListener('message',e=>{const f=seerFrame();
+if(!f||e.source!==f.contentWindow||e.origin!==location.origin||!e.data)return;
+if(e.data.seerStart)f.scrollIntoView({behavior:'smooth',block:'nearest'});
+if('seerExtra' in e.data){seerExtra=Math.max(0,Math.min(400,+e.data.seerExtra||0));seerSize();
+f.scrollIntoView({behavior:'smooth',block:seerExtra?'end':'nearest'})}
+if(e.data.seerFortune){const q=($('#q')||{}).value||'';store([{d:new Date().toLocaleString(),t:`The Hart Seer${q?` — Question: ${q}`:''}\n${e.data.seerFortune}`},...load()])}});
 function ouija(){stop();show(`<h2>Ouija Board</h2><p>Ask a question, rest your fingers lightly, and watch the letters.</p>${qbox()}
 <div class="ouija"><div class="yn"><span id="ou-yes">YES</span><span>☾</span><span id="ou-no">NO</span></div>
 <div class="letters">${'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(c=>`<span id="ou-${c}">${c}</span>`).join('')}</div>
