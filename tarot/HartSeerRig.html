@@ -17,11 +17,13 @@ html,body{margin:0;height:100%;background:#050508;overflow:hidden;font-family:'C
 #card h2{font-family:Cinzel,serif;letter-spacing:.3em;font-size:15px;margin:0 0 14px}
 #fortune{font-size:25px;font-style:italic;line-height:1.45}
 #card button{margin:20px 6px 0;font-family:Cinzel,serif;padding:10px 20px;border-radius:999px;border:1px solid #cfcfe0;background:#1c1c2a;color:#fff;cursor:pointer}
+#coin{position:fixed;left:50%;bottom:96px;width:46px;height:46px;margin-left:-23px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#c9c9d8 55%,#77778c);border:2px solid #eee;display:none;align-items:center;justify-content:center;font-family:Cinzel,serif;color:#333;z-index:8;box-shadow:0 0 22px rgba(220,220,255,.8);pointer-events:none}
 #credits{position:fixed;right:8px;bottom:6px;font-size:8px;color:#666;z-index:6}
 </style></head><body>
 <canvas id="renderCanvas"></canvas>
 <div id="voiceBar"><label style="cursor:pointer"><input type="checkbox" id="voiceToggle"> SPOKEN VOICE</label>
 <select id="voicePick"></select><button id="voiceTest">TEST</button></div>
+<div id="coin">✦</div>
 <div id="ui"><button id="coinBtn">INSERT COIN</button></div>
 <div id="card"><h2>✦ YOUR FORTUNE ✦</h2><div id="fortune"></div>
 <button id="againBtn">ANOTHER FORTUNE</button><button id="keepBtn">KEEP</button></div>
@@ -75,11 +77,43 @@ ps.minSize=.03;ps.maxSize=.09;ps.minLifeTime=3;ps.maxLifeTime=7;ps.emitRate=24;
 ps.direction1=new BABYLON.Vector3(-.05,.12,0);ps.direction2=new BABYLON.Vector3(.05,.25,0);
 ps.minEmitPower=.08;ps.maxEmitPower=.2;ps.blendMode=BABYLON.ParticleSystem.BLENDMODE_ADD;ps.start();})();
 
+
+// visible effects: ball glow, candle glow, smoke
+function glowPlaneAt(x,y,z,size,color){
+  const t=new BABYLON.DynamicTexture('g',{width:256,height:256},scene,true);
+  const c=t.getContext();const g=c.createRadialGradient(128,128,4,128,128,126);
+  g.addColorStop(0,color[0]);g.addColorStop(.4,color[1]);g.addColorStop(1,'rgba(0,0,0,0)');
+  c.fillStyle=g;c.fillRect(0,0,256,256);t.update();
+  const pl=BABYLON.MeshBuilder.CreatePlane('glow',{width:size,height:size},scene);
+  pl.position.set(x,y,z);pl.parent=group;
+  const m=new BABYLON.StandardMaterial('gm',scene);
+  m.disableLighting=true;m.diffuseColor=new BABYLON.Color3(0,0,0);
+  m.emissiveTexture=t;m.diffuseTexture=t;m.opacityTexture=t;
+  m.backFaceCulling=false;m.blendMode=BABYLON.Engine.ALPHA_ADD;m.alpha=.8;
+  pl.material=m;pl.alphaIndex=40;return {plane:pl,mat:m};}
+const ballGlowFx=glowPlaneAt(0,-1.2,-0.62,1.5,
+  ['rgba(225,190,255,1)','rgba(160,100,255,.45)']);
+const flameGlowL=glowPlaneAt(-1.35,-0.08,-0.55,.85,
+  ['rgba(255,220,170,1)','rgba(255,160,60,.4)']);
+const flameGlowR=glowPlaneAt(1.32,-0.08,-0.55,.85,
+  ['rgba(255,220,170,1)','rgba(255,160,60,.4)']);
+(function(){const ps=new BABYLON.ParticleSystem('smoke',70,scene);
+const t=new BABYLON.DynamicTexture('sm',{width:128,height:128},scene,true);
+const c=t.getContext();const g=c.createRadialGradient(64,64,2,64,64,62);
+g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(1,'rgba(255,255,255,0)');
+c.fillStyle=g;c.fillRect(0,0,128,128);t.update();ps.particleTexture=t;
+ps.emitter=new BABYLON.Vector3(0,-1.5,-0.7);
+ps.minEmitBox=new BABYLON.Vector3(-1.6,0,0);ps.maxEmitBox=new BABYLON.Vector3(1.6,.3,0);
+ps.color1=new BABYLON.Color4(.8,.78,.95,.13);ps.color2=new BABYLON.Color4(.8,.78,.95,0);
+ps.minSize=.5;ps.maxSize=1.1;ps.minLifeTime=3.5;ps.maxLifeTime=6.5;ps.emitRate=14;
+ps.direction1=new BABYLON.Vector3(-.08,.22,0);ps.direction2=new BABYLON.Vector3(.08,.4,0);
+ps.minEmitPower=.1;ps.maxEmitPower=.25;ps.start();window._smoke=ps;})();
+
 const openers=['The stars lean close and whisper:','Your fortune is written in silver light:','The ball clears, and this is shown to you:','A quiet luck is already moving toward you:','What you have been hoping for in secret','An old door is about to open, and','The moon favors your next brave step:','Someone is thinking of you with kindness, and','Your patience has not gone unseen:','A small sign will find you this week, and','The path bends toward brighter ground:','Your heart already knows the answer:'];
 const endings=['love will meet you halfway.','money follows the work you do with pride.','a friend will bring the news you needed.','say yes, and watch how quickly it grows.','trust the timing, it is better than you fear.','what was lost returns in a better form.','your name is being spoken in a good room.','rest tonight, fortune works while you dream.','the risk you keep circling is the right one.','kindness you gave is coming back with interest.'];
 let last='';function fortune(){let f;do{f=openers[Math.random()*12|0]+' '+endings[Math.random()*10|0];}while(f===last);last=f;return f;}
 const vT=document.getElementById('voiceToggle'),vP=document.getElementById('voicePick');
-vT.checked=localStorage.getItem('seerVoice')==='1';
+vT.checked=localStorage.getItem('seerVoice')!=='0';
 vT.onchange=()=>localStorage.setItem('seerVoice',vT.checked?'1':'0');
 function loadVoices(){const vs=speechSynthesis.getVoices();if(!vs.length)return;
 const saved=localStorage.getItem('seerVoiceName');vP.innerHTML='';
@@ -89,7 +123,7 @@ const best=vs.find(v=>v.name===saved)||vs.find(v=>/female|zira|aria|jenny|samant
 vP.value=best.name;}
 loadVoices();speechSynthesis.onvoiceschanged=loadVoices;
 vP.onchange=()=>localStorage.setItem('seerVoiceName',vP.value);
-function speak(text){if(!vT.checked)return;speechSynthesis.cancel();
+function speak(text){if(!vT.checked)return;speechSynthesis.resume();speechSynthesis.cancel();
 const u=new SpeechSynthesisUtterance(text);u.rate=.92;u.pitch=1.05;
 const v=speechSynthesis.getVoices().find(v=>v.name===vP.value);if(v)u.voice=v;
 speechSynthesis.speak(u);}
@@ -97,6 +131,7 @@ document.getElementById('voiceTest').onclick=()=>{const was=vT.checked;vT.checke
 speak('I am the Hart Seer. Insert a coin, and I will tell your fortune.');vT.checked=was;};
 
 let busy=false,boost=0,cardOut=0;
+L.fortune_card.mat.alpha=0;
 const btn=document.getElementById('coinBtn'),card=document.getElementById('card');
 function clink(){try{const a=new(window.AudioContext||window.webkitAudioContext)();
 [2093,2637].forEach((fr,i)=>{const o=a.createOscillator(),g=a.createGain();
@@ -104,9 +139,17 @@ o.frequency.value=fr;o.connect(g);g.connect(a.destination);
 g.gain.setValueAtTime(.12,a.currentTime+i*.09);
 g.gain.exponentialRampToValueAtTime(.001,a.currentTime+i*.09+.35);
 o.start(a.currentTime+i*.09);o.stop(a.currentTime+i*.09+.4);});}catch(e){}}
+const coinEl=document.getElementById('coin');
 function tell(){if(busy)return;busy=true;btn.disabled=true;card.classList.remove('show');clink();
-boost=1;cardOut=0;
-setTimeout(()=>{cardOut=1;},900);
+cardOut=0;L.fortune_card.mat.alpha=0;
+coinEl.style.display='flex';coinEl.style.transition='none';
+coinEl.style.transform='translate(0,0) rotateY(0deg) scale(1)';coinEl.style.opacity='1';
+requestAnimationFrame(()=>{coinEl.style.transition='transform .85s cubic-bezier(.3,.7,.4,1),opacity .3s .6s';
+coinEl.style.transform='translate(-8.5vw,-19vh) rotateY(900deg) scale(.32)';
+coinEl.style.opacity='0';});
+setTimeout(()=>{coinEl.style.display='none';boost=1;if(window._smoke)_smoke.emitRate=42;
+setTimeout(()=>{if(window._smoke)_smoke.emitRate=14;},1800);},880);
+setTimeout(()=>{cardOut=1;},1500);
 setTimeout(()=>{const f=fortune();document.getElementById('fortune').textContent=f;speak(f);
 card.classList.add('show');busy=false;btn.disabled=false;},2100);}
 btn.onclick=tell;document.getElementById('againBtn').onclick=tell;
@@ -153,7 +196,12 @@ L.ball_glow.mat.alpha=.45+Math.sin(time*2)*.12+boost*.5;
 const gs=1+Math.sin(time*2)*.03+boost*.18;L.ball_glow.pivot.scaling.set(gs,gs,1);
 // fortune card slides out of the slot
 const fc=L.fortune_card;
-fc.pivot.position.y += ((fc.baseY-cardOut*.55)-fc.pivot.position.y)*Math.min(1,dt*3);
+fc.pivot.position.y += ((fc.baseY+(1-cardOut)*.6)-fc.pivot.position.y)*Math.min(1,dt*3);
+fc.mat.alpha += ((cardOut?1:0)-fc.mat.alpha)*Math.min(1,dt*4);
+ballGlowFx.mat.alpha=.65+Math.sin(time*2.2)*.15+boost*.35;
+const bgs=1+Math.sin(time*2.2)*.05+boost*.25;ballGlowFx.plane.scaling.set(bgs,bgs,1);
+flameGlowL.mat.alpha=.55+Math.sin(time*13)*.14+Math.sin(time*29)*.08;
+flameGlowR.mat.alpha=.55+Math.sin(time*13+2)*.14+Math.sin(time*29+2)*.08;
 });
 engine.runRenderLoop(()=>scene.render());
 addEventListener('resize',()=>engine.resize());
