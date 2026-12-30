@@ -12,53 +12,47 @@ html,body{margin:0;height:100%;background:#050508;overflow:hidden;font-family:'C
 #ui{position:fixed;inset:0;pointer-events:none;display:flex;align-items:flex-end;justify-content:center;padding:22px;box-sizing:border-box}
 #coinBtn{pointer-events:auto;font-family:Cinzel,serif;letter-spacing:.22em;font-size:17px;padding:14px 36px;border-radius:999px;border:1px solid #d9d9e6;background:linear-gradient(180deg,#3a3a48,#101018);color:#fff;cursor:pointer;box-shadow:0 0 26px rgba(190,190,255,.35)}
 #coinBtn:disabled{opacity:.5}
-#card{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.92);width:min(420px,88vw);background:linear-gradient(180deg,#171722,#0b0b12);border:1px solid #cfcfe0;border-radius:14px;padding:30px 28px;text-align:center;opacity:0;pointer-events:none;transition:.5s;z-index:5}
-#card.show{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
+#card{position:fixed;left:50%;bottom:92px;transform:translate(-50%,14px) scale(.97);width:min(540px,92vw);background:linear-gradient(180deg,#171722,#0b0b12);border:1px solid #cfcfe0;border-radius:14px;padding:18px 26px;text-align:center;opacity:0;pointer-events:none;transition:.5s;z-index:5}
+#card.show{opacity:1;transform:translate(-50%,0) scale(1);pointer-events:auto}
 #card h2{font-family:Cinzel,serif;letter-spacing:.3em;font-size:15px;margin:0 0 14px}
-#fortune{font-size:25px;font-style:italic;line-height:1.45}
+#fortune{font-size:22px;font-style:italic;line-height:1.45}
 #card button{margin:20px 6px 0;font-family:Cinzel,serif;padding:10px 20px;border-radius:999px;border:1px solid #cfcfe0;background:#1c1c2a;color:#fff;cursor:pointer}
-#coin{position:fixed;left:50%;bottom:96px;width:46px;height:46px;margin-left:-23px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#c9c9d8 55%,#77778c);border:2px solid #eee;display:none;align-items:center;justify-content:center;font-family:Cinzel,serif;color:#333;z-index:8;box-shadow:0 0 22px rgba(220,220,255,.8);pointer-events:none}
 #credits{position:fixed;right:8px;bottom:6px;font-size:8px;color:#666;z-index:6}
 </style></head><body>
 <canvas id="renderCanvas"></canvas>
 <div id="voiceBar"><label style="cursor:pointer"><input type="checkbox" id="voiceToggle"> SPOKEN VOICE</label>
 <select id="voicePick"></select><button id="voiceTest">TEST</button></div>
-<div id="coin">✦</div>
 <div id="ui"><button id="coinBtn">INSERT COIN</button></div>
 <div id="card"><h2>✦ YOUR FORTUNE ✦</h2><div id="fortune"></div>
 <button id="againBtn">ANOTHER FORTUNE</button><button id="keepBtn">KEEP</button></div>
 <div id="credits">Hart Of The Stars</div>
+<div style="position:fixed;left:8px;bottom:6px;font-size:9px;color:#555;z-index:6">v7</div>
 <script>
 // Claude's 27 layers, back to front: name, depth, pivot x, pivot y (1344x1792 canvas)
 const PARTS=[["black_background", 320, 672, 896], ["backdrop", 220, 672, 900], ["veil", 130, 672, 600], ["body", 90, 672, 1180], ["table", 80, 672, 1300], ["hair", 70, 672, 660], ["head", 60, 672, 830], ["eyelids_closed", 59, 655, 730], ["earring_left", 55, 617, 778], ["earring_right", 54, 738, 742], ["flowers_vase", 50, 375, 1190], ["candle_left", 30, 330, 1230], ["candle_right", 29, 1000, 1180], ["flame_left", 28, 336, 866], ["flame_right", 27, 1000, 866], ["crystals", 20, 1005, 1265], ["arm_left", 10, 500, 940], ["arm_right", 9, 845, 940], ["card_deck", -10, 485, 1270], ["cards_spread", -11, 800, 1270], ["ball_stand", -20, 672, 1255], ["ball_glow", -25, 672, 1130], ["crystal_ball", -30, 672, 1195], ["hand_left", -40, 525, 1062], ["hand_right", -41, 825, 1075], ["cabinet", -90, 672, 896], ["fortune_card", -100, 962, 1470]];
 const W=5.4,H=7.2;
 const canvas=document.getElementById('renderCanvas');
-const engine=new BABYLON.Engine(canvas,true,{adaptToDeviceRatio:true});
+const engine=new BABYLON.Engine(canvas,true);
 const scene=new BABYLON.Scene(engine);
 scene.clearColor=new BABYLON.Color4(.02,.02,.035,1);
 const camera=new BABYLON.ArcRotateCamera('cam',-Math.PI/2,1.54,10.8,BABYLON.Vector3.Zero(),scene);
+new BABYLON.GlowLayer('glow',scene).intensity=.35;
 const amb=new BABYLON.HemisphericLight('a',new BABYLON.Vector3(0,1,-1),scene);amb.intensity=1.2;
 const group=new BABYLON.TransformNode('machine',scene);
 const L={};
-PARTS.forEach(([name,depth,px,py],idx)=>{
+PARTS.forEach(([name,depth,px,py])=>{
   const pivot=new BABYLON.TransformNode(name+'Pivot',scene);
   pivot.parent=group;
   pivot.position.set((px/1344-.5)*W,(.5-py/1792)*H,-depth/260);
   const plane=BABYLON.MeshBuilder.CreatePlane(name,{width:W,height:H},scene);
   plane.parent=pivot;
   plane.position.set(-pivot.position.x,-pivot.position.y,0);
-  const tex=new BABYLON.Texture('layers/'+name+'.png',scene,false,true,
-    BABYLON.Texture.TRILINEAR_SAMPLINGMODE);
+  const tex=new BABYLON.Texture('layers/'+name+'.png',scene);
   tex.hasAlpha=true;
   const m=new BABYLON.StandardMaterial(name+'M',scene);
-  m.disableLighting=true;
-  m.diffuseColor=new BABYLON.Color3(0,0,0);
-  m.specularColor=new BABYLON.Color3(0,0,0);
   m.diffuseTexture=tex;m.emissiveTexture=tex;
-  m.emissiveColor=new BABYLON.Color3(1,1,1);
+  m.emissiveColor=new BABYLON.Color3(.9,.9,.95);
   m.backFaceCulling=false;m.useAlphaFromDiffuseTexture=true;
-  m.transparencyMode=BABYLON.Material.MATERIAL_ALPHABLEND;
-  plane.alphaIndex=idx;
   if(name==='ball_glow'){m.blendMode=BABYLON.Engine.ALPHA_ADD;m.alpha=.55;}
   if(name==='eyelids_closed')m.alpha=0;
   plane.material=m;
@@ -77,53 +71,11 @@ ps.minSize=.03;ps.maxSize=.09;ps.minLifeTime=3;ps.maxLifeTime=7;ps.emitRate=24;
 ps.direction1=new BABYLON.Vector3(-.05,.12,0);ps.direction2=new BABYLON.Vector3(.05,.25,0);
 ps.minEmitPower=.08;ps.maxEmitPower=.2;ps.blendMode=BABYLON.ParticleSystem.BLENDMODE_ADD;ps.start();})();
 
-
-
-// cover the fortune card printed into the cabinet artwork
-(function(){const cover=BABYLON.MeshBuilder.CreatePlane('slotCover',{width:.6,height:.76},scene);
-cover.position.set(1.17,-2.4,0.36);cover.parent=group;
-const m=new BABYLON.StandardMaterial('coverM',scene);
-m.disableLighting=true;m.diffuseColor=new BABYLON.Color3(0,0,0);
-m.emissiveColor=new BABYLON.Color3(.15,.07,.22);m.backFaceCulling=false;
-cover.material=m;cover.alphaIndex=26;})();
-
-// visible effects: ball glow, candle glow, smoke
-function glowPlaneAt(x,y,z,size,color){
-  const t=new BABYLON.DynamicTexture('g',{width:256,height:256},scene,true);
-  const c=t.getContext();const g=c.createRadialGradient(128,128,4,128,128,126);
-  g.addColorStop(0,color[0]);g.addColorStop(.4,color[1]);g.addColorStop(1,'rgba(0,0,0,0)');
-  c.fillStyle=g;c.fillRect(0,0,256,256);t.update();
-  const pl=BABYLON.MeshBuilder.CreatePlane('glow',{width:size,height:size},scene);
-  pl.position.set(x,y,z);pl.parent=group;
-  const m=new BABYLON.StandardMaterial('gm',scene);
-  m.disableLighting=true;m.diffuseColor=new BABYLON.Color3(0,0,0);
-  m.emissiveTexture=t;m.diffuseTexture=t;m.opacityTexture=t;
-  m.backFaceCulling=false;m.blendMode=BABYLON.Engine.ALPHA_ADD;m.alpha=.8;
-  pl.material=m;pl.alphaIndex=40;return {plane:pl,mat:m};}
-
-// right back candle flame (its layer flame was not showing)
-const backFlame=glowPlaneAt(1.36,0.12,-0.5,.3,
-  ['rgba(255,230,190,1)','rgba(255,150,50,.55)']);
-backFlame.plane.scaling.set(.45,1.15,1);
-const ballGlowFx=glowPlaneAt(0,-1.2,-0.62,1.5,
-  ['rgba(225,190,255,1)','rgba(160,100,255,.45)']);
-(function(){const ps=new BABYLON.ParticleSystem('smoke',70,scene);
-const t=new BABYLON.DynamicTexture('sm',{width:128,height:128},scene,true);
-const c=t.getContext();const g=c.createRadialGradient(64,64,2,64,64,62);
-g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(1,'rgba(255,255,255,0)');
-c.fillStyle=g;c.fillRect(0,0,128,128);t.update();ps.particleTexture=t;
-ps.emitter=new BABYLON.Vector3(0,-1.5,-0.7);
-ps.minEmitBox=new BABYLON.Vector3(-1.6,0,0);ps.maxEmitBox=new BABYLON.Vector3(1.6,.3,0);
-ps.color1=new BABYLON.Color4(.8,.78,.95,.13);ps.color2=new BABYLON.Color4(.8,.78,.95,0);
-ps.minSize=.5;ps.maxSize=1.1;ps.minLifeTime=3.5;ps.maxLifeTime=6.5;ps.emitRate=14;
-ps.direction1=new BABYLON.Vector3(-.08,.22,0);ps.direction2=new BABYLON.Vector3(.08,.4,0);
-ps.minEmitPower=.1;ps.maxEmitPower=.25;ps.start();window._smoke=ps;})();
-
 const openers=['The stars lean close and whisper:','Your fortune is written in silver light:','The ball clears, and this is shown to you:','A quiet luck is already moving toward you:','What you have been hoping for in secret','An old door is about to open, and','The moon favors your next brave step:','Someone is thinking of you with kindness, and','Your patience has not gone unseen:','A small sign will find you this week, and','The path bends toward brighter ground:','Your heart already knows the answer:'];
 const endings=['love will meet you halfway.','money follows the work you do with pride.','a friend will bring the news you needed.','say yes, and watch how quickly it grows.','trust the timing, it is better than you fear.','what was lost returns in a better form.','your name is being spoken in a good room.','rest tonight, fortune works while you dream.','the risk you keep circling is the right one.','kindness you gave is coming back with interest.'];
 let last='';function fortune(){let f;do{f=openers[Math.random()*12|0]+' '+endings[Math.random()*10|0];}while(f===last);last=f;return f;}
 const vT=document.getElementById('voiceToggle'),vP=document.getElementById('voicePick');
-vT.checked=localStorage.getItem('seerVoice')!=='0';
+vT.checked=localStorage.getItem('seerVoice')==='1';
 vT.onchange=()=>localStorage.setItem('seerVoice',vT.checked?'1':'0');
 function loadVoices(){const vs=speechSynthesis.getVoices();if(!vs.length)return;
 const saved=localStorage.getItem('seerVoiceName');vP.innerHTML='';
@@ -133,15 +85,14 @@ const best=vs.find(v=>v.name===saved)||vs.find(v=>/female|zira|aria|jenny|samant
 vP.value=best.name;}
 loadVoices();speechSynthesis.onvoiceschanged=loadVoices;
 vP.onchange=()=>localStorage.setItem('seerVoiceName',vP.value);
-function speak(text){if(!vT.checked)return;speechSynthesis.resume();speechSynthesis.cancel();
+function speak(text){if(!vT.checked)return;speechSynthesis.cancel();
 const u=new SpeechSynthesisUtterance(text);u.rate=.92;u.pitch=1.05;
 const v=speechSynthesis.getVoices().find(v=>v.name===vP.value);if(v)u.voice=v;
 speechSynthesis.speak(u);}
 document.getElementById('voiceTest').onclick=()=>{const was=vT.checked;vT.checked=true;
 speak('I am the Hart Seer. Insert a coin, and I will tell your fortune.');vT.checked=was;};
 
-let busy=false,boost=0,cardOut=0,lookUp=0;
-L.fortune_card.mat.alpha=0;
+let busy=false,boost=0,cardOut=0;
 const btn=document.getElementById('coinBtn'),card=document.getElementById('card');
 function clink(){try{const a=new(window.AudioContext||window.webkitAudioContext)();
 [2093,2637].forEach((fr,i)=>{const o=a.createOscillator(),g=a.createGain();
@@ -149,41 +100,28 @@ o.frequency.value=fr;o.connect(g);g.connect(a.destination);
 g.gain.setValueAtTime(.12,a.currentTime+i*.09);
 g.gain.exponentialRampToValueAtTime(.001,a.currentTime+i*.09+.35);
 o.start(a.currentTime+i*.09);o.stop(a.currentTime+i*.09+.4);});}catch(e){}}
-const coinEl=document.getElementById('coin');
 function tell(){if(busy)return;busy=true;btn.disabled=true;card.classList.remove('show');clink();
-cardOut=0;L.fortune_card.mat.alpha=0;
-coinEl.style.display='flex';
-coinEl.animate([
- {transform:'translate(0,0) rotateY(0deg) scale(1.25)',opacity:1,offset:0},
- {transform:'translate(-4vw,-16vh) rotateY(540deg) scale(1)',opacity:1,offset:.55},
- {transform:'translate(-8.1vw,-14.8vh) rotateY(1080deg) scale(.3)',opacity:1,offset:.92},
- {transform:'translate(-8.1vw,-14.8vh) rotateY(1080deg) scale(.3)',opacity:0,offset:1}
-],{duration:1400,easing:'ease-in-out',fill:'forwards'});
-setTimeout(()=>{coinEl.style.display='none';boost=1;if(window._smoke)_smoke.emitRate=42;
-setTimeout(()=>{if(window._smoke)_smoke.emitRate=14;},1800);},1420);
-setTimeout(()=>{cardOut=1;},1900);
-setTimeout(()=>{const f=fortune();document.getElementById('fortune').textContent=f;lookUp=1;speak(f);setTimeout(()=>lookUp=0,6500);
-card.classList.add('show');busy=false;btn.disabled=false;},2900);}
+boost=1;cardOut=0;
+setTimeout(()=>{cardOut=1;},900);
+setTimeout(()=>{const f=fortune();document.getElementById('fortune').textContent=f;speak(f);
+card.classList.add('show');busy=false;btn.disabled=false;},2100);}
 btn.onclick=tell;document.getElementById('againBtn').onclick=tell;
 document.getElementById('keepBtn').onclick=()=>card.classList.remove('show');
 
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
-let time=0,nextBlink=2.5,blinkT=-1,lookSmooth=0;
+let time=0,nextBlink=2.5,blinkT=-1;
 scene.registerBeforeRender(()=>{const dt=engine.getDeltaTime()/1000;time+=dt;
-mx=Math.max(-.5,Math.min(.5,mx));my=Math.max(-.5,Math.min(.5,my));
-group.rotation.y=mx*.13;group.rotation.x=my*.05;
+group.rotation.y=mx*.3;group.rotation.x=my*.12;
 // parallax: front layers shift more than back layers
-for(const n in L){const l=L[n];const f=(120-l.depth)/2600;
+for(const n in L){const l=L[n];const f=(120-l.depth)/900;
   if(!['head','hair','veil','hand_left','hand_right','arm_left','arm_right','fortune_card'].includes(n)){
     l.pivot.position.x=l.baseX+mx*f;l.pivot.position.y=l.baseY-my*f*.6;}}
 // head group moves together: head, hair, veil, eyelids, earrings
-lookSmooth+=(lookUp-lookSmooth)*Math.min(1,dt*2.2);
-const tilt=Math.sin(time*.55)*.022*(1-lookSmooth*.7),nod=Math.sin(time*1.1)*.012;
+const tilt=Math.sin(time*.55)*.022,nod=Math.sin(time*1.1)*.012;
 ['head','hair','veil','eyelids_closed','earring_left','earring_right'].forEach((n,i)=>{
   const l=L[n];if(!l)return;
   l.pivot.rotation.z=tilt*(n==='hair'||n==='veil'?1.5:1);
-  l.pivot.rotation.x=-.16*lookSmooth;
-  l.pivot.position.y=l.baseY+nod-my*.02+.07*lookSmooth;
+  l.pivot.position.y=l.baseY+nod-my*.02;
   l.pivot.position.x=l.baseX+mx*.05;});
 L.earring_left.pivot.rotation.z=tilt+Math.sin(time*2.2)*.05;
 L.earring_right.pivot.rotation.z=tilt+Math.sin(time*2.2+1)*.05;
@@ -210,13 +148,7 @@ L.ball_glow.mat.alpha=.45+Math.sin(time*2)*.12+boost*.5;
 const gs=1+Math.sin(time*2)*.03+boost*.18;L.ball_glow.pivot.scaling.set(gs,gs,1);
 // fortune card slides out of the slot
 const fc=L.fortune_card;
-fc.pivot.position.y += ((fc.baseY+(1-cardOut)*.6)-fc.pivot.position.y)*Math.min(1,dt*3);
-fc.mat.alpha += ((cardOut?1:0)-fc.mat.alpha)*Math.min(1,dt*4);
-backFlame.mat.alpha=.85+Math.sin(time*15)*.15;
-backFlame.plane.scaling.y=1.15+Math.sin(time*17)*.14;
-ballGlowFx.mat.alpha=.65+Math.sin(time*2.2)*.15+boost*.35;
-const bgs=1+Math.sin(time*2.2)*.05+boost*.25;ballGlowFx.plane.scaling.set(bgs,bgs,1);
-
+fc.pivot.position.y += ((fc.baseY-cardOut*.55)-fc.pivot.position.y)*Math.min(1,dt*3);
 });
 engine.runRenderLoop(()=>scene.render());
 addEventListener('resize',()=>engine.resize());
