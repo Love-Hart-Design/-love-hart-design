@@ -122,16 +122,16 @@ const seerFrame=()=>$('iframe[title="The Hart Seer"]');
 let seerExtra=0;
 function seerSize(){const f=seerFrame();if(!f)return;
 const top=innerWidth>900?f.getBoundingClientRect().top+scrollY:8;
-f.style.height=(Math.max(520,innerHeight-top-8)+seerExtra)+'px'}
+f.style.height=(innerWidth>900?Math.max(520,innerHeight-top-8)+seerExtra:Math.max(440,innerHeight-120))+'px'}
 function hartSeer(){stop();seerExtra=0;show(`<div class="seerwrap"><div class="seerside"><h2>The Hart Seer</h2><p>Hold your question in mind, then insert a coin.</p>${qbox()}${btn('Home','home()')}</div>
 <iframe title="The Hart Seer" src="HartSeerRig.html?embed=1&voice=${opt.voice?1:0}&sfx=${opt.sfx?1:0}"></iframe></div>`);
 M.className='seer';seerSize()}
 addEventListener('resize',seerSize);
 addEventListener('message',e=>{const f=seerFrame();
 if(!f||e.source!==f.contentWindow||e.origin!==location.origin||!e.data)return;
-if(e.data.seerStart)f.scrollIntoView({behavior:'smooth',block:'nearest'});
+if(e.data.seerStart&&innerWidth>900)f.scrollIntoView({behavior:'smooth',block:'nearest'});
 if('seerExtra' in e.data){seerExtra=Math.max(0,Math.min(400,+e.data.seerExtra||0));seerSize();
-f.scrollIntoView({behavior:'smooth',block:seerExtra?'end':'nearest'})}
+if(innerWidth>900)f.scrollIntoView({behavior:'smooth',block:seerExtra?'end':'nearest'})}
 if(e.data.seerFortune){const q=($('#q')||{}).value||'';store([{d:new Date().toLocaleString(),t:`The Hart Seer${q?` — Question: ${q}`:''}\n${e.data.seerFortune}`},...load()])}});
 function ouija(){stop();show(`<h2>Ouija Board</h2><p>Ask a question, rest your fingers lightly, and watch the letters.</p>${qbox()}
 <div class="ouija"><div class="yn"><span id="ou-yes">YES</span><span>☾</span><span id="ou-no">NO</span></div>
@@ -1356,7 +1356,12 @@ const addShop=()=>document.querySelectorAll('button').forEach(h=>{
   b.onclick=()=>{location.href='/hart-of-the-stars.html'};h.after(b)});
 new MutationObserver(addShop).observe(document.body,{childList:true,subtree:true});addShop();
 })();</script>
-<style>@media(max-width:700px){.menu .group{cursor:pointer;display:block!important;opacity:1!important;visibility:visible!important;box-sizing:border-box;width:100%;margin:4px 0!important;padding:15px 14px!important;font-size:16px!important;font-weight:700;letter-spacing:.08em!important;color:#fff!important;text-align:center;text-shadow:0 1px 3px #000!important;background:linear-gradient(165deg,#7a48b8,#371a62)!important;border:2px solid #f1f3ff!important;border-radius:16px!important;box-shadow:0 4px 12px #000a!important}.menu .group::after{content:' ▸'}.menu .group.open::after{content:' ▾'}.menu .grid:not(.open){display:none!important}}</style>
+<style>@media(max-width:700px),(pointer:coarse){.menu,.menu .group{opacity:1!important;filter:none!important;animation:none!important;visibility:visible!important}
+.menu .group{cursor:pointer;display:block!important;transform:none!important;box-sizing:border-box;width:100%;margin:4px 0!important;padding:13px 14px!important;font-size:16px!important;font-weight:700;line-height:1.4!important;letter-spacing:.06em!important;color:#fff!important;text-align:center;text-shadow:0 1px 3px #000!important;background:linear-gradient(165deg,#7a48b8,#371a62)!important;border:2px solid #f1f3ff!important;border-radius:16px!important;box-shadow:0 4px 12px #000a!important}
+.menu .group::after{content:'TAP TO OPEN ▼'!important;display:block;margin-top:4px;font-size:12px;letter-spacing:.12em;color:#ffe9a8}
+.menu .group.open::after{content:'TAP TO CLOSE ▲'!important}
+.menu .grid:not(.open){display:none!important}
+main.seer{padding-top:calc(44px + env(safe-area-inset-top,0px))!important}.seerside h2{margin:0}.seerside p{margin:6px 0}}</style>
 <script>(function(){
 const openSet=new Set();
 document.addEventListener('click',e=>{const g=e.target.closest('.menu .group');if(!g)return;const o=!g.classList.contains('open');
@@ -1365,7 +1370,7 @@ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.tar
 const before=home;
 home=()=>{before();
   const menu=M.querySelector('.menu'),loose=[...M.querySelectorAll('.ritualBtn,.moonBtn,.numBtn,.compatBtn,.manifestBtn')].filter(b=>b.parentElement===M);
-  if(menu&&loose.length&&matchMedia('(max-width:700px)').matches){const g=document.createElement('div');g.className='group';g.textContent='☀ Daily & More';
+  if(menu&&loose.length&&matchMedia('(max-width:700px),(pointer:coarse)').matches){const g=document.createElement('div');g.className='group';g.textContent='☀ Daily & More';
     const grid=document.createElement('div');grid.className='grid';loose.forEach(b=>grid.append(b));menu.append(g,grid);}
   M.querySelectorAll('.menu .group').forEach(g=>{g.tabIndex=0;g.setAttribute('role','button');const o=openSet.has(g.textContent);
     g.classList.toggle('open',o);g.nextElementSibling.classList.toggle('open',o);g.setAttribute('aria-expanded',o)});
@@ -1379,6 +1384,7 @@ if(!new URLSearchParams(location.search).get('r'))home();
 })();</script>
 <!--hs-update-end-->
 </body></html>
+
 
 
 
