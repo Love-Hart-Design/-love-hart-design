@@ -80,11 +80,11 @@ ps.minEmitPower=.08;ps.maxEmitPower=.2;ps.blendMode=BABYLON.ParticleSystem.BLEND
 
 
 // cover the fortune card printed into the cabinet artwork
-(function(){const cover=BABYLON.MeshBuilder.CreatePlane('slotCover',{width:.82,height:1.05},scene);
-cover.position.set(1.17,-2.31,0.36);cover.parent=group;
+(function(){const cover=BABYLON.MeshBuilder.CreatePlane('slotCover',{width:.6,height:.76},scene);
+cover.position.set(1.17,-2.4,0.36);cover.parent=group;
 const m=new BABYLON.StandardMaterial('coverM',scene);
 m.disableLighting=true;m.diffuseColor=new BABYLON.Color3(0,0,0);
-m.emissiveColor=new BABYLON.Color3(.07,.045,.11);m.backFaceCulling=false;
+m.emissiveColor=new BABYLON.Color3(.15,.07,.22);m.backFaceCulling=false;
 cover.material=m;cover.alphaIndex=26;})();
 
 // visible effects: ball glow, candle glow, smoke
@@ -100,6 +100,11 @@ function glowPlaneAt(x,y,z,size,color){
   m.emissiveTexture=t;m.diffuseTexture=t;m.opacityTexture=t;
   m.backFaceCulling=false;m.blendMode=BABYLON.Engine.ALPHA_ADD;m.alpha=.8;
   pl.material=m;pl.alphaIndex=40;return {plane:pl,mat:m};}
+
+// right back candle flame (its layer flame was not showing)
+const backFlame=glowPlaneAt(1.36,0.12,-0.5,.3,
+  ['rgba(255,230,190,1)','rgba(255,150,50,.55)']);
+backFlame.plane.scaling.set(.45,1.15,1);
 const ballGlowFx=glowPlaneAt(0,-1.2,-0.62,1.5,
   ['rgba(225,190,255,1)','rgba(160,100,255,.45)']);
 (function(){const ps=new BABYLON.ParticleSystem('smoke',70,scene);
@@ -135,7 +140,7 @@ speechSynthesis.speak(u);}
 document.getElementById('voiceTest').onclick=()=>{const was=vT.checked;vT.checked=true;
 speak('I am the Hart Seer. Insert a coin, and I will tell your fortune.');vT.checked=was;};
 
-let busy=false,boost=0,cardOut=0;
+let busy=false,boost=0,cardOut=0,lookUp=0;
 L.fortune_card.mat.alpha=0;
 const btn=document.getElementById('coinBtn'),card=document.getElementById('card');
 function clink(){try{const a=new(window.AudioContext||window.webkitAudioContext)();
@@ -151,19 +156,19 @@ coinEl.style.display='flex';
 coinEl.animate([
  {transform:'translate(0,0) rotateY(0deg) scale(1.25)',opacity:1,offset:0},
  {transform:'translate(-4vw,-16vh) rotateY(540deg) scale(1)',opacity:1,offset:.55},
- {transform:'translate(-8.2vw,-13.5vh) rotateY(1080deg) scale(.3)',opacity:1,offset:.92},
- {transform:'translate(-8.2vw,-13.5vh) rotateY(1080deg) scale(.3)',opacity:0,offset:1}
+ {transform:'translate(-8.1vw,-14.8vh) rotateY(1080deg) scale(.3)',opacity:1,offset:.92},
+ {transform:'translate(-8.1vw,-14.8vh) rotateY(1080deg) scale(.3)',opacity:0,offset:1}
 ],{duration:1400,easing:'ease-in-out',fill:'forwards'});
 setTimeout(()=>{coinEl.style.display='none';boost=1;if(window._smoke)_smoke.emitRate=42;
 setTimeout(()=>{if(window._smoke)_smoke.emitRate=14;},1800);},1420);
 setTimeout(()=>{cardOut=1;},1900);
-setTimeout(()=>{const f=fortune();document.getElementById('fortune').textContent=f;speak(f);
+setTimeout(()=>{const f=fortune();document.getElementById('fortune').textContent=f;lookUp=1;speak(f);setTimeout(()=>lookUp=0,6500);
 card.classList.add('show');busy=false;btn.disabled=false;},2900);}
 btn.onclick=tell;document.getElementById('againBtn').onclick=tell;
 document.getElementById('keepBtn').onclick=()=>card.classList.remove('show');
 
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
-let time=0,nextBlink=2.5,blinkT=-1;
+let time=0,nextBlink=2.5,blinkT=-1,lookSmooth=0;
 scene.registerBeforeRender(()=>{const dt=engine.getDeltaTime()/1000;time+=dt;
 mx=Math.max(-.5,Math.min(.5,mx));my=Math.max(-.5,Math.min(.5,my));
 group.rotation.y=mx*.13;group.rotation.x=my*.05;
@@ -172,11 +177,13 @@ for(const n in L){const l=L[n];const f=(120-l.depth)/2600;
   if(!['head','hair','veil','hand_left','hand_right','arm_left','arm_right','fortune_card'].includes(n)){
     l.pivot.position.x=l.baseX+mx*f;l.pivot.position.y=l.baseY-my*f*.6;}}
 // head group moves together: head, hair, veil, eyelids, earrings
-const tilt=Math.sin(time*.55)*.022,nod=Math.sin(time*1.1)*.012;
+lookSmooth+=(lookUp-lookSmooth)*Math.min(1,dt*2.2);
+const tilt=Math.sin(time*.55)*.022*(1-lookSmooth*.7),nod=Math.sin(time*1.1)*.012;
 ['head','hair','veil','eyelids_closed','earring_left','earring_right'].forEach((n,i)=>{
   const l=L[n];if(!l)return;
   l.pivot.rotation.z=tilt*(n==='hair'||n==='veil'?1.5:1);
-  l.pivot.position.y=l.baseY+nod-my*.02;
+  l.pivot.rotation.x=-.16*lookSmooth;
+  l.pivot.position.y=l.baseY+nod-my*.02+.07*lookSmooth;
   l.pivot.position.x=l.baseX+mx*.05;});
 L.earring_left.pivot.rotation.z=tilt+Math.sin(time*2.2)*.05;
 L.earring_right.pivot.rotation.z=tilt+Math.sin(time*2.2+1)*.05;
@@ -205,6 +212,8 @@ const gs=1+Math.sin(time*2)*.03+boost*.18;L.ball_glow.pivot.scaling.set(gs,gs,1)
 const fc=L.fortune_card;
 fc.pivot.position.y += ((fc.baseY+(1-cardOut)*.6)-fc.pivot.position.y)*Math.min(1,dt*3);
 fc.mat.alpha += ((cardOut?1:0)-fc.mat.alpha)*Math.min(1,dt*4);
+backFlame.mat.alpha=.85+Math.sin(time*15)*.15;
+backFlame.plane.scaling.y=1.15+Math.sin(time*17)*.14;
 ballGlowFx.mat.alpha=.65+Math.sin(time*2.2)*.15+boost*.35;
 const bgs=1+Math.sin(time*2.2)*.05+boost*.25;ballGlowFx.plane.scaling.set(bgs,bgs,1);
 
