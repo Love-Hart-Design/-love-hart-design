@@ -111,6 +111,11 @@ dialog#credits::backdrop{background:transparent}
 @keyframes pmaybe{0%{transform:rotate(10deg)}25%{transform:rotate(0) translateX(14px)}50%{transform:rotate(-10deg)}75%{transform:rotate(0) translateX(-14px)}100%{transform:rotate(10deg)}}
 </style>`);
 const OU=['YES','NO','SOON','WAIT','TRUST','SOONER THAN YOU THINK','NOT YET','ASK AGAIN','IT IS COMING','LET GO','BE PATIENT','THE ANSWER IS YES','GOODBYE FOR NOW','WATCH FOR A SIGN','FOLLOW YOUR HEART'];
+function hartSeer(){stop();show(`<h2>The Hart Seer</h2><p>Hold your question in mind, then insert a coin.</p>${qbox()}
+<iframe title="The Hart Seer" src="HartSeerRig.html?embed=1&voice=${opt.voice?1:0}&sfx=${opt.sfx?1:0}" style="display:block;width:min(760px,100%);height:max(520px,calc(100vh - 300px));margin:8px auto;border:1.5px solid #cdd3e6;border-radius:16px;background:#050508"></iframe>${btn('Home','home()')}`)}
+addEventListener('message',e=>{const f=$('iframe[title="The Hart Seer"]');
+if(!f||e.source!==f.contentWindow||e.origin!==location.origin||!e.data||!e.data.seerFortune)return;
+const q=($('#q')||{}).value||'';store([{d:new Date().toLocaleString(),t:`The Hart Seer${q?` — Question: ${q}`:''}\n${e.data.seerFortune}`},...load()])});
 function ouija(){stop();show(`<h2>Ouija Board</h2><p>Ask a question, rest your fingers lightly, and watch the letters.</p>${qbox()}
 <div class="ouija"><div class="yn"><span id="ou-yes">YES</span><span>☾</span><span id="ou-no">NO</span></div>
 <div class="letters">${'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(c=>`<span id="ou-${c}">${c}</span>`).join('')}</div>
@@ -132,7 +137,7 @@ setTimeout(()=>{const r=rand(10);const a=r<5?['yes','YES']:r<9?['no','NO']:['may
 p.classList.add(a[0]);$('#oumsg').textContent=a[1];if(opt.voice)speak(a[1]);
 const q=($('#q')||{}).value||'';store([{d:new Date().toLocaleString(),t:`Pendulum${q?` — Question: ${q}`:''}\n${a[1]}`},...load()])},1600)}
 const h4=home;
-home=()=>{h4();const menu=M.querySelector('.menu');const extra=`<button onclick="ouija()">Ouija Board</button><button onclick="pendulum()">Pendulum</button>`;
+home=()=>{h4();const menu=M.querySelector('.menu');const extra=`<button onclick="hartSeer()">The Hart Seer</button><button onclick="ouija()">Ouija Board</button><button onclick="pendulum()">Pendulum</button>`;
 if(menu)menu.insertAdjacentHTML('beforeend',extra);
 else{const how=[...M.querySelectorAll('.box')].find(b=>/How to play/i.test(b.textContent));
 if(how)how.insertAdjacentHTML('beforebegin',`<div>${extra}</div>`);else M.insertAdjacentHTML('beforeend',`<div>${extra}</div>`)}};
@@ -331,7 +336,7 @@ box-shadow:inset 0 1px 0 #ffffff77,inset 0 -3px 0 #00000066,0 9px 0 #170b2b,0 20
 </style>`);
 const GROUPS=[['✦ Tarot',['Past / Present / Future','Daily Message / Yes-No','Journal']],
 ['☾ Stars & Signs',['Daily Astrology','Compatibility','Past Life']],
-['🔮 Ask the Unknown',['Crystal Ball','Ouija Board','Pendulum','Runes']],
+['🔮 Ask the Unknown',['The Hart Seer','Crystal Ball','Ouija Board','Pendulum','Runes']],
 ['✧ Spirit & Energy',['Angel Number','Angel Card','Spirit Animal','Aura','Chakra','Dream Meaning','Wish Jar']]];
 const h7=home;
 home=()=>{h7();const menu=M.querySelector('.menu');if(!menu||menu.dataset.grouped)return;menu.dataset.grouped=1;
@@ -1326,5 +1331,6 @@ transform:translateX(-130%);transition:transform .8s ease}
 </style>`);
 </script>
 </body></html>
+
 
 
