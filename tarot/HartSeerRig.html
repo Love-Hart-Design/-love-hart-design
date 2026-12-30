@@ -52,7 +52,7 @@ PARTS.forEach(([name,depth,px,py],idx)=>{
   m.disableLighting=true;
   m.diffuseColor=new BABYLON.Color3(0,0,0);
   m.specularColor=new BABYLON.Color3(0,0,0);
-  m.emissiveTexture=tex;
+  m.diffuseTexture=tex;m.emissiveTexture=tex;
   m.emissiveColor=new BABYLON.Color3(1,1,1);
   m.backFaceCulling=false;m.useAlphaFromDiffuseTexture=true;
   m.transparencyMode=BABYLON.Material.MATERIAL_ALPHABLEND;
