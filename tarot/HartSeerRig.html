@@ -275,12 +275,12 @@ let tr=10.8,ty=0;
 if(card.classList.contains('show')){const vh=innerHeight,top=68,bot=vh-88-card.offsetHeight-6;
   tr=Math.max(7.15*vh/(.8456*Math.max(160,bot-top)),5.4*vh/(.8456*innerWidth));
   ty=((top+bot)/2-vh/2)/(vh/(.8456*tr));}
-if(EMBED){const vh=innerHeight,showing=card.classList.contains('show'),extra=showing?card.offsetHeight+10:0;
+if(EMBED){const vh=innerHeight,showing=card.classList.contains('show'),extra=showing&&innerWidth>=600?card.offsetHeight+10:0;
   if(extra!==sentExtra){sentExtra=extra;parent.postMessage({seerExtra:extra},location.origin);}
   if(!showing&&vh<=baseH+1||!baseH||vh<baseH)baseH=vh;
   else if(!showing&&performance.now()-hiddenAt>600)baseH=vh;
   if(showing)hiddenAt=performance.now();
-  const top=6,bot=baseH-84;
+  const phone=innerWidth<600,top=phone?4:6,bot=phone&&showing?vh-88-card.offsetHeight-6:baseH-84;
   tr=Math.max(7.0*vh/(.8456*(bot-top)),5.3*vh/(.8456*innerWidth));
   ty=((top+bot)/2-vh/2)/(vh/(.8456*tr));}
 const k=EMBED?1:Math.min(1,dt*3);camera.radius+=(tr-camera.radius)*k;camera.target.y+=(ty-camera.target.y)*k;
@@ -295,4 +295,5 @@ addEventListener('resize',()=>engine.resize());
 <script>if(window.top===window&&!document.getElementById('hsShop')){const a=document.createElement('a');a.id='hsShop';a.href='/hart-of-the-stars.html';a.textContent='✦ Shop ✦';document.body.append(a)}</script>
 <!--hs-update-end-->
 </body></html>
+
 
