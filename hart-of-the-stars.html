@@ -2095,8 +2095,21 @@ header.top,.hd,nav.main,.dm,.drawer,.sidepanel,dialog,.wlmenu,.sb,.sortbar,.auth
 .spsec a,.fs,.sub{border-color:#ffffff30!important}
 </style>
 <!--lhd-hots-v1--><style>#topSlider,#topSlider .slide{background:linear-gradient(120deg,#aeb6cc,#f1f3ff,#aeb6cc)!important}#topSlider .slide,#topSlider .slide *{color:#1a0a30!important}#topSlider .slide h1,#topSlider .slide h2{background:none!important}#topSlider .dots button{background:#1a0a3055!important}#topSlider .dots button[aria-current=true]{background:#1a0a30!important}</style>
+<!--hs-update-start-->
+<style>#spBody .spsec>h4{cursor:pointer;display:flex;justify-content:space-between;padding:12px 0;user-select:none}#spBody .spsec>h4::after{content:'▸'}#spBody .spsec.open>h4::after{content:'▾'}#spBody .spsec:not(.open)>a{display:none}</style>
+<script>(function(){
+const flip=h=>{const s=h.parentElement;h.setAttribute('aria-expanded',s.classList.toggle('open'))};
+document.addEventListener('click',e=>{const h=e.target.closest('#spBody .spsec>h4');if(h)flip(h)});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('#spBody .spsec>h4')){e.preventDefault();flip(e.target)}});
+const body=document.getElementById('spBody');
+const ready=()=>body.querySelectorAll('.spsec>h4').forEach(h=>{h.tabIndex=0;h.setAttribute('role','button')});
+new MutationObserver(ready).observe(body,{childList:true});ready();
+if(typeof openPanel==='function'){const before=openPanel;openPanel=id=>{if(typeof id==='string'){const s=document.getElementById('sp-'+id);if(s)s.classList.add('open')}before(id)}}
+})();</script>
+<!--hs-update-end-->
 </body>
 </html>
+
 
 
 
