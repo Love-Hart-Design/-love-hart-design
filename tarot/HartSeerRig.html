@@ -45,7 +45,7 @@ PARTS.forEach(([name,depth,px,py],idx)=>{
   const plane=BABYLON.MeshBuilder.CreatePlane(name,{width:W,height:H},scene);
   plane.parent=pivot;
   plane.position.set(-pivot.position.x,-pivot.position.y,0);
-  const tex=new BABYLON.Texture('layers/'+name+'.png',scene,false,false,
+  const tex=new BABYLON.Texture('layers/'+name+'.png',scene,false,true,
     BABYLON.Texture.TRILINEAR_SAMPLINGMODE);
   tex.hasAlpha=true;
   const m=new BABYLON.StandardMaterial(name+'M',scene);
@@ -115,9 +115,10 @@ document.getElementById('keepBtn').onclick=()=>card.classList.remove('show');
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
 let time=0,nextBlink=2.5,blinkT=-1;
 scene.registerBeforeRender(()=>{const dt=engine.getDeltaTime()/1000;time+=dt;
-group.rotation.y=mx*.3;group.rotation.x=my*.12;
+mx=Math.max(-.5,Math.min(.5,mx));my=Math.max(-.5,Math.min(.5,my));
+group.rotation.y=mx*.13;group.rotation.x=my*.05;
 // parallax: front layers shift more than back layers
-for(const n in L){const l=L[n];const f=(120-l.depth)/900;
+for(const n in L){const l=L[n];const f=(120-l.depth)/2600;
   if(!['head','hair','veil','hand_left','hand_right','arm_left','arm_right','fortune_card'].includes(n)){
     l.pivot.position.x=l.baseX+mx*f;l.pivot.position.y=l.baseY-my*f*.6;}}
 // head group moves together: head, hair, veil, eyelids, earrings
