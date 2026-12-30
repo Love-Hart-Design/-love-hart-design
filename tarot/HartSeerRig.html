@@ -181,7 +181,7 @@ const Q=new URLSearchParams(location.search),EMBED=Q.has('embed');
 if(EMBED){document.getElementById('voiceBar').style.display='none';document.getElementById('credits').style.display='none';
   vT.checked=Q.get('voice')==='1';}
 addEventListener('pagehide',()=>speechSynthesis.cancel());
-let busy=false,boost=0,cardOn=0,cardP=0,timers=[];
+let sentExtra=0,baseH=0,hiddenAt=0,busy=false,boost=0,cardOn=0,cardP=0,timers=[];
 L.fortune_card.mat.alpha=0;
 const btn=document.getElementById('coinBtn'),card=document.getElementById('card');
 function clink(){if(EMBED&&Q.get('sfx')!=='1')return;try{const a=new(window.AudioContext||window.webkitAudioContext)();
@@ -211,7 +211,7 @@ function flyCoin(done){
     if(t<1)requestAnimationFrame(step);else{coinEl.style.display='none';done();}
   })(t0);}
 function tell(){if(busy)return;busy=true;btn.disabled=true;timers.forEach(clearTimeout);timers=[];
-  card.classList.remove('show');speechSynthesis.cancel();clink();
+  card.classList.remove('show');speechSynthesis.cancel();clink();if(EMBED)parent.postMessage({seerStart:1},location.origin);
   cardOn=0;cardP=0;slip.dy=-180;slip.draw(-180);
   flyCoin(()=>{clink();boost=1;if(window._smoke)_smoke.emitRate=42;
     timers.push(setTimeout(()=>{if(window._smoke)_smoke.emitRate=14;},1800));
@@ -275,7 +275,15 @@ let tr=10.8,ty=0;
 if(card.classList.contains('show')){const vh=innerHeight,top=68,bot=vh-88-card.offsetHeight-6;
   tr=Math.max(7.15*vh/(.8456*Math.max(160,bot-top)),5.4*vh/(.8456*innerWidth));
   ty=((top+bot)/2-vh/2)/(vh/(.8456*tr));}
-const k=Math.min(1,dt*3);camera.radius+=(tr-camera.radius)*k;camera.target.y+=(ty-camera.target.y)*k;
+if(EMBED){const vh=innerHeight,showing=card.classList.contains('show'),extra=showing?card.offsetHeight+10:0;
+  if(extra!==sentExtra){sentExtra=extra;parent.postMessage({seerExtra:extra},location.origin);}
+  if(!showing&&vh<=baseH+1||!baseH||vh<baseH)baseH=vh;
+  else if(!showing&&performance.now()-hiddenAt>600)baseH=vh;
+  if(showing)hiddenAt=performance.now();
+  const top=6,bot=baseH-84;
+  tr=Math.max(7.0*vh/(.8456*(bot-top)),5.3*vh/(.8456*innerWidth));
+  ty=((top+bot)/2-vh/2)/(vh/(.8456*tr));}
+const k=EMBED?1:Math.min(1,dt*3);camera.radius+=(tr-camera.radius)*k;camera.target.y+=(ty-camera.target.y)*k;
 ballGlowFx.mat.alpha=.65+Math.sin(time*2.2)*.15+boost*.35;
 const bgs=1+Math.sin(time*2.2)*.05+boost*.25;ballGlowFx.plane.scaling.set(bgs,bgs,1);
 
