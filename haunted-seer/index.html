@@ -41,7 +41,7 @@ groups.flameL=groups.flameR=groups.glow=null;
 const mats={};
 for(const [name,z,group,tag] of LAYERS){
  const m=new BABYLON.StandardMaterial(name,scene);
- const tex=new BABYLON.Texture('layers/'+name+'.png',scene,false,false,BABYLON.Texture.TRILINEAR_SAMPLINGMODE);
+ const tex=new BABYLON.Texture('layers/'+name+'.png',scene,false,true,BABYLON.Texture.TRILINEAR_SAMPLINGMODE);
  tex.hasAlpha=true;m.diffuseTexture=tex;m.opacityTexture=tex;m.emissiveColor=new BABYLON.Color3(1,1,1);
  m.diffuseColor=new BABYLON.Color3(0,0,0);m.specularColor=new BABYLON.Color3(0,0,0);m.disableLighting=true;
  m.alphaMode=BABYLON.Engine.ALPHA_COMBINE;m.backFaceCulling=false;
