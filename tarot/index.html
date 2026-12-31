@@ -233,6 +233,13 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .rune:nth-child(7n){--rz:4deg}
 .rune:hover{transform:translateY(-10px) rotateX(-8deg) rotateY(10deg) scale(1.07);filter:drop-shadow(0 24px 20px #000e) drop-shadow(0 0 18px #b9b0ff99)}
 .rune.picked{color:#fff;transform:translateY(-14px) rotateX(-6deg) scale(1.14);filter:drop-shadow(0 28px 24px #000e) drop-shadow(0 0 26px #9d6bffcc);text-shadow:0 0 8px #fff,0 0 24px #b18cff,0 0 46px #7b4dff}
+.castwrap{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin:20px auto;max-width:720px;perspective:900px}
+.castbone{text-align:center;animation:boneTumble .9s cubic-bezier(.3,1.4,.5,1) both}
+.castbone .rune{width:104px;height:150px;font-size:58px;margin:auto;cursor:default}
+.castbone .rune span{display:block}
+.castbone.rev .rune span{transform:rotate(180deg)}
+.castbone small{display:block;margin-top:8px;font-family:Cinzel,serif;letter-spacing:.14em;color:#dfe3ee}
+@keyframes boneTumble{0%{transform:translateY(-130px) rotate(-160deg) scale(.6);opacity:0}60%{transform:translateY(8px) rotate(14deg) scale(1.04);opacity:1}100%{transform:none;opacity:1}}
 .animal{font-size:96px;line-height:1.15;filter:drop-shadow(0 0 22px #b9b0ff88);animation:floaty 4s ease-in-out infinite}
 .auraorb{width:min(260px,66vw);aspect-ratio:1;margin:18px auto;border-radius:50%;display:grid;place-items:center;font-size:30px;color:#fff;text-shadow:0 1px 8px #000;transition:1.2s}
 .chakras{display:flex;flex-direction:column;align-items:center;gap:7px;margin:16px auto}
@@ -241,9 +248,23 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .chakra.glow{box-shadow:0 0 26px currentColor;opacity:1;filter:none}
 </style>`);
 const RUNES=[['ᚠ','Fehu','Wealth and new resources. What you tend will grow.'],['ᚢ','Uruz','Strength and health. Your body knows the way.'],['ᚦ','Thurisaz','Protection. Pause before you push.'],['ᚨ','Ansuz','A message or wise words are coming. Listen.'],['ᚱ','Raidho','A journey or change of direction. Keep moving.'],['ᚲ','Kenaz','Insight and creativity. The light turns on.'],['ᚷ','Gebo','A gift or fair exchange. Give and receive.'],['ᚹ','Wunjo','Joy and harmony. Let yourself enjoy this.'],['ᚺ','Hagalaz','A shake-up clears what was stuck. Weather it.'],['ᚾ','Nauthiz','Patience through a tight spot. Need teaches.'],['ᛁ','Isa','Stillness. Wait, do not force it.'],['ᛃ','Jera','Harvest. Effort from before pays off.'],['ᛇ','Eihwaz','Endurance. You are stronger than this stretch.'],['ᛈ','Perthro','Chance and mystery. Something hidden surfaces.'],['ᛉ','Algiz','Guarded and guided. Trust your instincts.'],['ᛋ','Sowilo','Success and clear energy. A yes from the sun.'],['ᛏ','Tiwaz','Courage and fairness. Stand by what is right.'],['ᛒ','Berkano','Growth and new beginnings. Nurture it gently.'],['ᛖ','Ehwaz','Partnership and progress. Move together.'],['ᛗ','Mannaz','People and community. Help is closer than you think.'],['ᛚ','Laguz','Intuition and flow. Follow the quiet current.'],['ᛜ','Ingwaz','A seed ready to open. Potential is gathering.'],['ᛞ','Dagaz','Breakthrough and daylight after a long night.'],['ᛟ','Othala','Home, roots, and what you inherit. Honor it.']];
-function runes(){stop();show(`<h2>Runes</h2><p>Hold your question in mind, then tap the rune that calls you.</p>${qbox()}
+const RUNE_REV=['Wealth blocked or leaking away. Guard what you have.','Strength drained. Rest before you push again.','A threat you are ignoring. Face it directly.','Words misunderstood. Listen before you answer.','A journey delayed or a wrong turn. Reroute.','The light is dim. Insight comes slower, keep looking.','An unfair exchange. Check what this is costing you.','Joy delayed. Do not force the smile.','Disruption that cannot be avoided. Weather it.','Need and friction. Patience is the lesson.','Frozen and stuck. Nothing moves yet, and that is honest.','A harvest delayed. The effort was not wasted.','Endurance tested. Slow down, do not quit.','A secret working against you. Ask more questions.','Guard down. Protect your energy.','Success delayed, not denied. Keep going.','A fight not worth winning. Choose fairness over pride.','Growth blocked. Clear the ground first.','Partnership strained. Talk before you move.','People draining you. Choose your company.','Intuition clouded. Wait for clear water.','Potential locked away. The seed is not ready.','Breakthrough delayed. Night is not finished yet.','Roots unsettled. Home needs attention first.'];
+function runes(){stop();show(`<h2>Runes</h2><p>Hold your question in mind, then tap the rune that calls you, or cast.</p>${qbox()}
+<div>${btn('Single Rune','runes()')}${btn('Three Rune Cast','castRunes(3)')}${btn('Five Rune Cross','castRunes(5)')}</div>
 <div class="runes">${RUNES.map((r,i)=>`<div class="rune" id="rune${i}" onclick="pickRune(${i})">${r[0]}</div>`).join('')}</div>
 <div id="runeout"></div>${btn('Home','home()')}`)}
+function castRunes(n){stop();const labels=n===3?['Situation','Action','Outcome']:['Past','Present','Future','Challenge','Outcome'];
+const pool=[...RUNES.keys()];const drawn=[];
+for(let k=0;k<n;k++){const i=pool.splice(rand(pool.length),1)[0];drawn.push({i,rev:Math.random()<0.25});}
+show(`<h2>${n===3?'Three Rune Cast':'Five Rune Cross'}</h2><p>The bones have fallen.</p>${qbox()}
+<div class="castwrap">${drawn.map((d,k)=>`<div class="castbone${d.rev?' rev':''}" style="animation-delay:${k*0.35}s"><div class="rune picked"><span>${RUNES[d.i][0]}</span></div><small>${labels[k]}</small></div>`).join('')}</div>
+<div id="runeout">${drawn.map((d,k)=>`<div class="box"><h3>${labels[k]}: ${RUNES[d.i][0]} ${RUNES[d.i][1]}${d.rev?' (Reversed)':''}</h3><p>${d.rev?RUNE_REV[d.i]:RUNES[d.i][2]}</p></div>`).join('')}</div>
+<div>${btn('Cast Again',`castRunes(${n})`)}${btn('Single Rune','runes()')}${btn('Home','home()')}</div>`);
+if(opt.sfx)tone(392,.0,.08,1);
+const q=($('#q')||{}).value||'';
+const txt=drawn.map((d,k)=>`${labels[k]}: ${RUNES[d.i][1]}${d.rev?' reversed':''}`).join(', ');
+store([{d:new Date().toLocaleString(),t:`Rune Cast${q?` — Question: ${q}`:''}\n${txt}`},...load()]);
+if(opt.voice)speak(drawn.map((d,k)=>`${labels[k]}. ${RUNES[d.i][1]}${d.rev?', reversed':''}. ${d.rev?RUNE_REV[d.i]:RUNES[d.i][2]}`).join(' '));}
 function pickRune(i){const r=RUNES[i];document.querySelectorAll('.rune').forEach(e=>e.classList.remove('picked'));
 document.getElementById('rune'+i).classList.add('picked');if(opt.sfx)tone(523,.0,.06,1);
 $('#runeout').innerHTML=`<div class="box"><h3>${r[0]} ${r[1]}</h3><p>${r[2]}</p></div>`;
