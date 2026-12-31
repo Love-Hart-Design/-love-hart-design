@@ -41,13 +41,28 @@ async function moveTo(key){
  glow.style.opacity=1;
  await sleep(650);
 }
-const ANSWERS=["YES","NO","SOON","BEWARE","WAIT","NEVER","ALWAYS","LISTEN","BEHIND YOU","GOODBYE","NOT YET","ASK AGAIN","THE STARS SAY YES","DARKNESS","LIGHT"];
+const NAMES=["EVELYN","CLARA","ROSE","MABEL","AGNES","VIOLET","HAZEL","EDITH","LILLIAN","PEARL","RUBY","NORA","ELSIE","MAUD","FLORENCE","ADA","CORA","LENA","OPAL","VERA"];
+const PLACES=["BEHIND YOU","IN THE WALLS","UNDER THE FLOOR","THE ATTIC","THE CELLAR","NEARBY","FAR AWAY","IN THIS ROOM","BY THE DOOR","OUTSIDE"];
+const TIMES=["SOON","TONIGHT","AT MIDNIGHT","NEVER","ALREADY","IN THREE DAYS","WHEN YOU SLEEP","NOT YET"];
+const THINGS=["A KEY","A LETTER","A MIRROR","A CANDLE","A DOOR","A SECRET","A WARNING","A GIFT"];
+const FEELINGS=["LONELY","ANGRY","AT PEACE","WATCHING","WAITING","LOST","COLD"];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function answerFor(q){
+ q=q.toLowerCase();
+ if(/\b(name|who is she|who is he|who are you|who is it|who)\b/.test(q)) return pick(NAMES);
+ if(/\b(where)\b/.test(q)) return pick(PLACES);
+ if(/\b(when|how long|what time|what day)\b/.test(q)) return pick(TIMES);
+ if(/\b(how many|how old|what number|how much)\b/.test(q)) return String(Math.floor(Math.random()*90)+1);
+ if(/\b(why)\b/.test(q)) return pick(["BECAUSE","YOU KNOW WHY","NO REASON","IT WAS TIME","ASK HER"]);
+ if(/\b(how does|how do|how is|feel|feeling)\b/.test(q)) return pick(FEELINGS);
+ if(/\b(what)\b/.test(q)) return pick(THINGS);
+ if(/^(will|is|are|do|does|did|can|should|am|was|were|has|have)\b/.test(q)) return Math.random()<0.5?"YES":"NO";
+ return pick(["YES","NO","SOON","BEWARE","WAIT","LISTEN","NOT YET","ASK AGAIN"]);
+}
 document.getElementById('ask').onclick=async()=>{
  if(busy)return;busy=true;ans.textContent='';
  const q=document.getElementById('q').value.trim();
- let a;
- if(/^(will|is|are|do|does|did|can|should|am|was|were)\b/i.test(q)) a=Math.random()<0.5?"YES":"NO";
- else a=ANSWERS[Math.floor(Math.random()*ANSWERS.length)];
+ let a=answerFor(q);
  if(a==="YES"||a==="NO"||a==="GOODBYE"){await moveTo(a);ans.textContent=a;}
  else{
    for(const ch of a){
