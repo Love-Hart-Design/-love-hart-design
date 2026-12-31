@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hart Of The Stars - Ouija Board</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#07070c;color:#eee;font-family:'Cormorant Garamond',serif;text-align:center}
+#wrap{position:relative;width:min(1100px,96vw);margin:18px auto;aspect-ratio:1152/862}
+#wrap img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#plan,#pshadow{transition:transform 1.15s cubic-bezier(.45,.05,.35,1);will-change:transform}
+#glow{position:absolute;transform:translate(-50%,-50%);font-family:Cinzel,serif;font-weight:700;color:#fff;
+ text-shadow:0 0 6px #fff,0 0 16px #cfd4ff,0 0 34px #8f9bff,0 0 54px #8f9bff;opacity:0;transition:opacity .35s;pointer-events:none;z-index:5}
+#answer{min-height:44px;font-size:30px;letter-spacing:.28em;font-family:Cinzel,serif}
+button{font-family:Cinzel,serif;letter-spacing:.18em;font-size:16px;padding:13px 34px;border-radius:999px;border:1px solid #d9d9e6;background:linear-gradient(180deg,#3a3a48,#101018);color:#fff;cursor:pointer;margin:6px}
+input{font-size:19px;padding:11px 18px;border-radius:999px;border:1px solid #55556e;background:#101018;color:#eee;width:min(480px,86vw);text-align:center}
+</style></head><body>
+<div id="wrap">
+<img src="ouija-layers/board.png" alt="Hart Of The Stars Ouija Board">
+<img id="pshadow" src="ouija-layers/planchette_shadow.png" alt="">
+<img id="plan" src="ouija-layers/planchette.png" alt="">
+<div id="glow"></div>
+</div>
+<div id="answer"></div>
+<input id="q" placeholder="Ask the board a question..."><br>
+<button id="ask">Ask the Board</button>
+<script>
+const MAP={"YES": [27.6, 38.75], "NO": [70.96, 38.75], "GOODBYE": [49.13, 71.87], "A": [18.49, 47.74], "B": [23.7, 47.74], "C": [28.78, 47.74], "D": [33.98, 47.74], "E": [39.19, 47.74], "F": [44.14, 47.74], "G": [49.35, 47.74], "H": [54.77, 47.74], "I": [59.55, 47.74], "J": [63.76, 47.8], "K": [68.79, 47.74], "L": [73.74, 47.74], "M": [79.21, 47.74], "N": [17.88, 56.5], "O": [23.26, 56.55], "P": [28.47, 56.5], "Q": [33.64, 56.79], "R": [39.11, 56.5], "S": [43.97, 56.55], "T": [48.78, 56.5], "U": [53.99, 56.55], "V": [59.2, 56.55], "W": [64.97, 56.84], "X": [70.88, 56.55], "Y": [75.87, 56.55], "Z": [80.9, 56.5], "1": [31.81, 65.26], "2": [35.42, 65.26], "3": [39.45, 65.49], "4": [43.1, 65.6], "5": [47.09, 65.43], "6": [50.78, 64.97], "7": [54.6, 65.6], "8": [58.33, 64.97], "9": [62.24, 65.08], "0": [66.23, 65.08]};
+const LENS=[75.12,64.28];
+const plan=document.getElementById('plan'),ps=document.getElementById('pshadow'),
+glow=document.getElementById('glow'),ans=document.getElementById('answer'),wrap=document.getElementById('wrap');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let busy=false;
+async function moveTo(key){
+ const t=MAP[key];if(!t)return;
+ const dx=t[0]-LENS[0],dy=t[1]-LENS[1];
+ const tr='translate('+dx+'%,'+dy+'%)';
+ plan.style.transform=tr;ps.style.transform=tr;
+ glow.style.opacity=0;
+ await sleep(1250);
+ // letter glow, sized to board, bigger for YES/NO/GOODBYE
+ glow.textContent=key;
+ glow.style.left=t[0]+'%';glow.style.top=t[1]+'%';
+ glow.style.fontSize=(wrap.clientWidth*(key.length>1?0.030:0.042))+'px';
+ glow.style.opacity=1;
+ await sleep(650);
+}
+const ANSWERS=["YES","NO","SOON","BEWARE","WAIT","NEVER","ALWAYS","LISTEN","BEHIND YOU","GOODBYE","NOT YET","ASK AGAIN","THE STARS SAY YES","DARKNESS","LIGHT"];
+document.getElementById('ask').onclick=async()=>{
+ if(busy)return;busy=true;ans.textContent='';
+ const q=document.getElementById('q').value.trim();
+ let a;
+ if(/^(will|is|are|do|does|did|can|should|am|was|were)\b/i.test(q)) a=Math.random()<0.5?"YES":"NO";
+ else a=ANSWERS[Math.floor(Math.random()*ANSWERS.length)];
+ if(a==="YES"||a==="NO"||a==="GOODBYE"){await moveTo(a);ans.textContent=a;}
+ else{
+   for(const ch of a){
+     if(ch===' '){ans.textContent+=' ';await sleep(500);continue;}
+     await moveTo(ch);ans.textContent+=ch;
+   }
+   await sleep(700);await moveTo("GOODBYE");
+ }
+ glow.style.opacity=0;busy=false;
+};
+</script></body></html>
