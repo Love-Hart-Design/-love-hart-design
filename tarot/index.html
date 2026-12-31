@@ -225,11 +225,12 @@ home();
 <script>
 /* Stage 5: Runes, Spirit Animal, Aura, Chakra, Dream Meaning */
 document.head.insertAdjacentHTML('beforeend',`<style>
-.runes{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:16px auto;max-width:640px}
-.rune{width:74px;height:96px;border-radius:12px;display:grid;place-items:center;font-size:44px;cursor:pointer;color:#dfe3ee;
-background:linear-gradient(165deg,#3a2457,#14082a);border:2px solid #c4cad8;box-shadow:0 8px 18px #000a;transition:.3s}
-.rune:hover{transform:translateY(-5px);box-shadow:0 0 20px #cfd6ea88}
-.rune.picked{background:linear-gradient(165deg,#7a48b8,#371a62);color:#fff;box-shadow:0 0 26px #b9b0ff}
+.runes{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin:22px auto;max-width:660px;perspective:900px}
+.rune{width:74px;height:96px;border-radius:18px 22px 16px 24px;display:grid;place-items:center;font-size:44px;cursor:pointer;color:#e8ecf7;position:relative;background:radial-gradient(circle at 28% 18%,#ffffff38,transparent 34%),radial-gradient(circle at 78% 88%,#9d6bff33,transparent 42%),linear-gradient(150deg,#5b4390,#2c1a52 38%,#150a2e 72%,#241243);border:1px solid #d7dcebaa;box-shadow:inset 0 2px 3px #ffffff88,inset 0 -10px 18px #000c,inset 6px 0 14px #ffffff1f,inset -8px 0 16px #0009,0 14px 22px #000d,0 4px 0 #0b0518;text-shadow:0 2px 2px #000,0 -1px 1px #ffffff99,0 0 14px #cfd6ea66;transform:rotateX(10deg) rotateZ(var(--rz,0deg));transition:transform .35s,box-shadow .35s,color .35s}
+.rune:nth-child(3n){--rz:-2deg}.rune:nth-child(4n){--rz:2deg}.rune:nth-child(5n){--rz:-1deg}.rune:nth-child(7n){--rz:1.5deg}
+.rune::after{content:'';position:absolute;inset:7px;border-radius:14px 18px 12px 20px;border:1px solid #ffffff2e;box-shadow:inset 0 1px 2px #ffffff55,inset 0 -6px 10px #0008;pointer-events:none}
+.rune:hover{transform:translateY(-10px) rotateX(-8deg) rotateY(10deg) scale(1.06);color:#fff;box-shadow:inset 0 2px 3px #ffffffaa,inset 0 -10px 18px #000c,0 26px 34px #000e,0 0 30px #b9b0ffaa}
+.rune.picked{color:#fff;transform:translateY(-14px) rotateX(-6deg) scale(1.12);background:radial-gradient(circle at 50% 38%,#d9c6ff66,transparent 46%),linear-gradient(150deg,#8a5bd6,#3d2070 55%,#1d0d3d);box-shadow:inset 0 2px 4px #fff,inset 0 -12px 20px #000b,0 30px 40px #000e,0 0 24px #e6dcff,0 0 58px #9d6bffcc;text-shadow:0 0 8px #fff,0 0 24px #cfd6ea,0 0 44px #9d6bff}
 .animal{font-size:96px;line-height:1.15;filter:drop-shadow(0 0 22px #b9b0ff88);animation:floaty 4s ease-in-out infinite}
 .auraorb{width:min(260px,66vw);aspect-ratio:1;margin:18px auto;border-radius:50%;display:grid;place-items:center;font-size:30px;color:#fff;text-shadow:0 1px 8px #000;transition:1.2s}
 .chakras{display:flex;flex-direction:column;align-items:center;gap:7px;margin:16px auto}
