@@ -108,7 +108,8 @@ dialog#credits::backdrop{background:transparent}
 #oumsg{min-height:34px;font-size:26px;letter-spacing:4px;color:#fff;text-shadow:0 0 14px #cfd6ea}
 .pendwrap{height:330px;display:grid;place-items:start center;margin-top:6px}
 .pend{transform-origin:50% 4%;animation:swing 2.2s ease-in-out infinite alternate}
-.pend img{height:330px;width:auto;display:block;margin:auto;mix-blend-mode:screen;filter:drop-shadow(0 0 18px #9d6bff66)}
+.pend img{height:330px;width:auto;display:block;margin:auto;filter:drop-shadow(0 0 14px #c9a7ff) drop-shadow(0 0 34px #9d6bffcc) drop-shadow(0 0 64px #7b4dff88);animation:pendGlow 2.2s ease-in-out infinite alternate}
+@keyframes pendGlow{from{filter:drop-shadow(0 0 10px #c9a7ffcc) drop-shadow(0 0 26px #9d6bff99)}to{filter:drop-shadow(0 0 20px #fff) drop-shadow(0 0 46px #b18cff) drop-shadow(0 0 84px #7b4dffcc)}}
 .pend .string{width:2px;height:230px;margin:auto;background:linear-gradient(#dfe3ee,#8b93ad)}
 .pend .bob{width:54px;height:74px;margin:-4px auto 0;clip-path:polygon(50% 0,90% 35%,65% 100%,35% 100%,10% 35%);background:linear-gradient(120deg,#6a4fb8,#fff9 45%,#3a2457);filter:drop-shadow(0 0 12px #b9b0ff88)}
 @keyframes swing{from{transform:rotate(16deg)}to{transform:rotate(-16deg)}}
