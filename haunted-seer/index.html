@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Haunted Seer - Hart Of The Stars</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<script src="https://cdn.babylonjs.com/babylon.js"></script>
+<style>html,body{margin:0;height:100%;background:#050505;overflow:hidden;font-family:'Cormorant Garamond',serif;color:#eee}#c{width:100%;height:100%;display:block;touch-action:none}
+#ui{position:fixed;inset:0;pointer-events:none;display:flex;align-items:flex-end;justify-content:center;padding:22px;box-sizing:border-box}
+#coin{pointer-events:auto;font-family:Cinzel,serif;letter-spacing:.22em;font-size:17px;padding:14px 36px;border-radius:999px;border:1px solid #d9d9e6;background:linear-gradient(180deg,#3a3a42,#101014);color:#fff;cursor:pointer;box-shadow:0 0 26px rgba(220,220,235,.28)}
+#card{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) scale(.94);width:min(560px,92vw);background:rgba(12,12,16,.94);border:1px solid #cfcfe0;border-radius:14px;padding:16px 22px;text-align:center;opacity:0;pointer-events:none;transition:.5s;z-index:5}
+#card.show{opacity:1;transform:translateX(-50%) scale(1);pointer-events:auto}#card h2{font-family:Cinzel,serif;letter-spacing:.18em;margin:0 0 6px;font-size:20px}#card p{margin:0;font-size:21px;font-style:italic}
+#title{position:fixed;top:16px;left:50%;transform:translateX(-50%);font-family:Cinzel,serif;letter-spacing:.34em;font-size:15px;color:#e8e8f2;text-shadow:0 2px 14px #000;white-space:nowrap}</style></head>
+<body><canvas id="c"></canvas><div id="title">THE HAUNTED SEER</div>
+<div id="card"><h2 id="ct"></h2><p id="cp"></p></div>
+<div id="ui"><button id="coin">INSERT COIN</button></div>
+<script>
+// Haunted Seer rig - Babylon.js web version. Layers: 1504 x 1680, original position.
+// Put this file beside a folder named layers containing Claude's PNGs with their exact names.
+// Do NOT put these over tarot/layers (that is the purple Hart Seer).
+const W=1504,H=1680,AR=W/H;
+const LAYERS=[
+ ["black_background",0],["backdrop",1],["veil",2,"head"],["body",3],["table",4],
+ ["hair",5,"head"],["head",6,"head"],["eyelids_closed",7,"head","blink"],
+ ["earring_left",8,"head"],["earring_right",9,"head"],["flowers_vase",10],
+ ["candle_left",11],["candle_right",12],["flame_left",13,"flameL"],["flame_right",14,"flameR"],
+ ["crystals",15],["arm_left",16,"armL"],["arm_right",17,"armR"],["card_deck",18],["cards_spread",19],
+ ["ball_stand",20],["ball_glow",21,"glow"],["crystal_ball",22],
+ ["hand_left",23,"handL"],["hand_right",24,"handR"],["cabinet",25],["card_slot",26],["fortune_card",27]
+];
+// Pivots from Claude, x/y % from top-left, left/right as you look at her
+const PIVOT={head:[50.0,43.5],armL:[43.2,47.6],armR:[56.6,47.6],handL:[42.0,54.3],handR:[58.4,55.5]};
+const canvas=document.getElementById('c'),engine=new BABYLON.Engine(canvas,true,{preserveDrawingBuffer:true});
+const scene=new BABYLON.Scene(engine);scene.clearColor=new BABYLON.Color4(0.02,0.02,0.02,1);
+const cam=new BABYLON.ArcRotateCamera('cam',-Math.PI/2,Math.PI/2,3.1,BABYLON.Vector3.Zero(),scene);
+cam.fov=0.72; // locked camera, no user orbit
+new BABYLON.HemisphericLight('l',new BABYLON.Vector3(0,1,0),scene).intensity=1.15;
+// plane height 2, width by aspect; pivot % -> world coords
+const PW=2*AR,PH=2;
+const px=p=>(p/100-0.5)*PW, py=p=>(0.5-p/100)*PH;
+const groups={};
+for(const k in PIVOT){const g=new BABYLON.TransformNode(k,scene);g.position.set(px(PIVOT[k][0]),py(PIVOT[k][1]),0);groups[k]=g;}
+groups.flameL=groups.flameR=groups.glow=null;
+const mats={};
+for(const [name,z,group,tag] of LAYERS){
+ const m=new BABYLON.StandardMaterial(name,scene);
+ const tex=new BABYLON.Texture('layers/'+name+'.png',scene,false,false,BABYLON.Texture.TRILINEAR_SAMPLINGMODE);
+ tex.hasAlpha=true;m.diffuseTexture=tex;m.opacityTexture=tex;m.emissiveColor=new BABYLON.Color3(1,1,1);
+ m.diffuseColor=new BABYLON.Color3(0,0,0);m.specularColor=new BABYLON.Color3(0,0,0);m.disableLighting=true;
+ m.alphaMode=BABYLON.Engine.ALPHA_COMBINE;m.backFaceCulling=false;
+ const plane=BABYLON.MeshBuilder.CreatePlane(name,{width:PW,height:PH},scene);
+ plane.material=m;plane.isPickable=false;
+ const parent=groups[group];
+ if(parent){plane.parent=parent;plane.position.set(-parent.position.x,-parent.position.y,-z*0.012);}
+ else plane.position.set(0,0,-z*0.012);
+ mats[name]={m,plane,tag,group};
+}
+if(mats.eyelids_closed) mats.eyelids_closed.m.alpha=0;
+const fortunes=[["THE VEIL THINS","What you buried in silence is knocking from the other side."],["A COLD HAND","Someone from your past still holds a key you thought you took back."],["THE BALL DARKENS","Do not chase the answer tonight. It is already coming to you."],["THREE KNOCKS","A sign will repeat three times. On the third, listen."],["THE HAUNTED DOOR","The room you avoid is the room that frees you."]];
+let busy=false;
+document.getElementById('coin').onclick=()=>{
+ if(busy)return;busy=true;const card=document.getElementById('card');card.classList.remove('show');
+ const f=fortunes[Math.floor(Math.random()*fortunes.length)];
+ setTimeout(()=>{document.getElementById('ct').textContent=f[0];document.getElementById('cp').textContent=f[1];card.classList.add('show');busy=false;},900);
+};
+let t=0,nextBlink=2.4,blinkT=-1;
+engine.runRenderLoop(()=>{
+ const dt=Math.min(engine.getDeltaTime()/1000,0.05);t+=dt;
+ // small movements only - hidden fills may repeat if pushed
+ groups.head.rotation.z=Math.sin(t*0.55)*0.018;
+ groups.head.rotation.x=Math.sin(t*0.4+1)*0.012;
+ groups.armL.rotation.z=Math.sin(t*0.7)*0.010; groups.armR.rotation.z=-Math.sin(t*0.7+0.6)*0.010;
+ groups.handL.rotation.z=Math.sin(t*0.9)*0.014; groups.handR.rotation.z=-Math.sin(t*0.9+0.4)*0.014;
+ // breathing
+ if(mats.body) mats.body.plane.scaling.y=1+Math.sin(t*1.1)*0.003;
+ // candle flames: flicker only, no big glow
+ for(const n of ['flame_left','flame_right']){
+   if(!mats[n])continue;const s=1+Math.sin(t*11+(n==='flame_left'?0:2.1))*0.035+Math.sin(t*23)*0.02;
+   mats[n].plane.scaling.set(s,s,1);mats[n].m.alpha=0.88+Math.sin(t*13)*0.10;
+ }
+ if(mats.ball_glow) mats.ball_glow.m.alpha=0.55+Math.sin(t*1.6)*0.22;
+ // blink
+ if(t>nextBlink&&blinkT<0)blinkT=0;
+ if(blinkT>=0){blinkT+=dt;const p=blinkT/0.22;
+   if(mats.eyelids_closed)mats.eyelids_closed.m.alpha=p<0.5?p*2:Math.max(0,2-p*2);
+   if(p>=1){blinkT=-1;nextBlink=t+2.2+Math.random()*2.6;if(mats.eyelids_closed)mats.eyelids_closed.m.alpha=0;}}
+ scene.render();
+});
+addEventListener('resize',()=>engine.resize());
+</script></body></html>
