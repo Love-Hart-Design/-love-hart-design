@@ -135,7 +135,7 @@ if(innerWidth>900)f.scrollIntoView({behavior:'smooth',block:seerExtra?'end':'nea
 if(e.data.seerFortune){const q=($('#q')||{}).value||'';store([{d:new Date().toLocaleString(),t:`The Hart Seer${q?` — Question: ${q}`:''}\n${e.data.seerFortune}`},...load()])}});
 /* Ouija Board: layered board from ../ouija-layers */
 document.head.insertAdjacentHTML('beforeend',`<style>
-#ojwrap{position:relative;left:50%;transform:translateX(-50%);width:min(1100px,96vw,101vh);margin:10px 0;aspect-ratio:1152/862}
+#ojwrap{--w:min(1100px,96vw,101vh);position:relative;left:50%;transform:translateX(-50%);width:var(--w);margin:calc(var(--w) * -.232 + 8px) 0 calc(var(--w) * -.12 + 4px);aspect-ratio:1152/862;pointer-events:none}
 #ojwrap img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #ojplan,#ojshadow{transition:transform 1.15s cubic-bezier(.45,.05,.35,1);will-change:transform}
 #ojglow{position:absolute;transform:translate(-50%,-50%);font-family:Cinzel,serif;font-weight:700;color:#fff;text-shadow:0 0 6px #fff,0 0 16px #cfd4ff,0 0 34px #8f9bff,0 0 54px #8f9bff;opacity:0;transition:opacity .35s;pointer-events:none;z-index:5}
