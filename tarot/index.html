@@ -1541,7 +1541,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .coin3d{position:relative;width:200px;height:200px;transform-style:preserve-3d;transform:rotateX(14deg)}
 .coin3d>*{position:absolute;inset:0;border-radius:50%}
 .coin3d i{background:#8f94a8;border:3px dashed #e4e7f2;box-sizing:border-box}
-.coin3d svg{width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.coin3d svg,.coin3d img{width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 </style>`);
 const face=(id,word,mark,turn)=>`<svg viewBox="0 0 200 200" style="transform:${turn}"><defs>
 <radialGradient id="g${id}" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#c6cadb"/><stop offset="1" stop-color="#686d84"/></radialGradient>
@@ -1556,7 +1556,7 @@ const face=(id,word,mark,turn)=>`<svg viewBox="0 0 200 200" style="transform:${t
 <circle cx="100" cy="100" r="50" fill="#2c1a52"/><image href="icon-512.png" x="54" y="54" width="92" height="92" clip-path="url(#c${id})" preserveAspectRatio="xMidYMid slice"/></svg>`;
 window.coinFlip=function(){stop();const edge=Array.from({length:13},(_,i)=>`<i style="transform:translateZ(${i-6}px)"></i>`).join('');
 show(`<h2>Coin Flip</h2><p>Heads or tails. Ask, then flip.</p>${qbox()}
-<div class="coinStage"><div class="coin3d" id="coinEl2">${edge}${face('h','HEADS','☀\uFE0E','translateZ(7px)')}${face('t','TAILS','☾','rotateX(180deg) translateZ(7px)')}</div></div>
+<div class="coinStage"><div class="coin3d" id="coinEl2">${edge}<img src="coin-heads.png" alt="Heads" style="transform:translateZ(7px)"><img src="coin-tails.png" alt="Tails" style="transform:rotateX(180deg) translateZ(7px)"></div></div>
 <div id="coinOut"></div>${btn('Flip the Coin','flipCoin()')}${H()}`)};
 window.flipCoin=function(){const c=$('#coinEl2');if(!c||c.dataset.busy)return;c.dataset.busy=1;$('#coinOut').innerHTML='';
 const heads=rand(2)===0,from=+c.dataset.angle||0,end=from-(from%360)+1800+(heads?0:180),ms=2200,t0=performance.now();
