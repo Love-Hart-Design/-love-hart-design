@@ -1596,6 +1596,7 @@ const orrery=`<div class="orrery"><div style="position:absolute;left:50%;top:50%
 show(`<h2>Planet Positions</h2>${orrery}<p>Where every planet stands tonight, ${now.toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'})}.</p>${rows||'<div class="box"><p>The sky is clouded. Try again in a moment.</p></div>'}${H()}`)};
 const before=home;
 home=function(){before();
+ [...M.querySelectorAll('button')].forEach(b=>{if(/How to Play/.test(b.textContent)){b.style.borderRadius='999px';b.style.padding='9px 22px';b.style.minHeight='0';b.style.fontSize='16px'}});
  if(M.querySelector('.moreMystic'))return;
  const wrap=document.createElement('div');wrap.className='moreMystic';
  wrap.innerHTML='<h3 style="margin:18px 0 6px">✦ More Mystic &amp; Sky</h3>';
@@ -1604,6 +1605,7 @@ home=function(){before();
   ['Eclipse Calendar',eclipseCal],['Meteor Showers',meteorCal],['Planet Positions',planetPositions]
  ].forEach(([t,fn])=>{const b=document.createElement('button');b.textContent=t;b.onclick=fn;b.style.margin='4px';wrap.append(b)});
  const menu=M.querySelector('.menu');if(menu)menu.after(wrap);else M.append(wrap)};
+if(!new URLSearchParams(location.search).get('r'))home();
 })();
 </script>
 <script src="magnifier.js?v=1"></script>
