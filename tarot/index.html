@@ -43,14 +43,8 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 background:url(crystal-ball.png) center/cover no-repeat;border:none;position:relative;overflow:hidden;
 box-shadow:0 0 54px #9d6bff88;color:#fff;text-shadow:0 1px 8px #000,0 0 18px #b9b0ff}
 .ball span{position:relative;z-index:3}
-.ball::before{content:'';position:absolute;inset:-22%;border-radius:50%;z-index:1;opacity:0;transition:opacity .5s;
-background:conic-gradient(from 0deg,transparent,#c9a7ff88,transparent 28%,#7b4dff66,transparent 55%,#ffffff77,transparent 80%,#c9a7ff88)}
-.ball::after{content:'⚡';position:absolute;inset:0;display:grid;place-items:center;font-size:120px;z-index:2;opacity:0;
-color:#fff;text-shadow:0 0 12px #fff,0 0 34px #b9b0ff,0 0 70px #7b4dff;pointer-events:none}
-.ball.active::before{opacity:1;animation:ballSwirl 1.5s linear infinite}
-.ball.active::after{animation:ballBolt .55s steps(1) infinite}
-@keyframes ballSwirl{to{transform:rotate(360deg)}}
-@keyframes ballBolt{0%,55%,100%{opacity:0;transform:rotate(-8deg) scale(.9)}12%,32%{opacity:1;transform:rotate(6deg) scale(1.08)}22%{opacity:.25}}
+.ball canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;z-index:1;pointer-events:none}
+.ballMsg{min-height:34px;font-size:22px;max-width:520px;margin:12px auto;text-shadow:0 1px 8px #000,0 0 18px #b9b0ff}
 .angelcard{width:min(280px,70vw);aspect-ratio:.58;margin:16px auto;border:2px solid #cfd4e2;border-radius:14px;display:grid;place-items:center;padding:22px;
 background:linear-gradient(165deg,#3f2168,#14082a);box-shadow:0 0 28px #b9b0ff55}
 .bigNum{font-size:64px;color:#fff;text-shadow:0 0 22px #cfd6ea}
@@ -58,10 +52,29 @@ background:linear-gradient(165deg,#3f2168,#14082a);box-shadow:0 0 28px #b9b0ff55
 .box h3,.box p,.box small{text-align:center!important}
 </style>`);
 const CB=['Yes. The mist clears in your favour.','Not yet. Wait for the next sign.','Ask again after you rest.','The answer is already in your heart.','No. A better door is opening.','Yes, but take the slow road.','Watch for a message today.','Let go first, then it comes.','The stars lean yes.','Trust the first feeling you had.','Something hidden will surface soon.','Patience. Timing is everything.'];
-function crystalBall(){stop();show(`<h2>Crystal Ball</h2><p>Hold a yes-or-no question in mind.</p>${qbox()}<div class="ball" id="ball"><span>✦</span></div>${btn('Ask the Ball','askBall()')}${btn('Home','home()')}`)}
-function askBall(){const b=$('#ball');b.classList.remove('active');void b.offsetWidth;b.innerHTML='<span>✦</span>';b.classList.add('active');if(opt.sfx)whoosh();
-setTimeout(()=>{const a=CB[rand(CB.length)];b.innerHTML=`<span>${a}</span>`;if(opt.voice)speak(a);
-const q=($('#q')||{}).value||'';store([{d:new Date().toLocaleString(),t:`Crystal Ball${q?` — Question: ${q}`:''}\n${a}`},...load()]);setTimeout(()=>b.classList.remove('active'),900)},2300)}
+function crystalBall(){stop();show(`<h2>Crystal Ball</h2><p>Hold a yes-or-no question in mind.</p>${qbox()}<div class="ball" id="ball"><canvas width="600" height="600"></canvas></div>${btn('Ask the Ball','askBall()')}${btn('Home','home()')}`)}
+/* purple swirls and branching lightning drawn inside the ball */
+function ballStorm(ball,ms){const g=ball.querySelector('canvas').getContext('2d'),t0=performance.now(),R=Math.random;let bolts=[],next=0;
+const path=(x1,y1,x2,y2,d)=>{let p=[[x1,y1],[x2,y2]];for(let n=0;n<6;n++,d/=1.9){const q=[p[0]];for(let i=1;i<p.length;i++){const[a,b]=p[i-1],[c,e]=p[i];q.push([(a+c)/2+(R()-.5)*d,(b+e)/2+(R()-.5)*d],p[i])}p=q}return p};
+const strike=now=>{const a=R()*6.283,x=300+Math.cos(a)*265,y=300+Math.sin(a)*265,main=path(300,300,x,y,120),list=[{p:main,w:3.5}];
+for(let i=0;i<3;i++){const[u,v]=main[8+Math.floor(R()*44)],c=a+(R()-.5)*2,l=50+R()*100;list.push({p:path(u,v,u+Math.cos(c)*l,v+Math.sin(c)*l,60),w:1.4})}
+bolts.push({list,born:now,life:130+R()*220})};
+const line=(p,w,c,blur)=>{g.lineWidth=w;g.strokeStyle=c;g.shadowBlur=blur;g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke()};
+const frame=now=>{const t=now-t0;g.clearRect(0,0,600,600);if(!ball.isConnected||t>ms)return;
+const fade=Math.min(1,t/300,(ms-t)/500);g.save();g.beginPath();g.arc(300,300,292,0,6.283);g.clip();g.globalCompositeOperation='lighter';g.lineCap=g.lineJoin='round';
+g.shadowColor='#8a3dff';for(let k=0;k<5;k++)for(let j=0;j<3;j++){const p=[];for(let i=0;i<=40;i++){const f=i/40,r=18+f*(245+j*14),a=k*1.2566+f*4.2+t*.0022+j*.13+Math.sin(f*7+t*.003+k)*.18;p.push([300+Math.cos(a)*r,300+Math.sin(a)*r*.92])}
+line(p,16-j*5,`rgba(${150+j*35},${60+j*40},255,${(.09+j*.06)*fade})`,28)}
+if(now>next){strike(now);next=now+90+R()*230}
+bolts=bolts.filter(b=>now-b.born<b.life);g.shadowColor='#b48cff';
+bolts.forEach(b=>{const al=fade*(1-(now-b.born)/b.life)*(.65+R()*.35);b.list.forEach(({p,w})=>{line(p,w*3,`rgba(160,110,255,${al*.45})`,30);line(p,w,`rgba(245,238,255,${al})`,12)})});
+const q=g.createRadialGradient(300,300,0,300,300,110);q.addColorStop(0,`rgba(240,225,255,${(.35+R()*.25)*fade})`);q.addColorStop(1,'rgba(140,80,255,0)');g.shadowBlur=0;g.fillStyle=q;g.fillRect(190,190,220,220);
+g.restore();requestAnimationFrame(frame)};requestAnimationFrame(frame)}
+function askBall(){const b=$('#ball');if(!b||b.dataset.busy)return;b.dataset.busy=1;
+let out=M.querySelector('.ballMsg');if(!out){out=document.createElement('div');out.className='ballMsg'}out.textContent='';
+const btns=[...M.querySelectorAll('button')].filter(x=>/Ask the Ball|Home|Shop/.test(x.textContent));btns[btns.length-1].after(out);
+if(opt.sfx)whoosh();ballStorm(b,3200);
+setTimeout(()=>{if(!b.isConnected)return;delete b.dataset.busy;const a=CB[rand(CB.length)];out.textContent=a;if(opt.voice)speak(a);
+const q=($('#q')||{}).value||'';store([{d:new Date().toLocaleString(),t:`Crystal Ball${q?` — Question: ${q}`:''}\n${a}`},...load()])},3200)}
 const ANGEL_MEAN={0:'A circle closing and a fresh start.',1:'New beginnings, focus your thoughts.',2:'Balance, patience, trust the timing.',3:'Creativity and encouragement are near.',4:'Protection and steady foundations.',5:'Change is coming, stay flexible.',6:'Home, harmony and care for yourself.',7:'Inner wisdom, you are on the right path.',8:'Abundance and confidence in your work.',9:'Completion, release what is finished.'};
 function angelMeaning(n){n=String(n).replace(/\D/g,'');if(!n)return'';const parts=[...new Set(n.split(''))];
 return parts.map(d=>`<p><b>${d}</b> — ${ANGEL_MEAN[d]}</p>`).join('')+`<p>Together, <b>${n}</b> asks you to notice this pattern and trust what it brings to mind first.</p>`}
@@ -1608,7 +1621,16 @@ if(!new URLSearchParams(location.search).get('r'))home();
 })();
 </script>
 <script src="magnifier.js?v=1"></script>
+<script>
+/* Download App button beside Settings (the one inside Settings stays) */
+(()=>{const place=()=>{if(M.querySelector('#dlBeside')||matchMedia('(display-mode: standalone)').matches)return;
+const s=[...M.querySelectorAll('button')].find(b=>b.textContent.trim()==='⚙ Settings');if(!s)return;
+const b=document.createElement('button');b.id='dlBeside';b.className=s.className;b.style.cssText=s.style.cssText;
+b.textContent='💻📲 Download App (Desktop & Phone)';b.onclick=()=>installApp();s.after(b)};
+const before=home;home=function(){before.apply(this,arguments);place()};place()})();
+</script>
 </body></html>
+
 
 
 
