@@ -1536,14 +1536,36 @@ const word=pct>60?'High':pct>20?'Rising':pct>-20?'Crossing zero, a critical day'
 return `<div class="box"><h3>${n}: ${pct>0?'+':''}${pct}%</h3><div class="bioBar" style="height:18px;background:#1a0a30;border:1px solid #c4cad8;border-radius:99px;overflow:hidden"><div style="height:100%;width:${(pct+100)/2}%;background:linear-gradient(90deg,#7b4dff,#e6dcff)"></div></div><p><b>${word}.</b> This cycle rules ${d}.</p></div>`}).join('');
 $('#bioOut').innerHTML=rows;const txt=cyc.map(([n,p])=>n+' '+Math.round(Math.sin(2*Math.PI*days/p)*100)+'%').join(', ');
 sndSeq([523,659,784]);save('Biorhythm',txt);say('Your biorhythm today. '+txt)};
-window.coinFlip=function(){stop();show(`<h2>Coin Flip</h2><p>Heads or tails. Ask, then flip.</p>${qbox()}
-<div id="coinEl2" style="width:170px;height:170px;margin:22px auto;border-radius:50%;display:grid;place-items:center;font-size:64px;background:radial-gradient(circle at 35% 30%,#fff,#c9c9d6 45%,#6a6a78);border:3px solid #e8e8f2;color:#2c1a52;box-shadow:0 0 34px #cfd6ea88">✦</div>
+document.head.insertAdjacentHTML('beforeend',`<style>
+.coinStage{height:290px;display:flex;align-items:flex-end;justify-content:center;perspective:900px;margin:10px 0 18px;pointer-events:none}
+.coin3d{position:relative;width:200px;height:200px;transform-style:preserve-3d;transform:rotateX(14deg)}
+.coin3d>*{position:absolute;inset:0;border-radius:50%}
+.coin3d i{background:#8f94a8;border:3px dashed #e4e7f2;box-sizing:border-box}
+.coin3d svg{width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+</style>`);
+const face=(id,word,mark,turn)=>`<svg viewBox="0 0 200 200" style="transform:${turn}"><defs>
+<radialGradient id="g${id}" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#c6cadb"/><stop offset="1" stop-color="#686d84"/></radialGradient>
+<clipPath id="c${id}"><circle cx="100" cy="100" r="46"/></clipPath>
+<path id="t${id}" d="M26 100a74 74 0 0 1 148 0"/><path id="b${id}" d="M16 100a84 84 0 0 0 168 0"/></defs>
+<circle cx="100" cy="100" r="99" fill="url(#g${id})" stroke="#eef0f8" stroke-width="2"/>
+<circle cx="100" cy="100" r="92" fill="none" stroke="#3a2468" stroke-width="3" stroke-dasharray="0 7.2" stroke-linecap="round"/>
+<g fill="#2c1a52" font-family="Cinzel,Georgia,serif" font-weight="700" text-anchor="middle">
+<text font-size="14" letter-spacing="1"><textPath href="#t${id}" startOffset="50%">HART OF THE STARS</textPath></text>
+<text font-size="17" letter-spacing="4"><textPath href="#b${id}" startOffset="50%">${word}</textPath></text>
+<text x="33" y="109" font-size="25">${mark}</text><text x="167" y="109" font-size="25">${mark}</text></g>
+<circle cx="100" cy="100" r="50" fill="#2c1a52"/><image href="icon-512.png" x="54" y="54" width="92" height="92" clip-path="url(#c${id})" preserveAspectRatio="xMidYMid slice"/></svg>`;
+window.coinFlip=function(){stop();const edge=Array.from({length:13},(_,i)=>`<i style="transform:translateZ(${i-6}px)"></i>`).join('');
+show(`<h2>Coin Flip</h2><p>Heads or tails. Ask, then flip.</p>${qbox()}
+<div class="coinStage"><div class="coin3d" id="coinEl2">${edge}${face('h','HEADS','☀\uFE0E','translateZ(7px)')}${face('t','TAILS','☾','rotateX(180deg) translateZ(7px)')}</div></div>
 <div id="coinOut"></div>${btn('Flip the Coin','flipCoin()')}${H()}`)};
-window.flipCoin=function(){const c=$('#coinEl2');c.style.transition='transform 1.1s';c.style.transform='rotateY(1440deg) scale(1.12)';
+window.flipCoin=function(){const c=$('#coinEl2');if(!c||c.dataset.busy)return;c.dataset.busy=1;$('#coinOut').innerHTML='';
+const heads=rand(2)===0,from=+c.dataset.angle||0,end=from-(from%360)+1800+(heads?0:180),ms=2200,t0=performance.now();
 sndSeq([1568,2093,1568]);
-setTimeout(()=>{const heads=Math.random()<0.5;c.textContent=heads?'☀':'☾';c.style.transform='rotateY(0deg)';
+const frame=now=>{if(!c.isConnected)return;const p=Math.min(1,(now-t0)/ms),e=1-Math.pow(1-p,2.2),up=Math.sin(Math.PI*p);
+c.style.transform=`translateY(${-up*85}px) rotateX(${14+from+(end-from)*e}deg) rotateY(${up*18}deg)`;
+if(p<1)return requestAnimationFrame(frame);c.dataset.angle=end%360;delete c.dataset.busy;
 $('#coinOut').innerHTML=`<div class="box"><h3>${heads?'HEADS':'TAILS'}</h3><p>${heads?'The sun side. Move forward, the answer leans yes.':'The moon side. Wait, watch, the answer leans not yet.'}</p></div>`;
-snd(2093);save('Coin Flip',heads?'Heads':'Tails');say(heads?'Heads':'Tails')},1150)};
+snd(2093);save('Coin Flip',heads?'Heads':'Tails');say(heads?'Heads':'Tails')};requestAnimationFrame(frame)};
 const FORTUNES=['A door you thought was closed is only stuck. Push again.','Money follows the idea you keep putting off.','Someone is thinking of you tonight.','The answer arrives in three days, not three months.','Your luck turns when you stop explaining yourself.','A small risk this week pays for a big one later.','The person who doubted you will ask how you did it.','Rest is not quitting. Your next move needs a clear head.','An old friend brings a new opportunity.','What you lost is making room for what you asked for.','Trust the first answer. The second is fear talking.','A journey begins with a message you almost ignore.'];
 window.fortuneCookie=function(){stop();snd(784);show(`<h2>Fortune Cookie</h2><p>Crack it open.</p>
 <div id="cookieEl" style="font-size:120px;cursor:pointer;filter:drop-shadow(0 0 24px #b9b0ff88)" onclick="crackCookie()">🥠</div>
@@ -1626,31 +1648,4 @@ home=function(){before();
  wrap.innerHTML='<h3 style="margin:18px 0 6px">✦ More Mystic &amp; Sky</h3>';
  [['Biorhythm',biorhythm],['Coin Flip',coinFlip],['Fortune Cookie',fortuneCookie],['Name Meaning',nameMeaning],
   ['Palm Reading',palmReading],['Sigil Generator',sigilGen],['Would You Rather',wouldYouRather],
-  ['Eclipse Calendar',eclipseCal],['Meteor Showers',meteorCal],['Planet Positions',planetPositions]
- ].forEach(([t,fn])=>{const b=document.createElement('button');b.textContent=t;b.onclick=fn;b.style.margin='4px';wrap.append(b)});
- const menu=M.querySelector('.menu');if(menu)menu.after(wrap);else M.append(wrap)};
-if(!new URLSearchParams(location.search).get('r'))home();
-})();
-</script>
-<script src="magnifier.js?v=1"></script>
-<script>
-/* Download App button beside Settings (the one inside Settings stays) */
-(()=>{const place=()=>{if(M.querySelector('#dlBeside')||matchMedia('(display-mode: standalone)').matches)return;
-const s=[...M.querySelectorAll('button')].find(b=>b.textContent.trim()==='⚙ Settings');if(!s)return;
-const b=document.createElement('button');b.id='dlBeside';b.className=s.className;b.style.cssText=s.style.cssText;
-b.textContent='💻📲 Download App (Desktop & Phone)';b.onclick=()=>installApp();s.after(b)};
-const before=home;home=function(){before.apply(this,arguments);place()};place()})();
-</script>
-<script>/* 3D crystal piles */(function(){var src=['crystal-amethyst.png.jpeg','crystal-labradorite.png.jpeg','crystal-rose-quartz.png.jpeg','crystal-obsidian.png.jpeg'];function swap(){document.querySelectorAll('.crystal').forEach(function(el,i){var img=document.createElement('img');img.src=src[i%4];img.alt='';img.className='crystal3d';el.replaceWith(img)});document.querySelectorAll('.pile').forEach(function(pile){var img=pile.querySelector('img.crystal3d');if(!img)return;Array.from(pile.childNodes).forEach(function(n){if(n!==img)n.remove()});pile.style.cssText='background:none!important;border:none!important;box-shadow:none!important;padding:0!important;margin:0!important;min-width:0!important;flex:0 1 260px';img.style.cssText='width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block;border:none;border-radius:14px';var row=pile.parentElement;if(row)row.style.cssText+=';display:flex;flex-wrap:nowrap;justify-content:center;align-items:flex-start;gap:16px;max-width:1120px;margin:auto'})}new MutationObserver(swap).observe(document.body,{childList:true,subtree:true});swap()})();</script></body></html>
-
-
-
-
-
-
-
-
-
-
-
-
+  ['Eclipse Calend
