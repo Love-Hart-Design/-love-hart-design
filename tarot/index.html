@@ -1673,6 +1673,18 @@ const before=home;home=function(){before.apply(this,arguments);place()};place()}
   celtic:()=>typeof spread==='function'&&spread('celtic'),
   daily:()=>typeof dailyRitual==='function'&&dailyRitual(),
   meanings:()=>typeof library==='function'&&library(),
+  compatibility:()=>typeof compat2==='function'&&compat2(),
+  'angel-number':()=>typeof angelNumber==='function'&&angelNumber(),
+  dream:()=>typeof dream==='function'&&dream(),
+  runes:()=>typeof runes==='function'&&runes(),
+  'crystal-ball':()=>typeof crystalBall==='function'&&crystalBall(),
+  ouija:()=>typeof ouija==='function'&&ouija(),
+  pendulum:()=>typeof pendulum==='function'&&pendulum(),
+  numerology:()=>typeof numerology==='function'&&numerology(),
+  'birth-cards':()=>typeof birthCards==='function'&&birthCards(),
+  'moon-calendar':()=>typeof moonCalendar==='function'&&moonCalendar(),
+  'past-life':()=>typeof pastLife==='function'&&pastLife(),
+  'spirit-animal':()=>typeof spiritAnimal==='function'&&spiritAnimal(),
   yesno:()=>{const b=[...document.querySelectorAll('button')].find(x=>/Daily Message|Yes-No|Yes or No/i.test(x.textContent));if(b)b.click()}};
  let tries=0;const t=setInterval(()=>{tries++;
    try{if(map[open]&&map[open]()!==false){clearInterval(t);return}}catch(e){}
