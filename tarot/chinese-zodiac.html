@@ -106,4 +106,5 @@ document.addEventListener('pointermove',placeMag);
 document.addEventListener('scroll',hideMag,true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hideMag()});
 document.documentElement.addEventListener('pointerleave',hideMag);
-</script></body></html>
+</script><script>/* Share bar */(function(){if(document.getElementById('shareBar'))return;const bar=document.createElement('div');bar.id='shareBar';bar.style.cssText='display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0';const u=encodeURIComponent(location.href),t=encodeURIComponent(document.title);const st='display:inline-block;padding:10px 22px;color:#f4f5fa;background:linear-gradient(#3a2457,#1d0f30);border:2px solid #c4cad8;border-radius:999px;text-decoration:none;font:inherit;cursor:pointer';bar.innerHTML='<a style="'+st+'" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u='+u+'">Share on Facebook</a><a style="'+st+'" target="_blank" href="https://twitter.com/intent/tweet?url='+u+'&text='+t+'">Share on X</a><button style="'+st+'" onclick="navigator.clipboard.writeText(location.href);this.textContent=\'Link Copied\'">Copy Link</button>';const box=document.querySelector('.box');box?box.after(bar):document.body.append(bar)})();</script>
+</body></html>
