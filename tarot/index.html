@@ -1702,6 +1702,9 @@ const before=home;home=function(){before.apply(this,arguments);place()};place()}
   'planet-positions':()=>typeof planetPositions==='function'&&planetPositions(),
   'eclipse-calendar':()=>typeof eclipseCal==='function'&&eclipseCal(),
   'meteor-showers':()=>typeof meteorCal==='function'&&meteorCal(),
+  'angel-card':()=>typeof angelCard==='function'&&angelCard(),
+  'hart-seer':()=>typeof hartSeer==='function'&&hartSeer(),
+  'daily-astrology':()=>typeof dailyAstrology==='function'&&dailyAstrology(),
   yesno:()=>{const b=[...document.querySelectorAll('button')].find(x=>/Daily Message|Yes-No|Yes or No/i.test(x.textContent));if(b)b.click()}};
  let tries=0;const t=setInterval(()=>{tries++;
    try{if(map[open]&&map[open]()!==false){clearInterval(t);return}}catch(e){}
@@ -1721,6 +1724,7 @@ const before=home;home=function(){before.apply(this,arguments);place()};place()}
      b.onclick=()=>location.href=href; grid.prepend(b);};
    if(g.textContent.includes('Tarot')) make('Tarot Readings','tarot-readings.html','doorTarotBtn');
    if(g.textContent.includes('Stars')){ make('Horoscopes','horoscopes.html','doorHoroscopeBtn');
+     make('Birth Chart','birth-chart.html','doorBirthBtn'); make('Chinese Zodiac','chinese-zodiac.html','doorChineseBtn');
      ['Eclipse Calendar','Meteor Showers','Planet Positions'].forEach(n=>{
        const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()===n);
        if(b&&b.parentElement!==grid) grid.append(b); }); }
