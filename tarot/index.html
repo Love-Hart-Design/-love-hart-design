@@ -1750,6 +1750,14 @@ const before=home;home=function(){before.apply(this,arguments);place()};place()}
  new MutationObserver(add).observe(document.body,{childList:true,subtree:true});add();
 })();
 </script>
+<script>
+/* Learn + current planets door buttons */
+(function(){function add(){document.querySelectorAll('.group').forEach(g=>{const grid=g.nextElementSibling;if(!grid||!grid.classList.contains('grid'))return;
+const make=(label,href,id)=>{if(document.getElementById(id))return;const b=document.createElement('button');b.id=id;b.textContent=label;const sample=grid.querySelector('button');if(sample)b.className=sample.className;b.onclick=()=>location.href=href;grid.append(b);};
+if(g.textContent.includes('Tarot'))make('Learn Tarot & Astrology','learn/index.html','doorLearnBtn');
+if(g.textContent.includes('Stars')){make('Current Planets Live','learn/current-planets.html','doorPlanetsBtn');make('Mercury Retrograde 2027','learn/mercury-retrograde-2027.html','doorMercuryBtn');make('2027 Sky Calendar','learn/sky-calendar-2027.html','doorSkyBtn');}});}
+new MutationObserver(add).observe(document.body,{childList:true,subtree:true});add();})();
+</script>
 </body></html>
 
 
