@@ -1720,7 +1720,10 @@ const before=home;home=function(){before.apply(this,arguments);place()};place()}
      const sample=grid.querySelector('button'); if(sample)b.className=sample.className;
      b.onclick=()=>location.href=href; grid.prepend(b);};
    if(g.textContent.includes('Tarot')) make('Tarot Readings','tarot-readings.html','doorTarotBtn');
-   if(g.textContent.includes('Stars')) make('Horoscopes','horoscopes.html','doorHoroscopeBtn');
+   if(g.textContent.includes('Stars')){ make('Horoscopes','horoscopes.html','doorHoroscopeBtn');
+     ['Eclipse Calendar','Meteor Showers','Planet Positions'].forEach(n=>{
+       const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()===n);
+       if(b&&b.parentElement!==grid) grid.append(b); }); }
   });
  }
  new MutationObserver(add).observe(document.body,{childList:true,subtree:true});add();
