@@ -1707,6 +1707,20 @@ const before=home;home=function(){before.apply(this,arguments);place()};place()}
  },400);
 })();
 </script>
+<script>
+/* Door tabs: Horoscopes + Tarot Readings */
+(function(){
+ function addTabs(){
+  const shop=document.getElementById('shopPill');if(!shop||document.getElementById('doorTabs'))return;
+  const bar=document.createElement('div');bar.id='doorTabs';
+  bar.style.cssText='display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:10px 0 4px';
+  bar.innerHTML='<a href="horoscopes.html" style="display:inline-block;width:190px;padding:12px 0;text-align:center;color:#f4f5fa;background:linear-gradient(#3a2457,#1d0f30);border:2px solid #c4cad8;border-radius:999px;text-decoration:none;font:inherit">☾ Horoscopes</a>'
+   +'<a href="tarot-readings.html" style="display:inline-block;width:190px;padding:12px 0;text-align:center;color:#f4f5fa;background:linear-gradient(#3a2457,#1d0f30);border:2px solid #c4cad8;border-radius:999px;text-decoration:none;font:inherit">✦ Tarot Readings</a>';
+  shop.parentElement.after(bar);
+ }
+ new MutationObserver(addTabs).observe(document.body,{childList:true,subtree:true});addTabs();
+})();
+</script>
 </body></html>
 
 
