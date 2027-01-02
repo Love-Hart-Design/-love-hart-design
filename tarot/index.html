@@ -1723,6 +1723,10 @@ const before=home;home=function(){before.apply(this,arguments);place()};place()}
      const sample=grid.querySelector('button'); if(sample)b.className=sample.className;
      b.onclick=()=>location.href=href; grid.prepend(b);};
    if(g.textContent.includes('Tarot')) make('Tarot Readings','tarot-readings.html','doorTarotBtn');
+
+   const moveTo=(names)=>names.forEach(n=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()===n);if(b&&b.parentElement!==grid)grid.append(b);});
+   if(g.textContent.includes('Spirit')) moveTo(['Palm Reading','Name Meaning','Sigil Generator','Manifestation','Biorhythm']);
+   if(g.textContent.includes('Ask')) moveTo(['Coin Flip','Fortune Cookie','Would You Rather']);
    if(g.textContent.includes('Stars')){ make('Horoscopes','horoscopes.html','doorHoroscopeBtn');
      make('Birth Chart','birth-chart.html','doorBirthBtn'); make('Chinese Zodiac','chinese-zodiac.html','doorChineseBtn');
      ['Eclipse Calendar','Meteor Showers','Planet Positions'].forEach(n=>{
