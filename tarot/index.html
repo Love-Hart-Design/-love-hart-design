@@ -1744,7 +1744,7 @@ const before=home;home=function(){before.apply(this,arguments);place()};place()}
   const shop=[...document.querySelectorAll('button,a')].find(x=>x.textContent.trim()==='How to Play');if(!shop||document.getElementById('banner2027'))return;
   const a=document.createElement('a');a.id='banner2027';a.href='horoscopes.html';
   a.textContent='☾ 2027 Horoscopes Are Here — Read Yours';
-  a.style.cssText='display:block;max-width:520px;margin:12px auto 4px;padding:13px 18px;text-align:center;color:#f4f5fa;background:linear-gradient(#3a2457,#1d0f30);border:2px solid #e9edf7;border-radius:999px;text-decoration:none;font:inherit;box-shadow:0 0 22px #b9b0ff88';
+  a.style.cssText='display:block;max-width:520px;margin:14px auto 26px;padding:13px 18px;text-align:center;color:#f4f5fa;background:linear-gradient(#3a2457,#1d0f30);border:2px solid #e9edf7;border-radius:999px;text-decoration:none;font:inherit;box-shadow:0 0 22px #b9b0ff88';
   shop.parentElement.before(a);
  }
  new MutationObserver(add).observe(document.body,{childList:true,subtree:true});add();
