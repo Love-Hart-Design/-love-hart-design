@@ -1708,17 +1708,20 @@ const before=home;home=function(){before.apply(this,arguments);place()};place()}
 })();
 </script>
 <script>
-/* Door tabs: Horoscopes + Tarot Readings */
+/* Door buttons in proper menu groups */
 (function(){
- function addTabs(){
-  const shop=document.getElementById('shopPill');if(!shop||document.getElementById('doorTabs'))return;
-  const bar=document.createElement('div');bar.id='doorTabs';
-  bar.style.cssText='display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:10px 0 4px';
-  bar.innerHTML='<a href="horoscopes.html" style="display:inline-block;width:190px;padding:12px 0;text-align:center;color:#f4f5fa;background:linear-gradient(#3a2457,#1d0f30);border:2px solid #c4cad8;border-radius:999px;text-decoration:none;font:inherit">☾ Horoscopes</a>'
-   +'<a href="tarot-readings.html" style="display:inline-block;width:190px;padding:12px 0;text-align:center;color:#f4f5fa;background:linear-gradient(#3a2457,#1d0f30);border:2px solid #c4cad8;border-radius:999px;text-decoration:none;font:inherit">✦ Tarot Readings</a>';
-  shop.parentElement.after(bar);
+ function add(){
+  document.querySelectorAll('.group').forEach(g=>{
+   const grid=g.nextElementSibling; if(!grid||!grid.classList.contains('grid'))return;
+   const make=(label,href,id)=>{if(document.getElementById(id))return;
+     const b=document.createElement('button');b.id=id;b.textContent=label;
+     const sample=grid.querySelector('button'); if(sample)b.className=sample.className;
+     b.onclick=()=>location.href=href; grid.prepend(b);};
+   if(g.textContent.includes('Tarot')) make('Tarot Readings','tarot-readings.html','doorTarotBtn');
+   if(g.textContent.includes('Stars')) make('Horoscopes','horoscopes.html','doorHoroscopeBtn');
+  });
  }
- new MutationObserver(addTabs).observe(document.body,{childList:true,subtree:true});addTabs();
+ new MutationObserver(add).observe(document.body,{childList:true,subtree:true});add();
 })();
 </script>
 </body></html>
