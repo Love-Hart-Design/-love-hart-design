@@ -1685,6 +1685,18 @@ const before=home;home=function(){before.apply(this,arguments);place()};place()}
   'moon-calendar':()=>typeof moonCalendar==='function'&&moonCalendar(),
   'past-life':()=>typeof pastLife==='function'&&pastLife(),
   'spirit-animal':()=>typeof spiritAnimal==='function'&&spiritAnimal(),
+  aura:()=>typeof aura==='function'&&aura(),
+  chakra:()=>typeof chakra==='function'&&chakra(),
+  'wish-jar':()=>typeof wishJar==='function'&&wishJar(),
+  manifestation:()=>typeof manifestation==='function'&&manifestation(),
+  'name-meaning':()=>typeof nameMeaning==='function'&&nameMeaning(),
+  'palm-reading':()=>typeof palmReading==='function'&&palmReading(),
+  sigil:()=>typeof sigilGen==='function'&&sigilGen(),
+  'coin-flip':()=>typeof coinFlip==='function'&&coinFlip(),
+  'fortune-cookie':()=>typeof fortuneCookie==='function'&&fortuneCookie(),
+  'would-you-rather':()=>typeof wouldYouRather==='function'&&wouldYouRather(),
+  biorhythm:()=>typeof biorhythm==='function'&&biorhythm(),
+  'planet-positions':()=>typeof planetPositions==='function'&&planetPositions(),
   yesno:()=>{const b=[...document.querySelectorAll('button')].find(x=>/Daily Message|Yes-No|Yes or No/i.test(x.textContent));if(b)b.click()}};
  let tries=0;const t=setInterval(()=>{tries++;
    try{if(map[open]&&map[open]()!==false){clearInterval(t);return}}catch(e){}
