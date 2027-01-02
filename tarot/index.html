@@ -1700,6 +1700,8 @@ const before=home;home=function(){before.apply(this,arguments);place()};place()}
   'would-you-rather':()=>typeof wouldYouRather==='function'&&wouldYouRather(),
   biorhythm:()=>typeof biorhythm==='function'&&biorhythm(),
   'planet-positions':()=>typeof planetPositions==='function'&&planetPositions(),
+  'eclipse-calendar':()=>typeof eclipseCal==='function'&&eclipseCal(),
+  'meteor-showers':()=>typeof meteorCal==='function'&&meteorCal(),
   yesno:()=>{const b=[...document.querySelectorAll('button')].find(x=>/Daily Message|Yes-No|Yes or No/i.test(x.textContent));if(b)b.click()}};
  let tries=0;const t=setInterval(()=>{tries++;
    try{if(map[open]&&map[open]()!==false){clearInterval(t);return}}catch(e){}
