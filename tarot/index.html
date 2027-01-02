@@ -1664,7 +1664,23 @@ const b=document.createElement('button');b.id='dlBeside';b.className=s.className
 b.textContent='💻📲 Download App (Desktop & Phone)';b.onclick=()=>installApp();s.after(b)};
 const before=home;home=function(){before.apply(this,arguments);place()};place()})();
 </script>
-<script>/* 3D crystal piles */(function(){var src=['crystal-amethyst.png.jpeg','crystal-labradorite.png.jpeg','crystal-rose-quartz.png.jpeg','crystal-obsidian.png.jpeg'];function swap(){document.querySelectorAll('.crystal').forEach(function(el,i){var img=document.createElement('img');img.src=src[i%4];img.alt='';img.className='crystal3d';el.replaceWith(img)});document.querySelectorAll('.pile').forEach(function(pile){var img=pile.querySelector('img.crystal3d');if(!img)return;Array.from(pile.childNodes).forEach(function(n){if(n!==img)n.remove()});pile.style.cssText='background:none!important;border:none!important;box-shadow:none!important;padding:0!important;margin:0!important;min-width:0!important;flex:0 1 260px';img.style.cssText='width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block;border:none;border-radius:14px';var row=pile.parentElement;if(row)row.style.cssText+=';display:flex;flex-wrap:nowrap;justify-content:center;align-items:flex-start;gap:16px;max-width:1120px;margin:auto'})}new MutationObserver(swap).observe(document.body,{childList:true,subtree:true});swap()})();</script></body></html>
+<script>/* 3D crystal piles */(function(){var src=['crystal-amethyst.png.jpeg','crystal-labradorite.png.jpeg','crystal-rose-quartz.png.jpeg','crystal-obsidian.png.jpeg'];function swap(){document.querySelectorAll('.crystal').forEach(function(el,i){var img=document.createElement('img');img.src=src[i%4];img.alt='';img.className='crystal3d';el.replaceWith(img)});document.querySelectorAll('.pile').forEach(function(pile){var img=pile.querySelector('img.crystal3d');if(!img)return;Array.from(pile.childNodes).forEach(function(n){if(n!==img)n.remove()});pile.style.cssText='background:none!important;border:none!important;box-shadow:none!important;padding:0!important;margin:0!important;min-width:0!important;flex:0 1 260px';img.style.cssText='width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block;border:none;border-radius:14px';var row=pile.parentElement;if(row)row.style.cssText+=';display:flex;flex-wrap:nowrap;justify-content:center;align-items:flex-start;gap:16px;max-width:1120px;margin:auto'})}new MutationObserver(swap).observe(document.body,{childList:true,subtree:true});swap()})();</script><script>
+/* Door pages: open the right tool */
+(function(){
+ const open=new URLSearchParams(location.search).get('open');if(!open)return;
+ const map={astro:()=>typeof astro==='function'&&astro(),
+  love:()=>typeof spread==='function'&&spread('love'),
+  celtic:()=>typeof spread==='function'&&spread('celtic'),
+  daily:()=>typeof dailyRitual==='function'&&dailyRitual(),
+  meanings:()=>typeof library==='function'&&library(),
+  yesno:()=>{const b=[...document.querySelectorAll('button')].find(x=>/Daily Message|Yes-No|Yes or No/i.test(x.textContent));if(b)b.click()}};
+ let tries=0;const t=setInterval(()=>{tries++;
+   try{if(map[open]&&map[open]()!==false){clearInterval(t);return}}catch(e){}
+   if(tries>20)clearInterval(t);
+ },400);
+})();
+</script>
+</body></html>
 
 
 
